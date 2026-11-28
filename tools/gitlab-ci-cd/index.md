@@ -267,7 +267,7 @@ variables:
 
 ### Артефакты
 
-Чтобы сохранить файл как артефакт, перечислите его в `artifacts:paths`:
+Чтобы сохранить файл как артефакт, перечислите его в `artifacts:paths`. Пути указывают относительно корня проекта:
 
 ```yaml
 build:
@@ -276,7 +276,7 @@ build:
   artifacts:
     name: "build-artifacts"
     paths:
-      - ${CI_PROJECT_DIR}/build/my_app
+      - build/my_app
 ```
 
 Можно использовать шаблоны поиска (wildcard):
@@ -284,7 +284,7 @@ build:
 ```yaml
 artifacts:
   paths:
-    - ${CI_PROJECT_DIR}/build-*/*.log
+    - build-*/*.log
 ```
 
 Все артефакты можно посмотреть в разделе «Сборка» (Build) → «Артефакты» (Artifacts).
