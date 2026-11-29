@@ -340,7 +340,7 @@ Svelte отличается от других фреймворков тем, ч�
 
 Предположим, есть компонент, который увеличивает значение счётчика. В Svelte 5 реактивное состояние объявляют [руной](https://svelte.dev/docs/svelte/what-are-runes) `$state`:
 
-```svelte
+```html
 <script>
   let count = $state(0)
 
