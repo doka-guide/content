@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <title>Ленивая загрузка — Ленивая загрузка изображений с цветным превью — Дока</title>
+  <title>Ленивая загрузка — Ленивая загрузка картинок с размытым превью — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,8 +23,7 @@
     .lazy-image {
       width: 300px;
       height: 250px;
-      background: no-repeat;
-      background-size: cover;
+      object-fit: cover;
       filter: blur(20px);
     }
   </style>
@@ -35,18 +34,34 @@
     data-src="images/lazy-frog-large.jpg"
     alt="Лягушка"
     class="lazy-image"
-    id="progressive-image"
   >
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const progressiveImage = document.getElementById('progressive-image')
+    const lazyImages = document.querySelectorAll('.lazy-image')
 
-        const lowResImage = new Image()
-        lowResImage.src = progressiveImage.src
-        lowResImage.onload = function() {
-            progressiveImage.src = progressiveImage.getAttribute('data-src')
-            progressiveImage.style.filter = 'none'
+    function loadFullImage(image) {
+      const fullImage = new Image()
+      fullImage.src = image.dataset.src
+      fullImage.decode()
+        .then(function() {
+          image.src = fullImage.src
+          image.style.filter = 'none'
+        })
+        .catch(function() {
+          image.style.filter = 'none'
+        })
+    }
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target)
+          loadFullImage(entry.target)
         }
+      })
+    }, { rootMargin: '200px' })
+
+    lazyImages.forEach(function(image) {
+      observer.observe(image)
     })
   </script>
 </body>
