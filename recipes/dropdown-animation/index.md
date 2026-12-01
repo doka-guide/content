@@ -15,37 +15,37 @@ tags:
 
 ## Задача
 
-Иногда встречается задача: создать выпадающее меню, которое будет плавно раскрываться. В этом рецепте будет решение на чистом CSS. Вся магия кроется в единицах измерения [`lh`](/css/numeric-types/). Будем менять высоту строки, тем самым добившись эффекта плавного раскрытия меню.
+Иногда встречается задача: создать выпадающее меню, которое будет плавно раскрываться. Анимацию сделаем на чистом CSS, без расчёта высоты в JavaScript. Вся магия кроется в единице измерения [`lh`](/css/numeric-types/). Будем менять высоту строки, и меню плавно раскроется.
 
 ## Готовое решение
 
-Разметка в этой ситуации не играет особой роли. Вы можете адаптировать её под свои конкретные задачи. Возьмём простой вариант с кнопкой и списком ссылок.
+Разметка тут не главное, её можно адаптировать под свою задачу. Возьмём простой вариант с кнопкой и списком ссылок.
 
 ```html
 <div class="container">
-    <button
-      class="button"
-      aria-expanded="false"
-      aria-controls="list"
-    >
-      Меню
-    </button>
+  <button
+    class="button"
+    aria-expanded="false"
+    aria-controls="list"
+  >
+    Меню
+  </button>
 
-    <ul class="menu" id="list" aria-hidden="true">
-      <li class="menu-item">
-        <a href="#" class="menu-link" tabindex="-1">Винни-Пух</a>
-      </li>
-      <li class="menu-item">
-        <a href="#" class="menu-link" tabindex="-1">Тигра</a>
-      </li>
-      <li class="menu-item">
-        <a href="#" class="menu-link" tabindex="-1">Пятачок</a>
-      </li>
-    </ul>
-  </div>
+  <ul class="menu" id="list" inert>
+    <li class="menu-item">
+      <a href="#" class="menu-link">Винни-Пух</a>
+    </li>
+    <li class="menu-item">
+      <a href="#" class="menu-link">Тигра</a>
+    </li>
+    <li class="menu-item">
+      <a href="#" class="menu-link">Пятачок</a>
+    </li>
+  </ul>
+</div>
 ```
 
-Вся магия будет реализована в CSS. Тут готовый код, а полный разбор стилей будет ниже.
+Основная работа — в CSS. Вот готовый код, а разбор стилей ниже.
 
 ```css
 .button {
@@ -66,7 +66,9 @@ tags:
 .menu {
   position: relative;
   display: grid;
-  margin-block-start: 0.5lh;
+  margin-block: 0.5lh 0;
+  padding: 0;
+  list-style: none;
   background-color: #f28482;
 
   overflow: hidden;
@@ -82,6 +84,8 @@ tags:
 .menu-link {
   display: block;
   padding: 0.5lh 80px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .menu-link:hover,
@@ -95,25 +99,22 @@ tags:
 }
 ```
 
-JavaScript в этом примере будет только добавлять и удалять класс кнопке по клику или нажатию на <kbd>Enter</kbd>, а ещё менять значения атрибута [`aria-expanded`](/a11y/aria-expanded/).
+По клику на кнопку JavaScript делает три вещи:
+
+- переключает класс `.active` у кнопки;
+- меняет значение атрибута [`aria-expanded`](/a11y/aria-expanded/);
+- включает или выключает атрибут [`inert`](/html/inert/) у меню.
 
 ```js
 const button = document.querySelector('.button')
 const menu = document.querySelector('.menu')
-const menuLinks = document.querySelectorAll('.menu-link')
 
-button.addEventListener('click', (e) => {
+button.addEventListener('click', () => {
   button.classList.toggle('active')
+  const isOpen = button.classList.contains('active')
 
-  if (button.classList.contains('active')) {
-    button.setAttribute('aria-expanded', 'true')
-    menu.setAttribute('aria-hidden', 'false')
-    menuLinks.forEach(link => link.setAttribute('tabindex', '0'))
-  } else {
-    button.setAttribute('aria-expanded', 'false')
-    menu.setAttribute('aria-hidden', 'true')
-    menuLinks.forEach(link => link.setAttribute('tabindex', '-1'))
-  }
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  menu.inert = !isOpen
 })
 ```
 
@@ -121,17 +122,26 @@ button.addEventListener('click', (e) => {
 
 ## Разбор решения
 
-Чаще всего, чтобы раскрыть выпадающее меню плавно, используют JavaScript для расчёта конечной высоты элемента. Это нужно, чтобы анимировать переход между `height: 0px` и рассчитанной конечной высотой в пикселях.
+Обычно меню раскрывают плавно одним из трёх способов:
 
-Обойдёмся без лишних усилий только CSS и его современными возможностями.
+- JavaScript считает конечную высоту меню в пикселях, а CSS анимирует [`height`](/css/height/) от `0px` до неё.
+- Содержимое оборачивают в грид и анимируют [`grid-template-rows`](/css/grid-template-rows/) от `0fr` к `1fr`. Это работает во всех браузерах, но требует лишней обёртки.
+- Свойство `interpolate-size` разрешает анимировать `height: auto`, но пока работает не во всех браузерах.
+
+Обойдёмся без расчётов и обёрток: анимируем высоту строки через единицу `lh`.
+
+У приёма с `lh` есть ограничение. Он сворачивает только то, что зависит от высоты строки: текст и отступы в `lh`. Иконки, картинки и отступы в пикселях не схлопнутся. Для такого меню берите приём с гридом.
 
 ### Разметка
 
-Для начала разберём простую разметку примера. Она может быть какой угодно, в зависимости от решаемой вами задачи.
+Разметка может быть другой: вложенные списки, [`<details>`](/html/details/) или любой другой элемент. Нам хватит кнопки и списка ссылок, который станет выпадающим меню.
 
-Это могут быть вложенные списки, [`<details>`](/html/details/) или любой другой элемент. Для демонстрации нам достаточно кнопки и списка со ссылками, который и будет являться выпадающим меню.
+Для раскрытия меню лучше всего подходит кнопка [`<button>`](/html/button/). Браузер сам вызывает у неё событие `click` по <kbd>Enter</kbd> и <kbd>Space</kbd>, а [скринридеры](/a11y/screenreaders/) объявят пользователю, что это кнопка. Отдельный обработчик клавиш не нужен.
 
-Для раскрытия меню лучше всего использовать кнопку [`<button>`](/html/button/). Браузер «из коробки» поддерживает нужные сценарии взаимодействия с этим интерактивным элементом, а [скринридеры](/a11y/screenreaders/) правильно объявят пользователю, что это кнопка. С семантикой тоже всё в порядке. Создадим кнопку без наворотов, нам понадобиться только класс и два ARIA-атрибута — `aria-expanded` и [`aria-controls`](/a11y/aria-controls/). Благодаря `aria-expanded` вспомогательные технологии расскажут, что список со ссылками свёрнут или развёрнут, а `aria-controls` свяжет для них кнопку и список на уровне разметки.
+Кнопке понадобятся класс и два ARIA-атрибута:
+
+- `aria-expanded` сообщает вспомогательным технологиям, свёрнуто меню или развёрнуто.
+- [`aria-controls`](/a11y/aria-controls/) связывает кнопку и список на уровне разметки. Он необязателен, и скринридеры его почти не озвучивают, но он и не мешает.
 
 ```html
 <button
@@ -139,11 +149,11 @@ button.addEventListener('click', (e) => {
   aria-expanded="false"
   aria-controls="list"
 >
-    Меню
+  Меню
 </button>
 ```
 
-Ниже разместим список со ссылками для меню. Важно чтобы кнопка и меню шли в разметке друг за другом, в стилях используется селектор [последующего элемента](/css/combined-selectors/#posleduyushchie-.element1-~-.element2).
+Ниже разместим список ссылок. Кнопка и меню должны идти в разметке друг за другом: стили используют селектор [последующего элемента](/css/combined-selectors/#posleduyushchie-.element1-~-.element2).
 
 ```html
 <ul class="menu" id="list">
@@ -159,7 +169,7 @@ button.addEventListener('click', (e) => {
 </ul>
 ```
 
-Обернём кнопку и меню в общего родителя исключительно в оформительских целях, чтобы разместить элементы по центру страницы. Обёртка не влияет на работу меню.
+Обернём кнопку и меню в общего родителя, чтобы разместить их по центру страницы. На работу меню обёртка не влияет.
 
 ```html
 <div class="container">
@@ -187,39 +197,41 @@ button.addEventListener('click', (e) => {
 
 ### JavaScript
 
-Чтобы всё заработало, понадобится пара строк JavaScript-кода. По клику на кнопку к ней должен добавляться класс `.active`, а по второму клику убираться. Конечно, само имя класса можно изменять, но не забудьте поменять его не только в скрипте, но и в стилях. Он важен для работы.
+Чтобы всё заработало, понадобится пара строк JavaScript-кода. По первому клику скрипт добавляет кнопке класс `.active`, а по второму убирает. Если переименуете класс, поменяйте имя и в стилях.
 
-Находим в разметке нужный элемент при помощи [`.querySelector`](/js/query-selector/) и добавляем обработчик события клика с помощью [`.addEventListener`](/js/element-addeventlistener/).
+Находим в разметке нужный элемент при помощи [`querySelector()`](/js/query-selector/) и добавляем обработчик события клика с помощью [`addEventListener()`](/js/element-addeventlistener/).
 
 Для переключения класса туда-сюда отлично подходит метод [`classList.toggle()`](/js/element-classlist/#classlist.toggle). А [тернарный оператор](/js/ternary-operator/) поможет переключать значения `aria-expanded` с `true` на `false` и обратно в зависимости от наличия класса у кнопки.
 
 ```js
 const button = document.querySelector('.button')
 
-button.addEventListener('click', (e) => {
-  e.target.classList.toggle('active')
-  e.target.setAttribute(
-    'aria-expanded', e.target.classList.contains('active')
-    ? 'true'
-    : 'false'
-  )
+button.addEventListener('click', () => {
+  button.classList.toggle('active')
+  const isOpen = button.classList.contains('active')
+
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
 })
 ```
 
 ### Стили
 
-В текущем решении используем единицу измерения `lh`, которая зависит от текущей высоты строки — свойства [`line-height`](/css/line-height/). В закрытом состоянии у меню будет нулевая высота строки, а в открытом — 1.2.
+В решении используем единицу `lh`. Она равна текущей высоте строки, то есть значению свойства [`line-height`](/css/line-height/). В закрытом меню `line-height: 0`. Тогда строки текста схлопываются, а отступы в `lh` становятся нулевыми, например вертикальный `padding: 0.5lh` у ссылок.
 
-`1.2` — это значение по умолчанию для этого свойства. Браузер его применит, если не задано другое. Обязательно указывайте для `line-height` именно числовое значение. К сожалению, ключевые слова типа [`initial`](/css/global-keywords/) не дадут нужного эффекта.
-
-Из всех стилей примера для желаемого эффекта важны вот эти строчки:
+Для анимации важны эти строчки:
 
 ```css
 .menu {
-  margin-block-start: 0.5lh;
+  margin-block: 0.5lh 0;
+  padding: 0;
+  list-style: none;
   overflow: hidden;
   line-height: 0;
   transition: line-height 0.5s;
+}
+
+.menu-item {
+  overflow: hidden;
 }
 
 .button.active ~ .menu {
@@ -227,21 +239,27 @@ button.addEventListener('click', (e) => {
 }
 ```
 
-В дефолтном состоянии у `.menu` высота строки равно 0. А если у кнопки `.button` появляется класс `.active`, то следующему за ним `.menu` задаётся высота строки 1.2.
+Начальное значение `line-height` — `normal`. Браузеры обычно превращают его примерно в `1.2`, но точное число зависит от шрифта. Поэтому для открытого состояния указывайте именно число. Между `normal` и числом плавного перехода нет. Это касается и ключевого слова [`initial`](/css/global-keywords/), которое для `line-height` равно `normal`. `transition` не сработает, и высота строки сменится сразу.
 
-Важно задать для `.menu` [`overflow: hidden`](/css/overflow/), чтобы в закрытом состоянии не был виден текст пунктов меню.
+Важно задать для `.menu` [`overflow: hidden`](/css/overflow/), чтобы в закрытом состоянии не был виден текст пунктов меню. У каждого пункта `.menu-item` тоже стоит `overflow: hidden`. Он обрезает текст по границам пункта, иначе при сжатии строки наезжают друг на друга.
 
-Верхний отступ тоже задан в `lh`, чтобы он плавно вырастал вместе с меню. Но это дело вкуса.
+У списка сбросим стандартные отступы и маркеры свойствами [`padding`](/css/padding/) и [`list-style`](/css/list-style/). Нижний отступ у [`<ul>`](/html/ul/) браузер задаёт в `em`, поэтому он не схлопнется вместе с меню. Обнулим его свойством [`margin-block`](/css/margin/).
 
-Для плавности используется свойство [`transition`](/css/transition/). С его помощью высота строк меняется не резко, а плавно, за пол секунды.
+Верхний отступ зададим в `lh`, чтобы он плавно вырастал вместе с меню. Но это дело вкуса.
+
+Плавность даёт свойство [`transition`](/css/transition/). С его помощью высота строк меняется не резко, а плавно, за полсекунды. Посмотрим, что получилось:
 
 <iframe title="Плавное выпадающее меню без анимации цвета" src="demos/no-color-transition/" height="450"></iframe>
 
-Сейчас, при закрытии, строки текста наезжают друг на друга и получается грязно. Добавим изменения цвета текста с [`transparent`](/css/web-colors/#transparent) на [`currentColor`](/css/web-colors/#currentcolor) — цвет, заданный родителю. Не забудем указать в свойстве `transition`, что `color` тоже должен меняться за 0.5 секунды. Тогда текст появляется и исчезает плавно вместе с открытием и закрытием меню. Чистота и красота!
+Сейчас при закрытии видны буквы, обрезанные сверху и снизу, и получается грязно.
+
+Спрячем текст цветом. В закрытом меню он будет [`transparent`](/css/web-colors/#transparent), а в открытом станет [`currentColor`](/css/web-colors/#currentcolor), то есть цветом, заданным родителю. В `transition` добавим [`color`](/css/color/) с той же длительностью в полсекунды. Теперь текст плавно появляется и исчезает вместе с меню. Чистота и красота!
+
+Ссылкам нужен `color: inherit`. Без него у них останется цвет ссылок из стилей браузера, и прозрачность меню до них не дойдёт.
 
 ```css
 .menu {
-  margin-block-start: 0.5lh;
+  margin-block: 0.5lh 0;
   overflow: hidden;
   line-height: 0;
   color: transparent;
@@ -252,55 +270,50 @@ button.addEventListener('click', (e) => {
   line-height: 1.2;
   color: currentColor;
 }
+
+.menu-link {
+  color: inherit;
+}
 ```
 
-<iframe title="Плавное выпадающее меню без скрытия" src="demos/final-no-tab/" height="450"></iframe>
+Так выглядит меню с анимацией цвета:
+
+<iframe title="Плавное выпадающее меню без inert" src="demos/final-no-tab/" height="450"></iframe>
 
 ### Навигация с клавиатуры
 
 Сейчас, даже если меню закрыто, на ссылки из него можно попасть при помощи <kbd>Tab</kbd>. Это не лучшее поведение. Нужно «скрывать» меню от клавиатурной навигации, не только визуально.
 
-Для этого используем атрибуты [`aria-hidden`](/a11y/aria-hidden/) для `.menu` и [`tabindex`](/html/tabindex/) для каждой ссылки. В закрытом состоянии значения будут `true` и `-1` соответственно. Таким образом скринридеры не зачитают содержимое раскрывающегося меню, а на ссылки нельзя будет попасть с клавиатуры.
+Для этого добавим закрытому меню атрибут `inert`. Он убирает элемент и всё его содержимое из порядка фокуса и из [дерева доступности](/a11y/a11y-tree/). На ссылки нельзя попасть клавишей <kbd>Tab</kbd> или кликнуть по ним, а скринридеры не зачитают пункты меню.
 
-В открытом состоянии будем менять значения на `false` и `0` с помощью JavaScript, делая меню доступным для клавиатуры и скринридеров.
+Раньше для этого ставили [`aria-hidden="true"`](/a11y/aria-hidden/) на список и [`tabindex="-1"`](/html/tabindex/) на каждую ссылку. С `inert` достаточно одного атрибута на родителе, сколько бы ссылок ни было внутри.
+
+На внешний вид `inert` не влияет, поэтому анимация закрытия доиграет до конца.
+
+При открытии меню скрипт снимает `inert`, а при закрытии возвращает. Для этого удобно использовать одноимённое DOM-свойство `menu.inert`.
+
+Атрибут `aria-expanded` на кнопке по-прежнему нужен. `inert` прячет пункты меню, но не сообщает, что меню свёрнуто. Об этом скринридер узнаёт только из `aria-expanded`. Так устроен паттерн раскрывающегося блока ([Disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)) из руководства по [WAI-ARIA](/a11y/aria-intro/).
+
+В разметке у списка появляется атрибут `inert`:
 
 ```html
-<div class="container">
-  <button class="button" aria-expanded="false" aria-controls="list">Меню</button>
-
-  <ul class="menu" id="list" aria-hidden="true">
-    <li class="menu-item">
-      <a href="#" class="menu-link" tabindex="-1">Винни-Пух</a>
-    </li>
-    <li class="menu-item">
-      <a href="#" class="menu-link" tabindex="-1">Тигра</a>
-    </li>
-    <li class="menu-item">
-      <a href="#" class="menu-link" tabindex="-1">Пятачок</a>
-    </li>
-  </ul>
-</div>
+<ul class="menu" id="list" inert>
 ```
 
 ```js
 const button = document.querySelector('.button')
 const menu = document.querySelector('.menu')
-const menuLinks = document.querySelectorAll('.menu-link')
 
-button.addEventListener('click', (e) => {
+button.addEventListener('click', () => {
   button.classList.toggle('active')
+  const isOpen = button.classList.contains('active')
 
-  if (button.classList.contains('active')) {
-    button.setAttribute('aria-expanded', 'true')
-    menu.setAttribute('aria-hidden', 'false')
-    menuLinks.forEach(link => link.setAttribute('tabindex', '0'))
-  } else {
-    button.setAttribute('aria-expanded', 'false')
-    menu.setAttribute('aria-hidden', 'true')
-    menuLinks.forEach(link => link.setAttribute('tabindex', '-1'))
-  }
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  menu.inert = !isOpen
 })
 ```
+
+Теперь закрытое меню не ловит фокус с клавиатуры:
 
 <iframe title="Плавное выпадающее меню" src="demos/final/" height="450"></iframe>
 
@@ -308,17 +321,23 @@ button.addEventListener('click', (e) => {
 
 ```html
 <div class="container">
-  <button class="button" aria-expanded="false" aria-controls="list">Меню</button>
+  <button
+    class="button"
+    aria-expanded="false"
+    aria-controls="list"
+  >
+    Меню
+  </button>
 
-  <ul class="menu" id="list" aria-hidden="true">
+  <ul class="menu" id="list" inert>
     <li class="menu-item">
-      <a href="#" class="menu-link" tabindex="-1">Винни-Пух</a>
+      <a href="#" class="menu-link">Винни-Пух</a>
     </li>
     <li class="menu-item">
-      <a href="#" class="menu-link" tabindex="-1">Тигра</a>
+      <a href="#" class="menu-link">Тигра</a>
     </li>
     <li class="menu-item">
-      <a href="#" class="menu-link" tabindex="-1">Пятачок</a>
+      <a href="#" class="menu-link">Пятачок</a>
     </li>
   </ul>
 </div>
@@ -343,7 +362,9 @@ button.addEventListener('click', (e) => {
 .menu {
   position: relative;
   display: grid;
-  margin-block-start: 0.5lh;
+  margin-block: 0.5lh 0;
+  padding: 0;
+  list-style: none;
   background-color: #f28482;
 
   overflow: hidden;
@@ -359,6 +380,8 @@ button.addEventListener('click', (e) => {
 .menu-link {
   display: block;
   padding: 0.5lh 80px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .menu-link:hover,
@@ -375,20 +398,13 @@ button.addEventListener('click', (e) => {
 ```js
 const button = document.querySelector('.button')
 const menu = document.querySelector('.menu')
-const menuLinks = document.querySelectorAll('.menu-link')
 
-button.addEventListener('click', (e) => {
+button.addEventListener('click', () => {
   button.classList.toggle('active')
+  const isOpen = button.classList.contains('active')
 
-  if (button.classList.contains('active')) {
-    button.setAttribute('aria-expanded', 'true')
-    menu.setAttribute('aria-hidden', 'false')
-    menuLinks.forEach(link => link.setAttribute('tabindex', '0'))
-  } else {
-    button.setAttribute('aria-expanded', 'false')
-    menu.setAttribute('aria-hidden', 'true')
-    menuLinks.forEach(link => link.setAttribute('tabindex', '-1'))
-  }
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  menu.inert = !isOpen
 })
 ```
 
