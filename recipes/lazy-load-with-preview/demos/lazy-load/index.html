@@ -21,48 +21,40 @@
     }
 
     .lazy-image {
+      position: relative;
+      overflow: hidden;
       width: 300px;
       height: 250px;
+    }
+
+    .lazy-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--preview) center / cover;
+      filter: blur(8px);
+      scale: 1.1;
+    }
+
+    .lazy-image img {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      filter: blur(20px);
     }
   </style>
 </head>
 <body>
-  <img
-    src="images/lazy-frog-small.jpg"
-    data-src="images/lazy-frog-large.jpg"
-    alt="Лягушка"
+  <div
     class="lazy-image"
+    style="--preview: url(data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAAAQBgCdASogABQAPqlEnUmmI6MhMAwAwBUJaABWag2bdA7wHK6OqfXOpNGT4Kd6NbtZENPrPa2t58wA/uzEboRryuOr/Yf1eWTRMyWhcc7nXcueMuZN75bWHZA+9/Dqy8o3CVn+Zos5DT0B73oOszCWFksGH74qRUWZVKbyI+BDjsouq5g2knM9I3c7KqFOaUFw0KsP/Y7LRgdYBSb1N4DEumszIMWwAS3Jo3c1v6Ey/W0he8XENQmvAQCH+687Fg+7x9AtLYFsHaNJnhqT7lbrqBZE6y6zTHrG4rl85EcvUHoN53Ehs9io/+bDnf7VtlCg5RVMoZuOCXAA)"
   >
-  <script>
-    const lazyImages = document.querySelectorAll('.lazy-image')
-
-    function loadFullImage(image) {
-      const fullImage = new Image()
-      fullImage.src = image.dataset.src
-      fullImage.decode()
-        .then(function() {
-          image.src = fullImage.src
-          image.style.filter = 'none'
-        })
-        .catch(function() {
-          image.style.filter = 'none'
-        })
-    }
-
-    const observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          observer.unobserve(entry.target)
-          loadFullImage(entry.target)
-        }
-      })
-    }, { rootMargin: '200px' })
-
-    lazyImages.forEach(function(image) {
-      observer.observe(image)
-    })
-  </script>
+    <img
+      src="images/lazy-frog-large.jpg"
+      alt="Лягушка"
+      loading="lazy"
+    >
+  </div>
 </body>
 </html>
