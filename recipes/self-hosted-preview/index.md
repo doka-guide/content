@@ -1,25 +1,36 @@
 ---
 title: "Как сделать превью проекта на собственном сервере"
-description: "Решение позволяет сделать простую реализацию превью «у себя» из PR/MR."
+description: "Как собирать превью пулреквестов на своём сервере с помощью GitHub Actions и Nginx"
 authors:
   - igsekor
+contributors:
+  - solarrust
 tags:
   - article
 ---
 
 ## Задача
 
-Почти всегда в проекте существует задача смотреть на текущие сборки из неосновной ветки репозитория. В крупных проектах есть инженеры, которые занимаются такими задачами. А что, если вы один на проекте? А что, если вы работаете в опенсорс? А что, если у вас совсем маленькая команда и нет возможности нанимать инженеров с нужным опытом?
+В проекте часто нужно смотреть сборки из неосновной ветки репозитория. В крупных проектах этим занимаются отдельные инженеры. А что, если вы один на проекте, работаете над проектом с открытым кодом или у вас маленькая команда без нужных специалистов?
 
-Есть несколько готовых сервисов. Если вы работаете над статическим сайтом, можно использовать [GitHub Pages](https://pages.github.com), [Netlify](https://docs.netlify.com/site-deploys/deploy-previews/) или [Surge](https://surge.sh). Но это не всегда удобно по целому ряду причин. А вот если есть свой выделенный сервер, возможности резко увеличиваются. Почему бы и не использовать уже имеющийся у вас ресурс?
+Есть готовые сервисы. Для статического сайта подойдут [GitHub Pages](https://pages.github.com), [Netlify](https://docs.netlify.com/deploy/deploy-types/deploy-previews/) или [Surge](https://surge.sh). Но если есть свой выделенный сервер, возможностей гораздо больше. Почему бы не использовать уже имеющийся ресурс?
 
 ## Готовое решение
 
-Моё решение основано на использовании веб-сервера [Nginx](https://nginx.org), зато кроме него ничего не понадобится. С другой стороны, вы всегда сможете приспособить моё решение под свои нужды.
+Моё решение использует веб-сервер [Nginx](https://nginx.org), а кроме него понадобятся только стандартные утилиты: `certbot`, `rsync` и `cron`. При этом решение легко приспособить под свои нужды.
 
-Итак, давайте конкретизируем ситуацию. Например, у вас есть репозиторий на GitHub _https://github.com/success-org/success-net_ с проектом вашего статического сайта _success.net_ на движке [11ty](https://www.11ty.dev), над которым активно работает команда разработчиков. На GitHub удобно использовать [GitHub Actions](https://docs.github.com/en/actions) для сборки сайта, а Nginx используется на сервере в качестве веб-сервера. Задача состоит в том, чтобы смотреть превью сайта с новыми материалами, фичами или исправленными багами из пулреквестов. Превью будут доступны по адресу `https://0000.dev.success.net`, где вместо `0000` будет номер пулреквеста. Развёртывание сайта будет проходить от имени пользователя `deploy` на сервере, приватный ключ от которого нужно предварительно добавить в список переменных репозитория под именем `DEPLOY_KEY`. Соответствующая страница настроек будет доступна в нашем примере по ссылке _https://github.com/success-org/success-net/settings/secrets/actions_.
+Разберём пример. У вас есть репозиторий _https://github.com/success-org/success-net_. В нём лежит статический сайт _success.net_ на движке [11ty](https://www.11ty.dev), над ним работает команда разработчиков. Сайт собирает [GitHub Actions](https://docs.github.com/en/actions), а на сервере работает Nginx.
 
-Создайте в директории _.github/workflows_ новый файл конфигурации для GitHub Actions. Назовём этот файл _pr-preview.yml_:
+Цель — смотреть превью сайта из каждого пулреквеста. Превью будет доступно по адресу `https://0000.dev.success.net`, где `0000` — номер пулреквеста.
+
+Воркфлоу, то есть файл с описанием сборки для GitHub Actions, соберёт сайт и скопирует его на сервер по SSH. Nginx отдаст каждую сборку на своём поддомене.
+
+Сайт на сервер выкладывает пользователь `deploy`. Добавьте два секрета на странице настроек репозитория, в нашем примере это _https://github.com/success-org/success-net/settings/secrets/actions_:
+
+- `DEPLOY_KEY` — приватный ключ пользователя `deploy`.
+- `KNOWN_HOSTS` — публичный ключ сервера. Получите его один раз командой `ssh-keyscan dev.success.net`. Сверьте отпечаток с ключом на самом сервере через `ssh-keygen -lf` и сохраните вывод `ssh-keyscan` в секрет.
+
+Создайте в директории _.github/workflows_ новый воркфлоу. Назовём его _pr-preview.yml_:
 
 ```yaml
 name: PR Preview
@@ -27,95 +38,146 @@ name: PR Preview
 on:
   pull_request:
 
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   pr-preview:
+    if: >-
+      ${{ !github.event.pull_request.head.repo.fork
+      && github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     env:
-      DEPLOY_DOMAIN: https://${{ github.event.pull_request.number }}.dev.success.net
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      PATH_TO_CONTENT: ./content
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      SERVER: deploy@dev.success.net
+      RUN_URL: >-
+        ${{ format('{0}/{1}/actions/runs/{2}',
+        github.server_url, github.repository, github.run_id) }}
     steps:
       - name: Загрузка проекта
-        uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+        uses: actions/checkout@v7
+      - name: Установка Node.js и кэширование модулей
+        uses: actions/setup-node@v7
         with:
-          node-version: 16
-      - name: Кэширование модулей
-        uses: actions/cache@v3
-        env:
-          cache-name: cache-node-modules
+          node-version: 26
+          cache: npm
+      - name: Сообщение о начале публикации превью
+        uses: marocchino/sticky-pull-request-comment@v3
         with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
-      - name: Получение идентификатора
-        id: check
-        run: |
-          check_suite_url=$(curl -s -H "Accept: application/vnd.github.v3+json" https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }} | jq -r '.check_suite_url')
-          check_run_id=$(curl -s -H "Accept: application/vnd.github.v3+json" $check_suite_url/check-runs | jq '.check_runs[] | .id')
-          echo "check_id=$check_run_id" >> $GITHUB_OUTPUT
+          header: preview
+          message: >-
+            Идёт сборка и публикация превью…
+            [Подробнее](${{ env.RUN_URL }})
       - name: Установка модулей
         run: npm ci
-      - name: Сообщение о начале публикации превью
-        uses: hasura/comment-progress@v2.2.0
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          number: ${{ github.event.pull_request.number }}
-          id: preview-${{ github.event.pull_request.number }}
-          message: "Идёт сборка и публикация превью... [Подробнее](https://github.com/${{ github.repository }}/runs/${{ steps.check.outputs.check_id }}?check_suite_focus=true)"
-          recreate: true
       - name: Установка ключа для пользователя
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
         run: |
           set -eu
-          mkdir "$HOME/.ssh"
-          echo "${{ secrets.DEPLOY_KEY }}" > "$HOME/.ssh/success_deploy"
-          chmod 600 "$HOME/.ssh/success_deploy"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/success_deploy
+          printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/success_deploy
       - name: Сборка и публикация сайта
-        id: build-preview
-        continue-on-error: true
         run: |
           cp .env.success .env
           npm run preview
-          ssh -i $HOME/.ssh/success_deploy -o StrictHostKeyChecking=no deploy@dev.success.net mkdir -p /web/sites/dev.success.net/content/${{ github.event.pull_request.number }}
-          cd dist && rsync -e "ssh -i $HOME/.ssh/success_deploy -o StrictHostKeyChecking=no" --archive --progress --compress --delete . deploy@dev.success.net:/web/sites/dev.success.net/content/${{ github.event.pull_request.number }}
-          echo "Ссылка на превью — ${{ env.DEPLOY_DOMAIN }}"
-          echo -e "${{ steps.links.outputs.list }}"
+          DEPLOY_PATH="/web/sites/dev.success.net/pr/$PR"
+          ssh -i ~/.ssh/success_deploy "$SERVER" \
+            mkdir -p "$DEPLOY_PATH"
+          rsync -e "ssh -i $HOME/.ssh/success_deploy" \
+            --archive --progress --compress --delete \
+            dist/ "$SERVER:$DEPLOY_PATH"
+          echo "Ссылка на превью — https://$PR.dev.success.net"
       - name: Сообщение о неудаче публикации превью
-        uses: hasura/comment-progress@v2.2.0
+        uses: marocchino/sticky-pull-request-comment@v3
         if: failure()
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          number: ${{ github.event.pull_request.number }}
-          id: preview-${{ github.event.pull_request.number }}
-          message: "Превью контента из ${{ github.event.after }} не опубликовано. Ошибка сборки или публикации. [Подробнее](https://github.com/${{ github.repository }}/runs/${{ steps.check.outputs.check_id }}?check_suite_focus=true)"
-          fail: true
-          recreate: true
+          header: preview
+          message: >-
+            Превью контента из ${{ env.SHA }} не опубликовано.
+            Ошибка сборки или публикации.
+            [Подробнее](${{ env.RUN_URL }})
       - name: Сообщение об успехе публикации превью
-        uses: hasura/comment-progress@v2.2.0
-        if: success()
+        uses: marocchino/sticky-pull-request-comment@v3
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          number: ${{ github.event.pull_request.number }}
-          id: preview-${{ github.event.pull_request.number }}
-          message: '[Превью контента](${{ env.DEPLOY_DOMAIN }}) из ${{ github.event.after }} опубликовано'
-          recreate: true
+          header: preview
+          message: >-
+            [Превью](https://${{ env.PR }}.dev.success.net)
+            контента из ${{ env.SHA }} опубликовано
 ```
 
-Готовый GitHub Action [hasura/comment-progress](https://github.com/marketplace/actions/comment-progress) позволяет оставлять комментарии к пулреквесту. Проверьте последнюю версию перед формированием файла конфигурации.
+Готовый GitHub Action [`marocchino/sticky-pull-request-comment`](https://github.com/marketplace/actions/sticky-pull-request-comment) оставляет комментарий к пулреквесту и на каждом шаге правит его на месте: комментарии с одинаковым `header` считаются одним. Чтобы писать комментарии, токену `GITHUB_TOKEN` нужно право `pull-requests: write` — его выдаёт блок `permissions`.
+
+Если один из шагов упадёт, GitHub пропустит следующие шаги без условия `if`: по умолчанию у них стоит `if: success()`. Шаги с `if: failure()` выполнятся, поэтому джоба сообщит об ошибке в комментарии.
+
+Секреты попадают в команды через переменные окружения из блока `env:`. Их не подставляют выражением прямо в текст команды. Иначе GitHub вставит значение в скрипт до запуска, и кавычки или спецсимволы в нём сломают команду.
+
+Условие `if` на джобе не запускает её для пулреквестов, которым GitHub не передаёт секреты:
+
+- из форков;
+- от Dependabot, бота GitHub для обновления зависимостей.
+
+Блок `concurrency` отменяет предыдущую сборку, если в пулреквест пришёл новый коммит.
+
+Перед тем как сохранить файл, проверьте последние версии всех готовых GitHub Actions.
 
 <aside>
 
-📚 В этой статье используем сертификаты Let’s Encrypt для нашего сайта. Если не знаете, как с ними работать, прочитайте рецепт «[Установка сертификатов Let’s Encrypt](/recipes/lets-encrypt-nginx/)». Если хотите узнать о сертификатах в общем, прочитайте статью «[SSL-сертификаты](/recipes/lets-encrypt-nginx/)».
+⚠️ Воркфлоу на событие `pull_request` GitHub берёт из ветки пулреквеста. Значит, любой, кто может пушить в репозиторий, может изменить воркфлоу и получить ключ `DEPLOY_KEY`. Давайте право записи в репозиторий только тем, кому доверяете доступ к серверу.
 
 </aside>
 
-Примерный файл конфигурации для Nginx:
+Директории закрытых пулреквестов останутся на сервере. Удаляйте их отдельным воркфлоу, например, _pr-preview-cleanup.yml_:
+
+```yaml
+name: PR Preview Cleanup
+
+on:
+  pull_request:
+    types: [closed]
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  cleanup:
+    if: >-
+      ${{ !github.event.pull_request.head.repo.fork
+      && github.actor != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    env:
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Установка ключа для пользователя
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
+        run: |
+          set -eu
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/success_deploy
+          printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/success_deploy
+      - name: Удаление превью
+        run: |
+          ssh -i ~/.ssh/success_deploy deploy@dev.success.net \
+            rm -rf "/web/sites/dev.success.net/pr/$PR"
+```
+
+У воркфлоу удаления та же группа `concurrency`, что и у сборки. Поэтому они не идут одновременно: если пулреквест закрыли во время сборки, GitHub её отменит.
+
+GitHub не запускает воркфлоу на событие `pull_request`, если в пулреквесте есть конфликт. Директории таких пулреквестов удаляйте вручную.
+
+Теперь настройте сервер. Nginx должен отдавать каждое превью на своём поддомене. Примерный файл конфигурации:
 
 ```nginxconf
 server {
@@ -126,71 +188,117 @@ server {
     access_log /web/sites/dev.success.net/logs/access.log;
 
     location / {
-      return 301 https://$http_host$request_uri;
+      return 301 https://$host$request_uri;
     }
 }
 
 server {
-    listen 443 ssl http2;
-    server_name *.dev.success.net;
+    listen 443 ssl;
+    http2 on;
+    server_name ~^(?<pr>[0-9]+)\.dev\.success\.net$;
 
     brotli on;
 
-    ssl_certificate /etc/letsencrypt/live/dev.success.net/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/dev.success.net/privkey.pem;
+    ssl_certificate
+        /etc/letsencrypt/live/dev.success.net/fullchain.pem;
+    ssl_certificate_key
+        /etc/letsencrypt/live/dev.success.net/privkey.pem;
 
-    if ($host ~* "^([0-9]+)\.dev.success.net$") {
-        set $pr $1;
-        break;
-    }
-
-    root /web/sites/dev.success.net/$pr;
+    root /web/sites/dev.success.net/pr/$pr;
 
     error_log /web/sites/dev.success.net/logs/error.log;
     access_log /web/sites/dev.success.net/logs/access.log;
 
-    #index index.html;
+    error_page 404 /404.html;
 
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri/ =404;
     }
-
 }
 
 ```
 
-Файлы со списками ошибок и удачных сессий сайта хранятся на сервере в директории _/web/sites/dev.success.net/logs/_. Эталонная сборка сайта из основной ветки хранится в директории _/web/sites/success.net/www/_. Сборки сайта из пулреквестов хранятся в директориях _/web/sites/dev.success.net/0000_. В файле конфигурации переменная `$pr` отвечает за номер пулреквеста.
+В файле конфигурации переменная `$pr` отвечает за номер пулреквеста: Nginx берёт её из именованной группы в регулярном выражении `server_name`. Сборки сайта из пулреквестов хранятся в директориях _/web/sites/dev.success.net/pr/0000/_. Журналы ошибок и всех запросов к сайту хранятся в директории _/web/sites/dev.success.net/logs/_.
 
-Поскольку здесь используется много поддоменов, то обычные сертификаты Let’s Encrypt не подходят, надо использовать Wild Card сертификаты. Они создаются следующим способом:
+В старых версиях Nginx конфигурацию нужно поправить:
 
-1. Выполняется команда `/usr/bin/certbot certonly --manual --preferred-challenges=dns --email hi@success.net --agree-tos -d *.success.net`. В ходе выполнения этой команды нужно зайти на DNS-сервер, вписать нужную TXT-запись и нажать клавишу <kbd>Enter</kbd> в терминале, что всё готово. В результате будут сгенерированы два файла: _fullchain.pem_ (сертификат) и _privkey.pem_ (приватный ключ).
-1. Копируются файлы в нужную директорию. В нашей конфигурации эти файлы хранятся в директории по умолчанию _/etc/letsencrypt/live/dev.success.net/_.
+- До версии 1.25.1 вместо `http2 on` пишите `listen 443 ssl http2;`.
+- До версии 1.27.3 по умолчанию включены устаревшие TLS 1.0 и TLS 1.1. Отключите их строкой `ssl_protocols TLSv1.2 TLSv1.3;` в блоке `http`. В блоке `server` Nginx может её не учесть, если это не сервер по умолчанию.
 
-Очевидно, что такой способ хранения версий сайтов далёк от идеального. Способов оптимизации довольно много, но можно использовать простой — периодически заменять файлы, которые не отличаются от хранящихся в эталонной версии, на символические ссылки. Вот такой скрипт можно хранить в директорию _/web/sites/dev.success.net/_ под именем _symlinks.sh_:
+Директива `brotli` работает только с модулем `ngx_brotli`. Если модуля нет, пишите `gzip on;`.
+
+<aside>
+
+📚 В этой статье используем сертификаты Let’s Encrypt для нашего сайта. Если не знаете, как с ними работать, прочитайте рецепт «[Установка сертификатов Let’s Encrypt](/recipes/lets-encrypt-nginx/)». Если хотите узнать о сертификатах в общем, прочитайте статью «[SSL-сертификаты](/tools/ssl-certificates/)».
+
+</aside>
+
+Каждый пулреквест добавляет новый поддомен. Выпускать сертификат на каждый долго, к тому же можно упереться в лимиты Let’s Encrypt. Поэтому удобнее один wildcard-сертификат: его выпускают на имя со звёздочкой, и он подходит для всех поддоменов.
+
+Wildcard-сертификат действует только на один уровень поддоменов. Для адресов вида `0000.dev.success.net` нужен сертификат на `*.dev.success.net`, а не на `*.success.net`. Получите его так:
+
+1. Выполните команду `/usr/bin/certbot certonly --manual --preferred-challenges=dns --email hi@success.net --agree-tos --cert-name dev.success.net -d '*.dev.success.net'`. Команда покажет TXT-запись. Добавьте её в DNS у своего провайдера и нажмите <kbd>Enter</kbd> в терминале.
+1. Утилита `certbot` сохранит файлы сертификата в директорию `/etc/letsencrypt/live/dev.success.net/`. Этот путь и указан в конфигурации Nginx. Флаг `--cert-name` задаёт последнюю часть пути. Nginx нужны два файла из неё: _fullchain.pem_ (сертификат) и _privkey.pem_ (приватный ключ).
+
+Сертификат, полученный с флагом `--manual`, не продлевается автоматически: команду придётся повторять до окончания срока действия. Писем об окончании срока Let’s Encrypt больше не присылает, а сам срок постепенно сокращает с 90 до 45 дней. Чтобы продление работало само, используйте плагин `certbot` для вашего DNS-провайдера, например, `certbot-dns-cloudflare`.
+
+Каждое превью — полная копия сайта, и вместе они занимают много места на диске. Большинство файлов в нём совпадают с эталонной сборкой из основной ветки, она лежит в _/web/sites/success.net/www/_. Такие файлы можно периодически заменять жёсткими ссылками на эталон. Жёсткая ссылка — это второе имя того же файла на диске.
+
+Символическая ссылка не подходит. Она указывает на имя файла, и после обновления основной ветки превью показало бы новую версию.
+
+Сохраните скрипт в директории _/web/sites/dev.success.net/_ под именем _hardlinks.sh_:
 
 ```bash
-# Получаем список поддиректорий с собранными версиями сайта
-ls -l /web/sites/dev.success.net/pr/ > buffer1.sh
+#!/bin/sh
+set -eu
 
-# Автозаменой вывода команды `ls -l` трансформируем скрипт, чтобы можно было ходить по директориям
-sed -r 's/drwxr-xr-x. [0-9]+ deploy deploy [0-9]+ [A-Za-z]+ [ ]*[0-9]+ [0-9]+[:][0-9]+ /cd \/web\/sites\/dev.success.net\/pr\//g' buffer1.sh > buffer2.sh
-rm -f buffer1.sh
+# Эталонная сборка сайта из основной ветки
+REFERENCE=/web/sites/success.net/www
 
-# Сравниваем файлы с эталонной версией сайта, формируем список кандидатов на символические ссылки, записываем в отдельные скрипты в директориях и в скрипт `pr.sh`
-sed -r 's/$/ \&\& diff -rqs \/web\/sites\/success.net\/www .\/ | grep "identical" > ln.sh \&\& sed -i "s\/ are identical\/\/g" ln.sh \&\& sed -i "s\/ and\/\/g" ln.sh \&\& sed -i "s\/Files \/ln -sf \/g" ln.sh \&\& sh ln.sh \&\& rm -f ln.sh/g' buffer2.sh > pr.sh
-rm -f buffer2.sh
-
-# Выполняем и удаляем после исполнения `pr.sh`
-sh pr.sh
-rm -f pr.sh
+# Обходим поддиректории с собранными версиями сайта
+for dir in /web/sites/dev.success.net/pr/*/; do
+  # Если превью нет, шаблон не раскрывается — пропускаем его
+  [ -d "$dir" ] || continue
+  cd "$dir"
+  # Ищем файлы, которые совпадают с эталонной версией сайта
+  diff -rqs "$REFERENCE" . |
+    grep ' are identical$' |
+    sed -e 's/^Files //' -e 's/ and / /' \
+        -e 's/ are identical$//' |
+    while read -r source target; do
+      # Уже жёсткая ссылка с прошлого запуска — пропускаем
+      [ "$source" -ef "$target" ] && continue
+      ln -f "$source" "$target"
+    done
+done
 ```
 
-Важно выставить необходимые права доступа. В примере предполагается, что владелец всех файлов и поддиректорий в директории _/web/sites/_ — `deploy:deploy`.
+Скрипт работает при четырёх условиях:
 
-Остаётся сделать запуск скрипта _symlinks.sh_ по расписанию. Например, сделаем так, чтобы это происходило каждое утро в 5:00. Для этого воспользуемся службой _cron_ и создадим файл _deploy_ в директории _/etc/cron.d/_:
+- В именах файлов нет пробелов.
+- _/web/sites/success.net/_ и _/web/sites/dev.success.net/_ лежат на одном диске или томе. Жёсткая ссылка не может вести в другую файловую систему.
+- У пользователя, который запускает скрипт, есть право записи в директории превью.
+- Пользователь может создать жёсткую ссылку на файлы эталона. В большинстве дистрибутивов Linux включена защита `fs.protected_hardlinks`: она разрешает ссылку только на свой файл или на файл, который пользователь может читать и менять.
+
+Проще всего, когда эталоном и превью владеет один пользователь. В примере владелец всех файлов и поддиректорий в _/web/sites/_ — `deploy:deploy`.
+
+После работы скрипта файл эталона и файл превью — один и тот же файл на диске. Если изменить его на месте, изменятся и эталон, и все превью. `rsync` по умолчанию так не делает: он записывает новую версию во временный файл и переименовывает его в старое имя, а сам старый файл не трогает. Поэтому:
+
+- обновляйте и эталон, и превью через `rsync` без флага `--inplace`;
+- не собирайте сайт прямо в _/web/sites/success.net/www/_;
+- не копируйте туда файлы через `cp`.
+
+Остаётся запускать скрипт по расписанию, например, каждое утро в 5:00. Для этого создайте файл _deploy_ в директории _/etc/cron.d/_:
 
 ```bash
-0 5 * * * deploy sh /web/sites/dev.doka.guide/symlinks.sh
+0 5 * * * deploy sh /web/sites/dev.success.net/hardlinks.sh
 ```
 
-Получилось несложное решение для реализации превью. Любой из предложенных шагов можно использовать и отдельно, применяйте с умом! 🙃
+Служба _cron_ пропустит файл, если:
+
+- владелец файла не `root`;
+- группа или остальные пользователи могут менять файл;
+- в имени файла есть точки, это правило _cron_ в Debian и Ubuntu;
+- последняя строка не заканчивается переводом строки.
+
+Получилось несложное решение для превью. Любой из предложенных шагов можно использовать и отдельно, применяйте с умом! 🙃
