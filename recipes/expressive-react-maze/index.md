@@ -658,13 +658,7 @@ const getBall = useCallback(() => {
 
 Попробуйте сами.
 
-<iframe title="Демо игры с собачкой и мячиком" src="https://maze-demo.hellsquirrel.dev" height="650"></iframe>
-
-<aside>
-
-⚠️ Демка собрана по первой версии статьи. В ней собачка срезает углы по диагонали, а код выше ведёт её только вниз и вбок.
-
-</aside>
+<iframe title="Собачка бежит за мячиком через лабиринт" src="demos/maze/" height="640"></iframe>
 
 ## Посмотрите на лабиринт
 
