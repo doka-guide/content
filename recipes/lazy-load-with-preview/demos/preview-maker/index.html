@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Генератор превью — Ленивая загрузка картинок с размытым превью — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .button:hover,
+    .button:focus-visible,
+    .file-input:focus-visible + .button {
+      outline: 2px solid #2E9AFF;
+    }
+
+    /* Прячем стандартное поле, кнопкой служит подпись */
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .width {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .width-input {
+      width: 120px;
+      accent-color: #2E9AFF;
+    }
+
+    .width-value {
+      min-width: 50px;
+    }
+
+    /* Превью размыто так же, как в рецепте */
+    .preview {
+      position: relative;
+      overflow: hidden;
+      width: min(300px, 100%);
+      aspect-ratio: 8 / 5;
+    }
+
+    .preview::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--preview) center / cover;
+      filter: blur(8px);
+      scale: 1.1;
+    }
+
+    .info {
+      color: rgb(255 255 255 / 0.6);
+      text-align: center;
+    }
+
+    .output {
+      width: min(500px, 100%);
+      height: 90px;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font-family: monospace;
+      font-size: 12px;
+      resize: none;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <input
+      class="file-input"
+      id="file"
+      type="file"
+      accept="image/*"
+    >
+    <label class="button" for="file">Выбрать картинку</label>
+    <label class="width">
+      Ширина
+      <input
+        class="width-input"
+        type="range"
+        min="16"
+        max="64"
+        step="4"
+        value="32"
+      >
+      <span class="width-value">32 px</span>
+    </label>
+  </div>
+
+  <div class="preview"></div>
+  <p class="info">Картинка не уходит на сервер, превью делает браузер</p>
+
+  <textarea
+    class="output"
+    aria-label="Строка с превью"
+    readonly
+  ></textarea>
+  <button class="button copy-button" type="button">Скопировать</button>
+
+  <script>
+    const fileInput = document.querySelector('.file-input')
+    const widthInput = document.querySelector('.width-input')
+    const widthValue = document.querySelector('.width-value')
+    const preview = document.querySelector('.preview')
+    const info = document.querySelector('.info')
+    const output = document.querySelector('.output')
+    const copyButton = document.querySelector('.copy-button')
+
+    const image = new Image()
+    let fileUrl = null
+
+    // Chrome добавляет в WebP цветовой профиль на 456 байт.
+    // Для размытого превью он не нужен: оставляем только картинку
+    function removeColorProfile(dataUrl) {
+      const file = atob(dataUrl.slice(dataUrl.indexOf(',') + 1))
+      let offset = 12
+
+      while (offset + 8 <= file.length) {
+        const id = file.slice(offset, offset + 4)
+        const size = file.charCodeAt(offset + 4)
+          + file.charCodeAt(offset + 5) * 256
+          + file.charCodeAt(offset + 6) * 65536
+        const end = offset + 8 + size + size % 2
+
+        if (id === 'VP8 ') {
+          const chunk = file.slice(offset, end)
+          const riffSize = 4 + chunk.length
+          const header = 'RIFF' + String.fromCharCode(
+            riffSize % 256,
+            Math.floor(riffSize / 256) % 256,
+            Math.floor(riffSize / 65536) % 256,
+            0
+          ) + 'WEBP'
+          return 'data:image/webp;base64,' + btoa(header + chunk)
+        }
+        offset = end
+      }
+
+      return dataUrl
+    }
+
+    // 1 байт, 2 байта, 5 байт
+    function pluralizeBytes(number) {
+      const lastDigit = number % 10
+      const lastTwoDigits = number % 100
+
+      if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+        return 'байт'
+      }
+      if (lastDigit === 1) {
+        return 'байт'
+      }
+      if (lastDigit >= 2 && lastDigit <= 4) {
+        return 'байта'
+      }
+      return 'байт'
+    }
+
+    function makePreview() {
+      const width = Number(widthInput.value)
+      const ratio = image.naturalHeight / image.naturalWidth
+      const height = Math.max(1, Math.round(width * ratio))
+
+      // Уменьшаем картинку на непрозрачном холсте
+      const canvas = document.createElement('canvas')
+      canvas.width = width
+      canvas.height = height
+      const context = canvas.getContext('2d', { alpha: false })
+      context.imageSmoothingQuality = 'high'
+      context.drawImage(image, 0, 0, width, height)
+
+      // Если браузер не умеет сохранять в WebP, он вернёт PNG.
+      // Тогда берём JPEG: он легче
+      let dataUrl = canvas.toDataURL('image/webp', 0.6)
+      if (dataUrl.startsWith('data:image/webp')) {
+        dataUrl = removeColorProfile(dataUrl)
+      } else {
+        dataUrl = canvas.toDataURL('image/jpeg', 0.6)
+      }
+
+      const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1)
+      const bytes = atob(base64).length
+      const format = dataUrl.startsWith('data:image/webp') ? 'WebP' : 'JPEG'
+
+      preview.style.setProperty('--preview', `url(${dataUrl})`)
+      preview.style.aspectRatio = `${image.naturalWidth} / ${image.naturalHeight}`
+      info.textContent = `${width} × ${height} пикселей, ${format}, ${bytes} ${pluralizeBytes(bytes)}`
+      output.value = dataUrl
+    }
+
+    image.addEventListener('load', function() {
+      if (!image.naturalWidth) {
+        info.textContent = 'У картинки нет размеров, попробуйте другую'
+        return
+      }
+      makePreview()
+    })
+    image.addEventListener('error', function() {
+      info.textContent = 'Не получилось открыть картинку, попробуйте другую'
+      preview.style.removeProperty('--preview')
+      output.value = ''
+    })
+
+    fileInput.addEventListener('change', function() {
+      const file = fileInput.files[0]
+      if (!file) {
+        return
+      }
+      if (fileUrl) {
+        URL.revokeObjectURL(fileUrl)
+      }
+      fileUrl = URL.createObjectURL(file)
+      image.src = fileUrl
+    })
+
+    widthInput.addEventListener('input', function() {
+      widthValue.textContent = `${widthInput.value} px`
+      if (image.complete && image.naturalWidth) {
+        makePreview()
+      }
+    })
+
+    function showButtonText(text) {
+      copyButton.textContent = text
+      setTimeout(function() {
+        copyButton.textContent = 'Скопировать'
+      }, 2000)
+    }
+
+    copyButton.addEventListener('click', function() {
+      navigator.clipboard.writeText(output.value)
+        .then(function() {
+          showButtonText('Скопировано')
+        })
+        .catch(function() {
+          // Буфер обмена недоступен — выделяем текст для ручного копирования
+          output.select()
+          showButtonText('Строка выделена, скопируйте её')
+        })
+    })
+
+    // Для начала показываем превью лягушки из первой демки
+    image.src = '../lazy-load/images/lazy-frog-large.jpg'
+  </script>
+</body>
+</html>
