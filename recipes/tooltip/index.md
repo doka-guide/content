@@ -10,6 +10,8 @@ keywords:
   - intersection observer
   - popover
   - css anchor positioning
+  - interestfor
+  - anchored
 related:
   - a11y/role-tooltip
   - html/popover
@@ -29,11 +31,15 @@ tags:
 - статичный — будет показываться только с одной, заранее выбранной, стороны;
 - адаптивный — будет появляться сверху, справа, снизу и слева от элемента в зависимости от наличия свободного места на экране.
 
-В статье разберём три способа создания тултипа:
+В статье разберём пять способов создания тултипа:
 
 1. Статичный.
 1. Адаптивный на основе [Intersection Observer](/js/intersection-observer/).
 1. Адаптивный на основе [Popover API](/html/popover/) и [CSS Anchor Positioning](/css/anchor-positioning-guide/).
+1. Адаптивный без JavaScript на основе атрибута `interestfor`.
+1. Адаптивный с одним хвостиком на основе [anchored-запросов](/css/container/).
+
+Четвёртый способ пока работает только в Chrome и Edge. В пятом только в них у тултипа появится хвостик.
 
 ## Статичный
 
@@ -1117,6 +1123,200 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 })
 ```
 
+## Адаптивный без JavaScript на основе `interestfor`
+
+<aside>
+
+⚠️ Рецепт работает не во всех браузерах. Атрибут `interestfor` поддерживают только Chrome и Edge со 142 версии. В Firefox и Safari тултип не откроется. Для них подключите [полифил `interestfor`](https://github.com/mfreed7/interestfor) или используйте рецепт на основе Popover API и CSS Anchor Positioning.
+
+</aside>
+
+В предыдущем рецепте тултип показывает и скрывает JavaScript. Атрибут `interestfor` делает это сам.
+
+### Готовое решение
+
+Добавим кнопке атрибут `interestfor` с `id` тултипа. Тултипу поставим `popover="hint"`:
+
+```html
+<button
+  class="button tooltip-anchor"
+  id="tooltip-anchor"
+  interestfor="tooltip"
+  aria-describedby="tooltip"
+>
+  ❤️
+</button>
+<div
+  class="tooltip"
+  id="tooltip"
+  role="tooltip"
+  popover="hint"
+>
+  <div class="tooltip-content">
+    Добавить в «Избранное»
+  </div>
+</div>
+```
+
+Стили возьмём из предыдущего рецепта без изменений. JavaScript не нужен.
+
+Наведите курсор на кнопку, а потом переведите его на тултип. Тултип не закроется. Кнопку тоже можно перетаскивать.
+
+<iframe title="Адаптивный тултип на основе interestfor" src="demos/adaptive-interestfor/" height="480"></iframe>
+
+### Разбор решения
+
+Атрибут `interestfor` связывает кнопку с тултипом по `id`. Браузер показывает тултип, когда пользователь:
+
+- наводит курсор на кнопку;
+- переводит на неё фокус с клавиатуры;
+- долго нажимает на неё на сенсорном экране.
+
+Тултип закрывается, когда курсор уходит и с кнопки, и с тултипа, когда кнопка теряет фокус и по нажатию <kbd>Escape</kbd>. Поэтому тултип выполняет требование 1.4.13 из [WCAG](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus), руководства по доступности веб-контента: подсказку можно прочитать под экранной лупой.
+
+Перед показом и скрытием браузер ждёт небольшую паузу. Её можно поменять свойством `interest-delay`:
+
+```css
+.tooltip-anchor {
+  interest-delay: 0.2s;
+}
+```
+
+Полифил не понимает это свойство. Если подключили полифил, продублируйте значение в пользовательском свойстве:
+
+```css
+.tooltip-anchor {
+  interest-delay: 0.2s;
+  --interest-delay: 0.2s;
+}
+```
+
+Привязка к кнопке и хвостики работают так же, как в предыдущем рецепте.
+
+## Адаптивный на основе anchored-запросов
+
+<aside>
+
+⚠️ Рецепт работает не во всех браузерах. Anchored-запросы поддерживают только Chrome и Edge со 143 версии. В остальных браузерах тултип будет работать, но без хвостика.
+
+</aside>
+
+В рецепте на основе CSS Anchor Positioning у тултипа четыре хвостика, и лишние схлопываются между якорями. С anchored-запросами хватит одного хвостика. Браузер сообщает, какое запасное положение он выбрал, и хвостик переезжает на нужную сторону.
+
+### Готовое решение
+
+Разметка и JavaScript те же, что в рецепте на основе CSS Anchor Positioning. Обёртка `.tooltip-content` больше не нужна:
+
+```html
+<button
+  class="button tooltip-anchor"
+  id="tooltip-anchor"
+  aria-describedby="tooltip"
+>
+  ❤️
+</button>
+<div
+  class="tooltip"
+  id="tooltip"
+  role="tooltip"
+  popover="manual"
+>
+  Добавить в «Избранное»
+</div>
+```
+
+В стилях тултипа заменим `anchor-name` на `container-type: anchored`. Положения тултипа в `@position-try` не меняются. Четыре хвостика заменим одним:
+
+```css
+.tooltip {
+  container-type: anchored;
+}
+
+.tooltip::before {
+  position: fixed;
+  position-anchor: --button-el;
+  position-area: top;
+  bottom: 7px;
+  width: 10px;
+  height: 10px;
+  background-color: inherit;
+  rotate: 45deg;
+}
+
+@supports (container-type: anchored) {
+  .tooltip::before {
+    content: '';
+  }
+}
+
+@container anchored(fallback: --bottom) {
+  .tooltip::before {
+    position-area: bottom;
+    top: 7px;
+    bottom: auto;
+  }
+}
+
+@container anchored(fallback: --left) {
+  .tooltip::before {
+    position-area: left;
+    right: 7px;
+    bottom: auto;
+  }
+}
+
+@container anchored(fallback: --right) {
+  .tooltip::before {
+    position-area: right;
+    left: 7px;
+    bottom: auto;
+  }
+}
+```
+
+Перетащите кнопку к разным краям вьюпорта. Хвостик всегда смотрит на кнопку.
+
+<iframe title="Адаптивный тултип на основе anchored-запросов" src="demos/adaptive-anchored-container-queries/" height="480"></iframe>
+
+### Разбор решения
+
+Свойство `container-type: anchored` делает тултип контейнером для контейнерных запросов. Такой контейнер знает, какое запасное положение из `position-try-fallbacks` выбрал браузер.
+
+Хвостик — псевдоэлемент `::before`. Он привязан к той же кнопке, что и тултип, и тоже встаёт на место с помощью `position-area`. По умолчанию хвостик над кнопкой, как и тултип. `bottom: 7px` оставляет между хвостиком и кнопкой 7 пикселей. Большая часть хвостика ложится на тултип, снаружи видно только уголок.
+
+```css
+.tooltip::before {
+  position: fixed;
+  position-anchor: --button-el;
+  position-area: top;
+  bottom: 7px;
+}
+```
+
+Запрос `@container anchored(fallback: --bottom)` срабатывает, когда браузер выбрал положение `--bottom`. Тогда хвостик переезжает под кнопку. Так же устроены запросы для `--left` и `--right`.
+
+```css
+@container anchored(fallback: --bottom) {
+  .tooltip::before {
+    position-area: bottom;
+    top: 7px;
+    bottom: auto;
+  }
+}
+```
+
+Контейнерный запрос меняет стили только потомков контейнера. А псевдоэлементы `::before` и `::after` проверяют сам элемент, к которому относятся. Поэтому хвостик можно сделать без лишней разметки.
+
+Браузер без поддержки anchored-запросов оставит хвостик над кнопкой, даже если тултип окажется снизу. Поэтому `content` задаём только внутри [`@supports`](/css/supports/). Без `content` псевдоэлемент не появится, и тултип останется без хвостика.
+
+```css
+@supports (container-type: anchored) {
+  .tooltip::before {
+    content: '';
+  }
+}
+```
+
 ## Выводы
 
 В зависимости от требований можно использовать как статичный, так и адаптивный тултипы.
@@ -1126,3 +1326,5 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 В остальных случаях лучше подойдёт адаптивный.
 
 Во всех современных браузерах адаптивность можно реализовать с помощью CSS Anchor Positioning. Intersection Observer пригодится, если нужно поддержать старые версии браузеров.
+
+В Chrome и Edge тултип можно собрать без JavaScript на основе `interestfor`, а хвостик упростить с помощью anchored-запросов. В Firefox и Safari этих возможностей пока нет.
