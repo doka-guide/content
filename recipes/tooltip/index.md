@@ -3,7 +3,6 @@ title: "Тултип"
 description: "Верстаем статичный и адаптивный тултип."
 authors:
   - akhmadullin
-contributors:
   - solarrust
 keywords:
   - tooltip
