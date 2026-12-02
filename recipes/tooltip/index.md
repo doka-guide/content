@@ -3,6 +3,8 @@ title: "Тултип"
 description: "Верстаем статичный и адаптивный тултип."
 authors:
   - akhmadullin
+contributors:
+  - solarrust
 keywords:
   - tooltip
   - intersection observer
@@ -31,13 +33,13 @@ tags:
 
 1. Статичный.
 1. Адаптивный на основе [Intersection Observer](/js/intersection-observer/).
-1. Адаптивный на основе [Popover API](/html/popover/) и [CSS Anchor Positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning).
+1. Адаптивный на основе [Popover API](/html/popover/) и [CSS Anchor Positioning](/css/anchor-positioning-guide/).
 
 ## Статичный
 
 ### Готовое решение
 
-Для начала создадим HTML-разметку со всеми необходимыми элементами:
+Для начала создадим HTML-разметку со всеми нужными элементами:
 
 ```html
 <div
@@ -216,9 +218,9 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 
 В качестве интерактивного элемента будем использовать [кнопку](/html/button/), а с помощью атрибута [`aria-describedby`](/a11y/aria-describedby/) свяжем её с тултипом.
 
-За основу тултипа возьмём [`<div>`](/html/div/). Добавим ему соответствующую `role` — [`tooltip`](/a11y/role-tooltip/), чтобы ассистивные технологии понимали назначение элемента.
+За основу тултипа возьмём [`<div>`](/html/div/). Добавим ему роль [`tooltip`](/a11y/role-tooltip/), чтобы вспомогательные технологии понимали назначение элемента.
 
-Обернём кнопку и тултип в контейнер — относительно него мы спозиционируем всплывающую подсказку.
+Обернём кнопку и тултип в контейнер: относительно него расположим тултип.
 
 #### Разметка
 
@@ -268,7 +270,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   text-align: center;
 }
 
-/* хвостик тултипа */
+/* Хвостик тултипа */
 .tooltip::after {
   content: '';
   position: absolute;
@@ -279,14 +281,14 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 Зададим стили для каждого из четырёх положений.
 
 ```css
-/* Тутлтип сверху */
+/* Тултип сверху */
 .tooltip[data-position=top] {
   bottom: calc(100% + 14px);
   left: 50%;
   translate: -50% 0;
 }
 
-/* Хвостик тутлтипа сверху */
+/* Хвостик тултипа сверху */
 .tooltip[data-position=top]::after {
   bottom: -14px;
   left: 50%;
@@ -294,14 +296,14 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   border-top-color: #FFFFFF;
 }
 
-/* Тутлтип снизу */
+/* Тултип снизу */
 .tooltip[data-position=bottom] {
   top: calc(100% + 14px);
   left: 50%;
   translate: -50% 0;
 }
 
-/* Хвостик тутлтипа снизу */
+/* Хвостик тултипа снизу */
 .tooltip[data-position=bottom]::after {
   top: -14px;
   left: 50%;
@@ -309,7 +311,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   border-bottom-color: #FFFFFF;
 }
 
-/* Тутлтип справа */
+/* Тултип справа */
 .tooltip[data-position=right] {
   left: calc(100% + 14px);
   top: 50%;
@@ -317,7 +319,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   max-width: 200px;
 }
 
-/* Хвостик тутлтипа справа */
+/* Хвостик тултипа справа */
 .tooltip[data-position=right]::after {
   left: -14px;
   top: 50%;
@@ -325,7 +327,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   border-right-color: #FFFFFF;
 }
 
-/* Тутлтип снизу */
+/* Тултип слева */
 .tooltip[data-position=left] {
   right: calc(100% + 14px);
   top: 50%;
@@ -333,7 +335,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   max-width: 200px;
 }
 
-/* Хвостик тутлтипа снизу */
+/* Хвостик тултипа слева */
 .tooltip[data-position=left]::after {
   right: -14px;
   top: 50%;
@@ -371,7 +373,7 @@ const hideTooltip = () => {
 }
 ```
 
-Навесим соответствующие обработчики событий на кнопку. Теперь она умеет показывать тултип на наведение курсора мыши или фокусе с клавиатуры. Закрываться тултип будет при потере кнопкой ховера или фокуса, а также при нажатии на клавишу <kbd>Escape</kbd>.
+Навесим на кнопку обработчики событий. Теперь она умеет показывать тултип при наведении курсора или фокусе с клавиатуры. Закрываться тултип будет, когда курсор уходит с кнопки или кнопка теряет фокус, а также при нажатии на клавишу <kbd>Escape</kbd>.
 
 ```javascript
 tooltipAnchor.addEventListener('mouseenter', showTooltip)
@@ -391,11 +393,11 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 
 Пользователь может по-разному взаимодействовать с интерфейсом. Он может вызвать всплывающую подсказку в начале страницы или пролистав её почти до конца. В этот момент статично заданное положение тултипа может быть скрыто за границами вьюпорта. Избежать подобной ситуации поможет тултип, который умеет адаптироваться под свободное место на экране.
 
-Разберём рецент адаптивного тултипа.
+Разберём рецепт адаптивного тултипа.
 
 ### Готовое решение
 
-Опишем необходимую HTML-разметку:
+Опишем HTML-разметку:
 
 ```html
 <div
@@ -563,14 +565,14 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   }
 })
 
-const defineTooltipPosition = (boundingClientRect, intersectionRect) => {
-  if (boundingClientRect.bottom > intersectionRect.bottom) {
+const defineTooltipPosition = (tooltipRect, visibleRect) => {
+  if (tooltipRect.bottom > visibleRect.bottom) {
     return 'top'
-  } else if (boundingClientRect.right > intersectionRect.right) {
+  } else if (tooltipRect.right > visibleRect.right) {
     return 'left'
-  } else if (boundingClientRect.left < intersectionRect.left) {
+  } else if (tooltipRect.left < visibleRect.left) {
     return 'right'
-  } else if (boundingClientRect.top < intersectionRect.top) {
+  } else if (tooltipRect.top < visibleRect.top) {
     return 'bottom'
   } else {
     return 'top'
@@ -584,14 +586,20 @@ const observerOptions = {
 }
 
 const observerCallback = (entries) => {
-  entries.forEach(({ isIntersecting, boundingClientRect, intersectionRect }) => {
-    if (!isIntersecting) {
-      tooltip.dataset.position = defineTooltipPosition(boundingClientRect, intersectionRect)
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) {
+      tooltip.dataset.position = defineTooltipPosition(
+        entry.boundingClientRect,
+        entry.intersectionRect
+      )
     }
   })
 }
 
-const observer = new IntersectionObserver(observerCallback, observerOptions)
+const observer = new IntersectionObserver(
+  observerCallback,
+  observerOptions
+)
 
 observer.observe(tooltip)
 ```
@@ -612,21 +620,21 @@ observer.observe(tooltip)
 
 Разберём логику переноса тултипа в свободную область экрана.
 
-Сперва опишем метод определения положения тултипа. Если какая-то из сторон всплывающей подсказки будет близка к выходу за границы окна браузера, начнем показывать его с противоположной стороны кнопки.
+Сперва опишем функцию, которая определяет положение тултипа. Если какая-то сторона тултипа близка к границе вьюпорта, начнём показывать его с противоположной стороны кнопки.
 
 ```javascript
-const defineTooltipPosition = (boundingClientRect, intersectionRect) => {
-  // Если тултип выходит за нижнюю границу, показываем его сверху
-  if (boundingClientRect.bottom > intersectionRect.bottom) {
+const defineTooltipPosition = (tooltipRect, visibleRect) => {
+  // Выходит за нижнюю границу — показываем сверху
+  if (tooltipRect.bottom > visibleRect.bottom) {
     return 'top'
   // Выходит за правую — показываем слева
-  } else if (boundingClientRect.right > intersectionRect.right) {
+  } else if (tooltipRect.right > visibleRect.right) {
     return 'left'
   // Выходит за левую — показываем справа
-  } else if (boundingClientRect.left < intersectionRect.left) {
+  } else if (tooltipRect.left < visibleRect.left) {
     return 'right'
   // Выходит за верхнюю — показываем снизу
-  } else if (boundingClientRect.top < intersectionRect.top) {
+  } else if (tooltipRect.top < visibleRect.top) {
     return 'bottom'
   // Дефолтное положение — сверху
   } else {
@@ -635,7 +643,7 @@ const defineTooltipPosition = (boundingClientRect, intersectionRect) => {
 }
 ```
 
-Далее применим этот метод внутри колбэка для `IntersectionObserver`.
+Далее применим эту функцию внутри колбэка для `IntersectionObserver`.
 
 ```javascript
 /*
@@ -649,34 +657,46 @@ const observerOptions = {
 }
 
 const observerCallback = (entries) => {
-  entries.forEach(({ isIntersecting, boundingClientRect, intersectionRect }) => {
-    if (!isIntersecting) {
-      // Если пересёк установленную границу — обновляем положение тултипа
-      tooltip.dataset.position = defineTooltipPosition(boundingClientRect, intersectionRect)
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) {
+      // Пересёк границу — обновляем положение тултипа
+      tooltip.dataset.position = defineTooltipPosition(
+        entry.boundingClientRect,
+        entry.intersectionRect
+      )
     }
   })
 }
 
-const observer = new IntersectionObserver(observerCallback, observerOptions)
+const observer = new IntersectionObserver(
+  observerCallback,
+  observerOptions
+)
 
 observer.observe(tooltip)
 ```
 
 ## Адаптивный на основе Popover API и CSS Anchor Positioning
 
-В предыдущих рецептах мы управляли видимостью тултипа с помощью смены [CSS-классов](/css/class-selector/) и меняли расположение тултипа с помощью [Intersection Observer](/js/intersection-observer/).
+В предыдущих рецептах мы управляли видимостью тултипа с помощью смены [CSS-классов](/css/class-selector/) и меняли расположение тултипа с помощью Intersection Observer.
 
-Теперь подобную функциональность можно реализовать проще и с меньшим количеством JavaScript благодаря [Popover API](/html/popover/) и CSS Anchor Positioning.
+Теперь то же самое можно сделать проще и с меньшим количеством JavaScript благодаря Popover API и CSS Anchor Positioning.
 
 <aside>
 
-🚧 Рецепт работает только в Chromium-браузерах, так как на момент написания статьи _CSS Anchor Positioning_ доступен только в них. Проверяйте поддержку на [Can I use](https://caniuse.com/css-anchor-positioning).
+☝️ CSS Anchor Positioning поддерживают все основные браузеры. Полностью рецепт работает:
+
+- в Chrome и Edge со 144 версии;
+- в Firefox со 148;
+- в Safari с 26.
+
+В Chrome и Edge со 129 по 143 версию и в Firefox 147 тултип может вылезти за границы вьюпорта. В этих версиях значения `top`, `bottom`, `left` и `right` у `position-area` работают с ошибкой. Если нужно поддержать более старые версии, используйте рецепт на основе Intersection Observer. Актуальную поддержку проверяйте на [Can I use](https://caniuse.com/css-anchor-positioning).
 
 </aside>
 
 ### Готовое решение
 
-Для начала создадим HTML-разметку со всеми необходимыми элементами:
+Для начала создадим HTML-разметку со всеми нужными элементами:
 
 ```html
 <button
@@ -742,6 +762,7 @@ observer.observe(tooltip)
 
 .tooltip {
   inset: unset;
+  margin: 0;
   max-width: 300px;
   bottom: 10px;
   padding: 10px 40px;
@@ -861,7 +882,9 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 })
 ```
 
-Попробуйте зажать кнопку и перетащить её к разным краям вьюпорта — тултип сможет адаптироваться.
+Попробуйте зажать кнопку мышью и перетащить её к разным краям вьюпорта — тултип сможет адаптироваться. Пока тултип открыт, браузер держит последнее удачное положение. Если вернуть кнопку в центр, тултип встанет наверх только при следующем показе.
+
+В демке у кнопки есть `position: absolute`. Он нужен только для перетаскивания, поэтому в код рецепта его не включили.
 
 <iframe title="Адаптивный тултип на основе Popover API и CSS Anchor Positioning" src="demos/adaptive-popover-and-css-anchor-positioning/" height="480"></iframe>
 
@@ -871,13 +894,15 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 
 Разметка похожа на разметку в предыдущих рецептах, но есть некоторые отличия.
 
-В качестве интерактивного элемента по-прежнему будем использовать [кнопку](/html/button/) и свяжем её с тултипом с помощью атрибута [`aria-describedby`](/a11y/aria-describedby/).
+Интерактивный элемент по-прежнему — кнопка. С тултипом её связывает атрибут `aria-describedby`.
 
-Основа тултипа, как и раньше, [`<div>`](/html/div/) с ролью [`tooltip`](/a11y/role-tooltip/). Из новинок — добавим атрибут [`popover`](/html/popover/), чтобы переключать видимость тултипа. Значение `manual` необходимо, чтобы тултип не скрывался при клике на кнопку.
+Основа тултипа, как и раньше, — `<div>` с ролью `tooltip`. Новое здесь — атрибут `popover`, он переключает видимость тултипа. Значение `manual` нужно, чтобы тултип не скрывался при клике на кнопку.
 
-В рецепте мы специально не связываем тултип с кнопкой с помощью атрибута [`popovertarget`](/html/popover/#obyazatelnye-atributy), так как хотим показывать тултип на ховер или [фокус](/js/element-focus/), а не на [клик](/js/element-click/).
+Для подсказок есть и значение `hint`. Такой поповер не закрывает открытые меню и поповеры со значением `auto`. Но, как и `auto`, он закрывается при клике вне поповера, в том числе по кнопке. А поддерживают `hint` пока только Chrome и Edge со 151 версии и Firefox со 153.
 
-Также в данном рецепте не требуется дополнительный контейнер вокруг кнопки и тултипа, «привяжем» тултип напрямую к кнопке.
+В рецепте мы специально не связываем тултип с кнопкой атрибутом [`popovertarget`](/html/popover/#obyazatelnye-atributy). Он открывает поповер по [клику](/js/element-click/), а нам нужно показывать тултип при наведении курсора или [фокусе](/js/element-focus/).
+
+Также в этом рецепте не нужен дополнительный контейнер вокруг кнопки и тултипа: «привяжем» тултип напрямую к кнопке.
 
 ```html
 <button
@@ -901,7 +926,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 
 #### Стили
 
-Сперва необходимо связать кнопку с тултипом. Для этого дадим кнопке «якорное имя» `--button-el` и затем сошлёмся на него в свойстве `position-anchor`.
+Сперва свяжем кнопку с тултипом. Для этого дадим кнопке «якорное имя» `--button-el` в свойстве [`anchor-name`](/css/anchor-name/) и затем сошлёмся на него в свойстве [`position-anchor`](/css/position-anchor/).
 
 ```css
 .tooltip-anchor {
@@ -915,11 +940,28 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 }
 ```
 
-Далее опишем доступные положения тултипа относительно кнопки. Дефолтное — `top`. Если расположить тултип сверху не удалось, попросим браузер отрисовать тултип снизу, слева или справа через фолбэки `--bottom`, `--left` и `--right`.
+У поповера в стилях браузера по умолчанию есть `inset: 0` и `margin: auto`, они ставят его в центр экрана. Сбросим оба свойства:
+
+- `inset` зададим сами для каждого положения тултипа;
+- `margin: auto` в Chrome до 143 версии, Firefox 147 и Safari 26.0–26.1 уводит тултип от кнопки.
 
 ```css
 .tooltip {
-  /* Выставляем дефолтное положение относительно якоря */
+  inset: unset;
+  margin: 0;
+}
+```
+
+Далее опишем доступные положения тултипа относительно кнопки:
+
+- свойство [`position-area`](/css/position-area/) со значением `top` ставит тултип сверху, это положение по умолчанию;
+- `bottom: 10px` оставляет между тултипом и кнопкой место для хвостика;
+- свойство [`position-try-fallbacks`](/css/position-try-fallbacks/) перечисляет запасные положения `--bottom`, `--left` и `--right`, если сверху тултип не поместился;
+- правила [`@position-try`](/css/position-try-rule/) описывают каждое запасное положение.
+
+```css
+.tooltip {
+  /* Выставляем положение по умолчанию относительно якоря */
   position-area: top;
   bottom: 10px;
   /* Добавляем фолбэки, если дефолт не отработал */
@@ -948,7 +990,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 }
 ```
 
-Создадим хвостики тултипа с помощью псевдоэлементов [`::after`](/css/after/) и [`::before`](/css/before/). Фактически, у нас будет 4 хвостика, но в каждом из возможных четырёх положений тултипа (сверху, снизу, справа, слева) увидим только один.
+Создадим хвостики тултипа с помощью псевдоэлементов [`::after`](/css/after/) и [`::before`](/css/before/). Хвостиков будет четыре, но в каждом из возможных четырёх положений тултипа (сверху, снизу, справа, слева) увидим только один.
 
 ```css
 /* Хвостики */
@@ -960,7 +1002,7 @@ tooltipAnchor.addEventListener('keydown', (event) => {
   position-anchor: --button-el;
   content: '';
   position: fixed;
-  background: inherit;
+  background-color: inherit;
   margin: auto;
 }
 ```
@@ -968,13 +1010,13 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 Сделаем тултип якорем. Это нужно для управления видимостью хвостиков.
 
 ```css
-.tooltip-anchor {
+.tooltip {
   /* Делаем тултип якорем */
   anchor-name: --tooltip-el;
 }
 ```
 
-Опишем стили, которые будут управлять видимостью хвостиков. Мы будем растягивать хвостики по высоте между двумя якорями: `--button-el` и `--tooltip-el`. Хвостик, у которого высота примет положительное значение, будет виден, остальные нет.
+Опишем стили, которые будут управлять видимостью хвостиков. Растянем хвостики между двумя якорями `--button-el` и `--tooltip-el` с помощью функции [`anchor()`](/css/anchor-function/). Хвостик, у которого размер между якорями положительный, будет виден, остальные — нет.
 
 Хвостики для вертикальной ориентации опишем с помощью `::after` и `::before` у элемента `.tooltip`.
 
@@ -1047,7 +1089,7 @@ const tooltip = document.querySelector('#tooltip')
 const tooltipAnchor = document.querySelector('#tooltip-anchor')
 ```
 
-Напишем функции для отображения и скрытия тултипа. Ранее мы это делали с помощью смены [CSS классов](/css/class-selector/). Теперь используем методы поповера.
+Напишем функции для отображения и скрытия тултипа. Ранее мы это делали с помощью смены CSS-классов. Теперь используем методы поповера `showPopover()` и `hidePopover()`.
 
 ```javascript
 const showTooltip = () => {
@@ -1059,7 +1101,7 @@ const hideTooltip = () => {
 }
 ```
 
-Навесим соответствующие обработчики событий на кнопку. Она, как и в предыдущих рецептах, умеет показывать тултип на наведение мышью или фокусе с клавиатуры. Закрываться тултип будет при потере кнопкой ховера или фокуса, а также при нажатии на клавишу <kbd>Escape</kbd>.
+Навесим на кнопку обработчики событий. Она, как и в предыдущих рецептах, умеет показывать тултип при наведении курсора или фокусе с клавиатуры. Закрываться тултип будет, когда курсор уходит с кнопки или кнопка теряет фокус, а также при нажатии на клавишу <kbd>Escape</kbd>.
 
 ```javascript
 tooltipAnchor.addEventListener('mouseenter', showTooltip)
@@ -1079,8 +1121,8 @@ tooltipAnchor.addEventListener('keydown', (event) => {
 
 В зависимости от требований можно использовать как статичный, так и адаптивный тултипы.
 
-Если интерфейс не имеет скролла, то можно использовать статичный.
+Если интерфейс без скролла, а элемент далеко от краёв экрана, то можно использовать статичный.
 
 В остальных случаях лучше подойдёт адаптивный.
 
-Если браузерная поддержка позволяет, то адаптивность можно реализовать с помощью CSS Anchor Positioning. Иначе придётся использовать [Intersection Observer](/js/intersection-observer/).
+Во всех современных браузерах адаптивность можно реализовать с помощью CSS Anchor Positioning. Intersection Observer пригодится, если нужно поддержать старые версии браузеров.
