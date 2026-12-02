@@ -113,7 +113,10 @@ button.addEventListener('click', () => {
   button.classList.toggle('active')
   const isOpen = button.classList.contains('active')
 
-  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  button.setAttribute(
+    'aria-expanded',
+    isOpen ? 'true' : 'false'
+  )
   menu.inert = !isOpen
 })
 ```
@@ -210,7 +213,10 @@ button.addEventListener('click', () => {
   button.classList.toggle('active')
   const isOpen = button.classList.contains('active')
 
-  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  button.setAttribute(
+    'aria-expanded',
+    isOpen ? 'true' : 'false'
+  )
 })
 ```
 
@@ -308,7 +314,10 @@ button.addEventListener('click', () => {
   button.classList.toggle('active')
   const isOpen = button.classList.contains('active')
 
-  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  button.setAttribute(
+    'aria-expanded',
+    isOpen ? 'true' : 'false'
+  )
   menu.inert = !isOpen
 })
 ```
@@ -403,7 +412,10 @@ button.addEventListener('click', () => {
   button.classList.toggle('active')
   const isOpen = button.classList.contains('active')
 
-  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  button.setAttribute(
+    'aria-expanded',
+    isOpen ? 'true' : 'false'
+  )
   menu.inert = !isOpen
 })
 ```
