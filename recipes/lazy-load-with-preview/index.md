@@ -3,7 +3,6 @@ title: "Ленивая загрузка картинок с размытым п�
 description: "Как показать размытое превью, пока браузер загружает полную картинку."
 authors:
   - prorokky
-contributors:
   - solarrust
 related:
   - js/intersection-observer
