@@ -36,7 +36,7 @@
     }
 
     .fetch {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       padding: 8px 24px;
       border: none;
       border-radius: 6px;
@@ -56,6 +56,18 @@
       outline-offset: 2px;
     }
 
+    .hint {
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: rgb(255 255 255 / 0.6);
+    }
+
+    /* Прямоугольник с собачкой, лабиринтом и мячиком */
+    .field {
+      width: calc(var(--parrot) * 20 + 2px);
+      border: 1px solid #C56FFF;
+    }
+
     /* Собачка и мячик занимают по одной клетке */
     .dog,
     .ball {
@@ -69,8 +81,6 @@
     .maze {
       display: flex;
       flex-direction: column;
-      width: calc(var(--parrot) * 20 + 2px);
-      border: 1px solid #C56FFF;
     }
 
     .row {
@@ -109,9 +119,12 @@
 <body>
   <div class="game">
     <button class="fetch" type="button">Апорт!</button>
-    <div class="dog">🐶</div>
-    <div class="maze"></div>
-    <div class="ball">🎾</div>
+    <p class="hint">Нажмите на строку, чтобы поставить или убрать стенку</p>
+    <div class="field">
+      <div class="dog">🐶</div>
+      <div class="maze"></div>
+      <div class="ball">🎾</div>
+    </div>
   </div>
 
   <script>
@@ -169,10 +182,10 @@
         return { transform: `translate(${dx}px, ${dy}px)` }
       })
 
-    let walls = Array.from({ length: fieldSize }, () => ({
-      left: 0,
-      width: 0,
-    }))
+    // Для наглядности стенки стоят в каждой второй строке
+    let walls = Array.from({ length: fieldSize }, (_, i) =>
+      i % 2 === 1 ? generateNewWall() : { left: 0, width: 0 },
+    )
 
     const rows = Array.from({ length: fieldSize }, (_, i) => {
       const row = document.createElement('button')

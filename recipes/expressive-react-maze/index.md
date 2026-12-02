@@ -658,7 +658,7 @@ const getBall = useCallback(() => {
 
 Попробуйте сами.
 
-<iframe title="Собачка бежит за мячиком через лабиринт" src="demos/maze/" height="640"></iframe>
+<iframe title="Собачка бежит за мячиком через лабиринт" src="demos/maze/" height="670"></iframe>
 
 ## Посмотрите на лабиринт
 
