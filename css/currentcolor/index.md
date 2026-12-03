@@ -27,7 +27,7 @@ tags:
 
 ```css
 .element {
-  color: darkblue;
+  color: #2E9AFF;
   box-shadow: 0 0 5px currentColor;
 }
 ```
@@ -49,11 +49,11 @@ tags:
   color: red;
   border: 3px solid currentColor;
   box-shadow: 0 0 5px currentColor;
-  color: black;
+  color: white;
 }
 ```
 
-Всё будет черным цветом.
+Всё будет белым цветом.
 
 <iframe title="Пример каскада" src="demos/supplemental/" height="100"></iframe>
 

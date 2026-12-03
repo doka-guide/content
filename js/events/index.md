@@ -136,7 +136,7 @@ for (let i = 0; i < buttons.length; ++i) {
 }
 ```
 
-<iframe title="This в функции-обработчике" src="demos/this/" height="230"></iframe>
+<iframe title="This в функции-обработчике" src="demos/this/" height="260"></iframe>
 
 У [стрелочных функций](/js/arrow-function/) своего `this` нет. В них используйте `event.currentTarget`: это тот же элемент.
 

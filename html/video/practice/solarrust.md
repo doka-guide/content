@@ -39,7 +39,7 @@
 }
 ```
 
-<iframe title="Видео на фоне" src="../demos/background/" height="430"></iframe>
+<iframe title="Видео на фоне" src="../demos/background/" height="750"></iframe>
 
 Обратите внимание на несколько моментов, чтобы видео работало:
 

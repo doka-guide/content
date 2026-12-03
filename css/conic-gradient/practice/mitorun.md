@@ -64,7 +64,7 @@
 
 🛠 Этот рисунок солнца состоит из всего лишь одного элемента, к которому применены сразу и [радиальный](/css/radial-gradient/) и конический градиенты:
 
-<iframe title="Солнце с лучами" src="../demos/sun/" height="390"></iframe>
+<iframe title="Солнце с лучами" src="../demos/sun/" height="410"></iframe>
 
 ```css
 .sun {

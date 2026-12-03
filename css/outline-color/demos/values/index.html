@@ -6,35 +6,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     html {
-      height: 100%;
+      color-scheme: dark;
     }
 
     body {
-      padding: 20px;
-      margin: 0;
-      min-height: 100%;
-      box-sizing: border-box;
-      background-color: #f7f7f7;
-      font-family: 'Roboto', sans-serif;
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
     }
 
-    body,
     .parent {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      grid-gap: 10px;
-    }
-
-    .parent {
-      margin: 20px;
+      gap: 10px;
       padding: 20px;
       outline: 2px solid;
-      outline-color: darkmagenta;
+      outline-color: #2E9AFF;
     }
 
     .outlined {
@@ -42,7 +47,6 @@
       outline: 2px solid;
       outline-color: red;
       font-size: 16px;
-      color: cornflowerblue;
     }
 
     .tomato {
@@ -50,27 +54,27 @@
     }
 
     .rgb {
-      outline-color: rgb(127, 155, 50);
+      outline-color: rgb(255 216 41);
     }
 
     .rgba {
-      outline-color: rgb(127 155 50 / 0.25);
+      outline-color: rgb(255 216 41 / 0.5);
     }
 
     .hex {
-      outline-color: #c983f1;
+      outline-color: #F498AD;
     }
 
     .hsl {
-      outline-color: hsl(205deg 73% 32%);
+      outline-color: hsl(209deg 100% 59%);
     }
 
     .hsla {
-      outline-color: hsl(205deg 73% 32% / 0.25);
+      outline-color: hsl(209deg 100% 59% / 0.5);
     }
 
     .current-color {
-      color: seagreen;
+      color: #F498AD;
       outline-color: currentColor;
     }
 
@@ -92,6 +96,12 @@
 
     .revert {
       outline-color: revert;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>

@@ -4,6 +4,9 @@
   <title>Песочница Transform — transform — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     :root {
       --translateX: 0px;
@@ -93,8 +96,39 @@
       transform: rotateY(180deg);
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     .dg {
+      font-family: "Roboto", sans-serif!important;
       font-size: 0.8rem!important;
+    }
+
+    .dg input {
+      font-family: inherit;
+    }
+
+    /* Панель в цветах Доки вместо чёрной */
+    .dg {
+      text-shadow: none!important;
+    }
+
+    .dg li:not(.folder),
+    .dg li.title,
+    .dg.main .close-button {
+      background-color: #282A2E!important;
+      border-bottom-color: #18191C!important;
+    }
+
+    .dg .cr.function:hover,
+    .dg.main .close-button:hover {
+      background-color: #18191C!important;
+    }
+
+    .dg .c input[type=text],
+    .dg .c .slider {
+      background-color: #18191C!important;
     }
 
     .dg .slider-fg {
@@ -121,8 +155,10 @@
       margin-right: 0;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
+      /* Фигура под панелью, а не за ней */
       body {
+        padding-top: 250px;
         padding-right: 0;
       }
 
@@ -151,7 +187,7 @@
       scaleY: 1,
       scaleZ: 1,
       reset() {
-        for (key in this) {
+        for (const key in this) {
           if (key !== 'reset') {
             if (['scaleX', 'scaleY', 'scaleZ'].includes(key)) {
               this[key] = 1

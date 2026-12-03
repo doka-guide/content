@@ -13,20 +13,24 @@
       box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     body {
-      margin: 0;
       padding: 50px;
       background-color: #18191C;
+      color: #FFFFFF;
       font-size: 18px;
       font-family: "Roboto", sans-serif;
     }
 
     .container {
-      width: 65%;
-      min-width: 650px;
+      max-width: 650px;
       margin: auto;
-      padding: 55px 40px;
-      background-color: #FFFFFF;
+      padding: 40px;
+      border-radius: 6px;
+      background-color: #282A2E;
     }
 
     h1,
@@ -36,7 +40,6 @@
     h5,
     h6 {
       margin-bottom: 17px;
-      color: #663613;
       font-weight: 500;
     }
 
@@ -70,6 +73,16 @@
 
     h6 {
       font-size: 16px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .container {
+        padding: 20px;
+      }
     }
   </style>
 </head>

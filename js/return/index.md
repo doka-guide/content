@@ -25,7 +25,7 @@ tags:
 
 Примеры использования return. Функция проверки возраста на совершеннолетие и функция создания строки заданной длины со случайным содержимым — просто введите произвольные числа 😎
 
-<iframe title="Название — return — Дока" src="demos/vindi-r-eXLXBz/" heigh="100"></iframe>
+<iframe title="isAdult и randomString" src="demos/vindi-r-eXLXBz/" height="320"></iframe>
 
 ## Как пишется
 
@@ -62,7 +62,7 @@ function isEven(value) {
 
 ### Пример
 
-<iframe title="Название — return — Дока" src="demos/vindi-r-jJdQqz/" heigh="100"></iframe>
+<iframe title="Проверка чётности" src="demos/vindi-r-jJdQqz/" height="200"></iframe>
 
 __Для возврата значения используется инструкция `return`__
 

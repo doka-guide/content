@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     *,
     *::before,
@@ -14,6 +14,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
     }
 
     body {
@@ -25,7 +29,7 @@
       color: #FFFFFF;
       font-family: "Roboto", sans-serif;
       font-size: 18px;
-      background-color: #18191c;
+      background-color: #18191C;
     }
 
     .form-upload {
@@ -50,7 +54,7 @@
     .form-upload__input {
       text-transform: lowercase;
       font-size: 18px;
-      font-weight: 300;
+      font-weight: 400;
       font-family: inherit;
     }
 
@@ -60,6 +64,8 @@
       padding: 9px 15px;
       border: none;
       border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
       font-weight: inherit;
       font-family: inherit;
       cursor: pointer;
@@ -77,7 +83,7 @@
       border-radius: 6px;
       color: #000000;
       font-size: 18px;
-      font-weight: 300;
+      font-weight: 400;
       font-family: inherit;
       transition: background-color 0.2s linear;
     }
@@ -90,33 +96,33 @@
 
     .form-upload__submit:focus-visible,
     .form-upload__submit:focus {
-      border: 2px solid #ffffff;
+      border: 2px solid #FFFFFF;
       outline: none;
     }
 
-    .form-upload__submit_purple {
-      background-color: #C56FFF;
+    .form-upload__submit_blue {
+      background-color: #2E9AFF;
     }
 
     progress {
       height: 5px;
       margin-top: 25px;
       border: none;
-      background-color: #286C2D;
+      background-color: #282A2E;
     }
 
     progress::-webkit-progress-bar {
       border: none;
-      background-color: #286C2D;
+      background-color: #282A2E;
     }
 
     progress::-webkit-progress-value {
-      background-color: #41E847;
+      background-color: #2E9AFF;
     }
 
     progress::-moz-progress-bar {
       border: none;
-      background-color: #41E847;
+      background-color: #2E9AFF;
     }
 
     .form-upload__container {
@@ -128,13 +134,13 @@
       content: "Не загружено";
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
 
       .form-upload {
-        width: min( 100vw - 30px, 360px );
+        width: min(100vw - 60px, 360px);
         max-width: 360px;
       }
 
@@ -149,8 +155,12 @@
         margin-bottom: 25px;
       }
 
-      .form-upload__label, .form-upload__submit, progress, .form-upload__container {
+      .form-upload__label, .form-upload__input, .form-upload__submit, progress, .form-upload__container {
         width: 100%;
+      }
+
+      .form-upload__input {
+        font-size: 16px;
       }
 
       .form-upload__input::file-selector-button {
@@ -159,6 +169,7 @@
       }
     }
   </style>
+</head>
 <body>
   <div class="demo-wrapper">
     <form id="uploadForm" method="post" enctype="multipart/form-data" class="form-upload">
@@ -167,7 +178,7 @@
         <input type="file" name="file_name" id="uploadForm_File" accept="image/*" class="form-upload__input">
       </label>
 
-      <input type="submit" id="uploadForm_Submit" class="form-upload__submit form-upload__submit_purple" value="Загрузить файл">
+      <input type="submit" id="uploadForm_Submit" class="form-upload__submit form-upload__submit_blue" value="Загрузить файл">
       <progress id="progressBar" value="0" max="100"></progress>
       <div class="form-upload__container"><span id="uploadForm_Status" class="form-upload__status"></span><span id="uploadForm_Size"></span></div>
     </form>

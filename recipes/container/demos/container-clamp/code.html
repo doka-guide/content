@@ -6,41 +6,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
     body {
       background-color: #18191C;
-      font-family: 'Roboto', sans-serif;
-      margin: 0;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      line-height: 1.4;
     }
 
     .container {
       width: clamp(350px, 85%, 550px);
       margin-left: auto;
       margin-right: auto;
-      background-color: #593273;
-      color: #FFFFFF;
-      box-sizing: border-box;
+      padding: 10px;
+      background-color: #2E9AFF;
+      color: #18191C;
     }
 
     section:not(:first-child) {
       margin-top: 20px;
     }
 
+    /* Секции на всю ширину фрейма */
     section {
       padding-block: 40px;
-    }
-
-    .section-one {
-      background-color: #C56FFF;
-    }
-
-    .section-two {
-      background-color: #41E847;
-    }
-
-    .section-third {
-      background-color: #C56FFF;
+      background-color: #282A2E;
     }
   </style>
 </head>

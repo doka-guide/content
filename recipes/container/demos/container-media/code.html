@@ -6,12 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    body {
-      font-family: 'Roboto', sans-serif;
-      background-color: #FFFFFF;
+    *, *::before, *::after {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
     }
 
     section {
@@ -22,23 +32,26 @@
       max-width: 425px;
       margin-left: auto;
       margin-right: auto;
-      background-color: #C56FFF;
-      color: #FFFFFF;
       padding-block: 20px;
+      /* Цветом выделены отступы контейнера */
+      background-color: rgb(46 154 255 / 0.3);
     }
 
     .content {
-      background-color: #593273;
+      padding: 10px;
+      background-color: #2E9AFF;
+      color: #18191C;
+      line-height: 1.4;
     }
 
-    @media (max-width: 425px) {
+    @media (width <= 425px) {
       .container {
         padding-left: 48px;
         padding-right: 48px;
       }
     }
 
-    @media (max-width: 375px) {
+    @media (width <= 375px) {
       .container {
         padding-left: 24px;
         padding-right: 24px;

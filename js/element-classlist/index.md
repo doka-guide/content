@@ -38,7 +38,7 @@ button.classList.contains('active')
 // Вернёт false, так как такого класса у элемента нет
 ```
 
-<iframe title="Как работает .classList" src="demos/Windrushfarer-BaLREeZ/" height="380"></iframe>
+<iframe title="Как работает .classList" src="demos/Windrushfarer-BaLREeZ/" height="400"></iframe>
 
 ## Как понять
 

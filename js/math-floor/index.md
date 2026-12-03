@@ -84,4 +84,4 @@ console.log(Math.trunc(-0.123))
 // -0
 ```
 
-<iframe title="Округление" src="demos/Lopinopulos-RzNGZQ/" height="150"></iframe>
+<iframe title="Округление" src="demos/Lopinopulos-RzNGZQ/" height="400"></iframe>

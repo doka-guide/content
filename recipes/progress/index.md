@@ -52,7 +52,7 @@ tags:
       >
     </label>
     <input
-      class="form-upload__submit form-upload__submit_purple"
+      class="form-upload__submit form-upload__submit_blue"
       id="uploadForm_Submit"
       type="submit"
       value="Загрузить файл"
@@ -91,7 +91,7 @@ tags:
 .form-upload__input {
   text-transform: lowercase;
   font-size: 18px;
-  font-weight: 300;
+  font-weight: 400;
   font-family: inherit;
 }
 
@@ -101,6 +101,8 @@ tags:
   padding: 9px 15px;
   border: none;
   border-radius: 6px;
+  background-color: #282A2E;
+  color: #FFFFFF;
   font-weight: inherit;
   font-family: inherit;
   cursor: pointer;
@@ -121,7 +123,7 @@ progress,
   border-radius: 6px;
   color: #000000;
   font-size: 18px;
-  font-weight: 300;
+  font-weight: 400;
   font-family: inherit;
   transition: background-color 0.2s linear;
 }
@@ -134,33 +136,33 @@ progress,
 
 .form-upload__submit:focus-visible,
 .form-upload__submit:focus {
-  border: 2px solid #ffffff;
+  border: 2px solid #FFFFFF;
   outline: none;
 }
 
-.form-upload__submit_purple {
-  background-color: #C56FFF;
+.form-upload__submit_blue {
+  background-color: #2E9AFF;
 }
 
 progress {
   height: 5px;
   margin-top: 25px;
   border: none;
-  background-color: #286C2D;
+  background-color: #282A2E;
 }
 
 progress::-webkit-progress-bar {
   border: none;
-  background-color: #286C2D;
+  background-color: #282A2E;
 }
 
 progress::-webkit-progress-value {
-  background-color: #41E847;
+  background-color: #2E9AFF;
 }
 
 progress::-moz-progress-bar {
   border: none;
-  background-color: #41E847;
+  background-color: #2E9AFF;
 }
 
 .form-upload__container {
@@ -312,7 +314,7 @@ function errorHandler() {
       >
     </label>
     <input
-      class="form-upload__submit form-upload__submit_purple"
+      class="form-upload__submit form-upload__submit_blue"
       id="uploadForm_Submit"
       type="submit"
       value="Загрузить файл"
@@ -359,7 +361,7 @@ progress {
   height: 5px;
   margin-top: 25px;
   border: none;
-  background-color: #286C2D;
+  background-color: #282A2E;
 }
 ```
 
@@ -370,16 +372,16 @@ progress {
 ```css
 progress::-webkit-progress-bar {
   border: none;
-  background-color: #286C2D;
+  background-color: #282A2E;
 }
 
 progress::-webkit-progress-value {
-  background-color: #41E847;
+  background-color: #2E9AFF;
 }
 
 progress::-moz-progress-bar {
   border: none;
-  background-color: #41E847;
+  background-color: #2E9AFF;
 }
 ```
 
