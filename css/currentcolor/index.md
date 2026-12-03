@@ -28,7 +28,7 @@ tags:
 ```css
 .element {
   color: #2E9AFF;
-  box-shadow: 0 0 5px currentColor;
+  box-shadow: 0 0 10px currentColor;
 }
 ```
 
@@ -48,7 +48,7 @@ tags:
 .element {
   color: red;
   border: 3px solid currentColor;
-  box-shadow: 0 0 5px currentColor;
+  box-shadow: 0 0 10px currentColor;
   color: white;
 }
 ```

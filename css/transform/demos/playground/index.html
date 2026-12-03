@@ -156,14 +156,19 @@
     }
 
     @media (width <= 768px) {
-      /* Фигура под панелью, а не за ней */
       body {
-        padding-top: 250px;
         padding-right: 0;
       }
 
       .parent {
         width: auto;
+      }
+    }
+
+    @media (width <= 500px) {
+      /* Фигура под панелью, а не за ней */
+      body {
+        padding-top: 250px;
       }
     }
   </style>

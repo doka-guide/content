@@ -60,7 +60,7 @@
   content: counter(benefits);
   position: absolute;
   font-size: 190px;
-  font-weight: bold;
+  font-weight: 500;
   left: 0;
   top: -0.35em;
   opacity: 0.8;

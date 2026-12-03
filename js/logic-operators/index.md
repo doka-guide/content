@@ -80,7 +80,7 @@ if (isRegistered === true && orders > 1) {
 if (hasTicket || isInvited) { ... }
 ```
 
-<iframe title="Логическое ИЛИ" src="demos/Lopinopulos-VJjboW/" height="410"></iframe>
+<iframe title="Логическое ИЛИ" src="demos/Lopinopulos-VJjboW/" height="450"></iframe>
 
 <div class="article__table article__table_all-third">
 

@@ -61,7 +61,10 @@
         padding: 30px;
         gap: 20px;
       }
+    }
 
+    /* На телефоне три кнопки встают в один ряд */
+    @media (width <= 500px) {
       .button {
         width: 80px;
         height: 80px;
@@ -82,7 +85,7 @@
     }
 
     function getColor() {
-      const colors = ['#2E9AFF', '#FF8630', '#FFD829', '#F498AD']
+      const colors = ['#41E847', '#286C2D', '#2E9AFF', '#123E66', '#F498AD', '#623D45', '#FF8630', '#663613', '#FFD829', '#665610']
       const randomColorIndex = Math.floor(Math.random() * colors.length)
       return colors[randomColorIndex]
     }

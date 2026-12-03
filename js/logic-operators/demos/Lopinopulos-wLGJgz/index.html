@@ -75,16 +75,32 @@
       font-size: 24px;
     }
 
+    /* Стрелка и результат не разъезжаются по разным строкам */
+    .conditions .outcome {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+    }
+
     /* Условие выполнено */
     .valid {
       background-color: #FFD829;
       color: #18191C;
     }
 
+    .valid::before {
+      content: "✓ ";
+    }
+
     /* Условие не выполнено */
     .invalid {
       background-color: #F498AD;
       color: #18191C;
+    }
+
+    .invalid::before {
+      content: "✗ ";
     }
 
     @media (width <= 768px) {
@@ -108,8 +124,10 @@
     <span id="condition-reg">Пользователь зарегистрирован</span>
     <span class="connector">И</span>
     <span id="condition-orders">заказов больше 1</span>
-    <span class="connector">→</span>
-    <span id="result"></span>
+    <span class="outcome">
+      <span class="connector">→</span>
+      <span id="result"></span>
+    </span>
   </p>
   <script>
     let isRegisteredSelect = document.getElementById('isRegistered')

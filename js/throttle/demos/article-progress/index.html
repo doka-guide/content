@@ -19,19 +19,11 @@
     }
 
     body {
-      height: 100vh;
-      overflow: hidden;
+      padding: 0 50px 50px;
       background-color: #18191C;
       color: #FFFFFF;
       font-size: 16px;
       font-family: "Roboto", sans-serif;
-    }
-
-    /* Скроллится контейнер, а не body: iframe статьи не скроллит body */
-    .page {
-      height: 100vh;
-      overflow-y: scroll;
-      padding: 0 50px 50px;
     }
 
     main, header {
@@ -87,7 +79,7 @@
     }
 
     @media (width <= 768px) {
-      .page {
+      body {
         padding: 0 30px 30px;
       }
 
@@ -98,7 +90,6 @@
   </style>
 </head>
 <body>
-  <div class="page">
   <header>
     <progress value="0" max="100"></progress>
   </header>
@@ -142,15 +133,13 @@
     <p>— Ходи в дверь! Ходи в дверь! Ходи в дверь!</p>
     <footer>Белолобый, Чехов А.П., 1895</footer>
   </main>
-  </div>
   <script>
-    const page = document.querySelector('.page')
     const progress = document.querySelector('progress')
 
     function recalculateProgress() {
-      const viewportHeight = page.clientHeight
-      const pageHeight = page.scrollHeight
-      const currentPosition = page.scrollTop
+      const viewportHeight = window.innerHeight
+      const pageHeight = document.body.offsetHeight
+      const currentPosition = window.scrollY
 
       const availableHeight = pageHeight - viewportHeight
       const percent = (currentPosition / availableHeight) * 100
@@ -173,7 +162,7 @@
     }
 
     const optimizedHandler = throttle(recalculateProgress, 50)
-    page.addEventListener('scroll', optimizedHandler)
+    window.addEventListener('scroll', optimizedHandler)
     window.addEventListener('resize', optimizedHandler)
   </script>
 </body>
