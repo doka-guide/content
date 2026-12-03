@@ -196,7 +196,7 @@
       const xhr = new XMLHttpRequest()
       xhr.upload.addEventListener('progress', progressHandler, false)
       xhr.addEventListener('load', loadHandler, false)
-      xhr.addEventListener('error', errorHandler);
+      xhr.addEventListener('error', errorHandler)
       xhr.open('POST', 'upload_processing.php')
 
       xhr.send(formSent)
