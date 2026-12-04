@@ -177,7 +177,10 @@ CSS-функция `color()` позволяет указать цвет в ко�
 
 ```css
 .block {
-  background-color: color(from hotpink srgb calc(r * 0.6) calc(g * 0.6) calc(b * 0.6));
+  background-color: color(
+    from hotpink srgb
+    calc(r * 0.6) calc(g * 0.6) calc(b * 0.6)
+  );
 }
 ```
 
@@ -203,7 +206,9 @@ CSS-функция `color()` позволяет указать цвет в ко�
 ```css
 .block {
   color: color(from hsl(none 100% 50%) srgb r g b / 0.8);
-  background-color: color(from hsl(0deg 100% 50%) srgb r g b / 0.8);
+  background-color: color(
+    from hsl(0deg 100% 50%) srgb r g b / 0.8
+  );
 }
 ```
 
@@ -236,8 +241,12 @@ CSS-функция `color()` позволяет указать цвет в ко�
 
 .block {
   color: color(from var(--text-color) srgb r g b / 0.9);
-  border: 1px solid color(from var(--accent-color) display-p3 r g b / 0.75);
-  background-color: color(from var(--background-color) xyz x y z / 0.2);
+  border: 1px solid color(
+    from var(--accent-color) display-p3 r g b / 0.75
+  );
+  background-color: color(
+    from var(--background-color) xyz x y z / 0.2
+  );
 }
 ```
 
@@ -264,7 +273,9 @@ CSS-функция `color()` позволяет указать цвет в ко�
 
 @supports (color: color(from red srgb r g b)) {
   .block {
-    background-color: color(from var(--accent-color) srgb r g b / 0.5);
+    background-color: color(
+      from var(--accent-color) srgb r g b / 0.5
+    );
   }
 }
 ```

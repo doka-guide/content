@@ -29,7 +29,9 @@ tags:
 ```html
 <details>
   <summary>Подробнее</summary>
-  <p>Контент, который можно стилизовать через ::details-content.</p>
+  <p>
+    Контент, который можно стилизовать через ::details-content.
+  </p>
 </details>
 ```
 

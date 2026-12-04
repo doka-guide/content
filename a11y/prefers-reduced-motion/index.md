@@ -128,7 +128,9 @@ const prefersReducedMotion = window.matchMedia(
   '(prefers-reduced-motion: reduce)')
 
 a.addEventListener('click', () => {
-  const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth'
+  const behavior = prefersReducedMotion.matches
+    ? 'auto'
+    : 'smooth'
 
   window.scrollTo({
     x: 0,
