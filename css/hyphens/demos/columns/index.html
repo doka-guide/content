@@ -31,7 +31,7 @@
 
     .demo {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 40px;
       max-width: 700px;
       width: 100%;
@@ -52,6 +52,7 @@
       columns: 2;
       column-gap: 20px;
       column-rule: 1px solid rgb(255 255 255 / 0.1);
+      overflow: hidden;
     }
 
     .with-hyphens {
@@ -64,11 +65,18 @@
 
     @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .demo {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .article {
+        padding: 12px;
+        font-size: 13px;
+        line-height: 1.5;
       }
     }
   </style>

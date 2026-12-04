@@ -4,6 +4,9 @@
   <title>Относительные координаты — shape() — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -88,7 +91,7 @@
 
     .label {
       color: #FFFFFF;
-      font-family: system-ui, sans-serif;
+      font-family: "Roboto", sans-serif;
       font-size: 14px;
       opacity: 0.7;
       text-align: center;
@@ -101,7 +104,7 @@
     }
 
     /* Адаптивность для мобильных */
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         gap: 30px;
         padding: 15px;
@@ -123,7 +126,7 @@
       }
     }
 
-    @media (max-width: 480px) {
+    @media (width <= 480px) {
       body {
         gap: 20px;
         padding: 10px;
@@ -132,8 +135,8 @@
       .absolute,
       .relative,
       .zigzag {
-        width: 120px;
-        height: 120px;
+        width: 90px;
+        height: 90px;
       }
 
       .label {
@@ -152,7 +155,7 @@
       background-color: #FF6B6B;
       color: white;
       border-radius: 8px;
-      font-family: system-ui, sans-serif;
+      font-family: "Roboto", sans-serif;
       text-align: center;
       max-width: 400px;
     }
