@@ -74,10 +74,18 @@ tags:
 
 ```html
 <select name="city2">
-  <option value="petersburg" selected label="Ленинград">Санкт-Петербург</option>
-  <option value="samara" label="Куйбышев">Самара</option>
-  <option value="volgograd" label="Сталинград">Волгоград</option>
-  <option value="ekaterinburg" label="Свердловск">Екатеринбург</option>
+  <option value="petersburg" selected label="Ленинград">
+    Санкт-Петербург
+  </option>
+  <option value="samara" label="Куйбышев">
+    Самара
+  </option>
+  <option value="volgograd" label="Сталинград">
+    Волгоград
+  </option>
+  <option value="ekaterinburg" label="Свердловск">
+    Екатеринбург
+  </option>
 </select>
 ```
 

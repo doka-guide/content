@@ -80,7 +80,8 @@ function findAverage(acc, item, index, arr) {
   const sum = acc + item
 
   // Если мы на последнем элементе
-  // вычисляем среднее арифметическое делением на кол-во элементов:
+  // вычисляем среднее арифметическое делением
+  // на кол-во элементов:
   if (index === arr.length - 1) {
     return sum / arr.length
   }
