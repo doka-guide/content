@@ -182,9 +182,9 @@
       font-size: calc(1em - 1px);
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .form-row {
@@ -198,6 +198,14 @@
 
       .input, .container {
         width: 100%;
+      }
+
+      .form-row + .form-row {
+        margin-top: 15px;
+      }
+
+      h2 {
+        margin-top: 25px;
       }
     }
   </style>

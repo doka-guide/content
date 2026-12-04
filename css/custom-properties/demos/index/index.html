@@ -73,6 +73,32 @@
     .benefits-item + .benefits-item {
       margin-top: 15px;
     }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .cards {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .card {
+        flex: 1 1 140px;
+        margin: 0;
+        padding: 15px 12px;
+      }
+
+      .card-header {
+        margin-bottom: 12px;
+        font-size: 18px;
+      }
+
+      .benefits-item + .benefits-item {
+        margin-top: 10px;
+      }
+    }
   </style>
 </head>
 <body>

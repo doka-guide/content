@@ -94,15 +94,15 @@
       background-color: #41E847;
     }
 
-    @media (max-width: 1024px) {
+    @media (width <= 1024px) {
       .container {
         width: 85%;
       }
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .container {
@@ -111,20 +111,31 @@
       }
 
       .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
         margin-right: 0;
-        margin-bottom: 50px;
+        margin-bottom: 20px;
         text-align: center;
       }
 
-      .button {
+      .description {
         width: 100%;
-        max-width: 300px;
-        margin-left: auto;
-        margin-right: auto;
+      }
+
+      .button {
+        flex: 1;
+        min-width: 0;
+        margin-top: 0;
+        font-size: 16px;
+        padding: 9px 5px;
       }
 
       .scrollable {
-        padding: 55px 30px;
+        min-height: 220px;
+        max-height: 220px;
+        padding: 20px;
       }
     }
   </style>

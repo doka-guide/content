@@ -146,14 +146,22 @@
       width: 1px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-bottom: 25px;
+      }
+
+      .ticker {
+        margin-top: 20px;
       }
 
       .ticker__item {
         flex-direction: column;
-        gap: 10px;
+        gap: 6px;
       }
     }
   </style>

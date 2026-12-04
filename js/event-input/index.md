@@ -30,7 +30,7 @@ tags:
 
 Событие `input` возникает, когда [DOM-дерево](/js/dom/#iz-chego-sostoit-dom) обновляется или вот-вот обновится. Если пользователь вставит текст из буфера обмена, то событие `input` возникнет один раз. Если же пользователь печатает текст, то событие `input` возникает после добавления и удаления каждого символа.
 
-<iframe title="Примеры события input в JavaScript" src="demos/input-in-form/" height="600"></iframe>
+<iframe title="Примеры события input в JavaScript" src="demos/input-in-form/" height="650"></iframe>
 
 ## Простой пример
 

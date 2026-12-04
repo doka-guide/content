@@ -139,7 +139,7 @@ Markdown предлагает два стиля написания заголо�
 ------------------
 ```
 
-<iframe title="Заголовки через подчёркивания" src="demos/setext-style/" height="270"></iframe>
+<iframe title="Заголовки через подчёркивания" src="demos/setext-style/" height="280"></iframe>
 
 ### Списки
 
@@ -285,7 +285,7 @@ const b = 2;
 alert(a + b);``
 ```
 
-<iframe title="Однострочный код" src="demos/code-inline/" height="155"></iframe>
+<iframe title="Однострочный код" src="demos/code-inline/" height="165"></iframe>
 
 #### Три и более пары бэктиков
 

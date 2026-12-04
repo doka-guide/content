@@ -29,9 +29,9 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
     }
 
@@ -54,6 +54,12 @@
       border-bottom: 2px solid crimson;
       font-size: 32px;
       line-height: 1.4;
+    }
+
+    @media (width <= 768px) {
+      p {
+        font-size: 24px;
+      }
     }
   </style>
 </head>

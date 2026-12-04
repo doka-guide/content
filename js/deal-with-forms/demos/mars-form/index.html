@@ -198,23 +198,29 @@
       text-align: center;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       label {
         display: block;
+        margin-bottom: 15px;
       }
 
       .input-title {
         margin-right: auto;
-        margin-bottom: 10px;
+        margin-bottom: 5px;
+        font-size: 18px;
       }
 
       .input, .button, .select, .checkbox-wrapper, .file-selector, .input-title {
         display: block;
         width: 100%;
+      }
+
+      .input, .select {
+        padding: 8px 12px;
       }
 
       #loader {

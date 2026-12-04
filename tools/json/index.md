@@ -82,7 +82,7 @@ JSON используется для того, чтобы получить да�
 
 Пример:
 
-<iframe title="Демонстрация работы — JSON — Дока" src="demos/step-by-step/" height="750"></iframe>
+<iframe title="Демонстрация работы — JSON — Дока" src="demos/step-by-step/" height="780"></iframe>
 
 ### Преобразование в JSON
 
@@ -147,7 +147,7 @@ console.log(JSON.stringify(hero, null, 2))
 
 ### Пример преобразования объекта JavaScript в формат JSON
 
-<iframe title="Преобразование в JSON — JSON — Дока" src="demos/transform-json/" height="410" loading="lazy"></iframe>
+<iframe title="Преобразование в JSON — JSON — Дока" src="demos/transform-json/" height="500" loading="lazy"></iframe>
 
 ### Преобразование из JSON
 

@@ -31,9 +31,9 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
     }
 
@@ -43,10 +43,10 @@
       background-color: #F498AD;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       div {
         width: 100%;
-        padding: 55px 30px;
+        padding: 30px 20px;
       }
     }
 
@@ -59,6 +59,12 @@
     img {
       display: inline-block;
       width: 100%;
+    }
+
+    @media (width <= 768px) {
+      p {
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>

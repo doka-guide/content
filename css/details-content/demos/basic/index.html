@@ -30,12 +30,6 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
-      body {
-        padding: 30px;
-      }
-    }
-
     .container {
       width: 100%;
       max-width: 720px;
@@ -113,6 +107,21 @@
           padding: 0 16px;
           opacity: 0;
         }
+      }
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+        font-size: 15px;
+      }
+
+      .container {
+        gap: 16px;
+      }
+
+      .example-group .label {
+        font-size: 12px;
       }
     }
   </style>

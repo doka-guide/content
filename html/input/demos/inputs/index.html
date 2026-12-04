@@ -187,9 +187,9 @@
       white-space: nowrap;
     }
 
-    @media screen and (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       form {
@@ -200,8 +200,16 @@
         flex-direction: column;
       }
 
+      .input-label, .radio-set, .radio-legend {
+        margin-bottom: 15px;
+      }
+
+      .input-title, .radio-legend {
+        font-size: 20px;
+      }
+
       .input-title {
-        margin-bottom: 1em;
+        margin-bottom: 10px;
       }
 
       .input, .radio-container, .input-textarea {
@@ -209,9 +217,21 @@
         min-width: 100%;
       }
 
+      .input-textarea {
+        min-height: 80px;
+      }
+
+      .radio-label:nth-last-child(n + 2) {
+        margin-right: 20px;
+      }
+
       .buttons {
-        flex-direction: column;
-        gap: 20px;
+        gap: 15px;
+      }
+
+      .button {
+        flex: 1;
+        min-width: 0;
       }
     }
   </style>

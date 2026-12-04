@@ -163,15 +163,15 @@
       transform: translate(50%, -100%);
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
-        gap: 75px;
+        padding: 20px;
+        gap: 40px;
       }
 
       .container {
         flex-direction: column;
-        gap: 50px;
+        gap: 30px;
       }
 
       .controls {
@@ -179,7 +179,11 @@
       }
 
       .controls__item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         width: 100%;
+        margin-bottom: 8px;
       }
 
       .controls__example {
@@ -187,7 +191,7 @@
       }
     }
 
-    @media (max-width: 450px) {
+    @media (width <= 450px) {
       .view__line::after {
         padding: 0 5px;
         z-index: 1;

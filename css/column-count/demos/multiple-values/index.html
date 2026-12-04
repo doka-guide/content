@@ -77,13 +77,27 @@
       color: #E6E6E6;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      .buttons-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+      }
+
+      button {
+        min-width: 0;
+        font-size: 16px;
       }
 
       p {
         padding: 20px;
+        hyphens: auto;
+        overflow-wrap: anywhere;
       }
     }
   </style>

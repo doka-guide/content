@@ -110,6 +110,33 @@
       font-size: 55px;
       line-height: 1;
     }
+
+    @media (width <= 768px) {
+      .header__navigation {
+        flex-direction: column;
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding: 10px 10px 0;
+      }
+
+      .list__item + .list__item {
+        margin-inline-start: 15px;
+      }
+
+      .list__link,
+      .list__link:visited {
+        padding-block: 12px;
+        font-size: 13px;
+      }
+
+      .list__link:hover {
+        padding-bottom: 8px;
+      }
+
+      .header__accent {
+        font-size: 36px;
+      }
+    }
   </style>
 </head>
 <body>

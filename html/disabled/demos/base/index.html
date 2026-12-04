@@ -243,25 +243,54 @@
       user-select: none;
     }
 
-    @media (max-width: 780px) {
+    @media (width <= 780px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       div, input {
         width: 100%;
       }
 
+      div {
+        gap: 15px;
+        padding: 0;
+      }
+
+      div:not(:last-child) {
+        margin-bottom: 20px;
+      }
+
+      button {
+        flex: 1;
+        min-width: 0;
+      }
+
       textarea {
         min-width: 100%;
+        min-height: 80px;
       }
 
-      .fieldset-item {
-        display: block;
+      .fieldset-item + .fieldset-item {
+        margin-top: 15px;
       }
 
-      input {
-        margin-top: 10px;
+      .fieldset-label {
+        flex: none;
+        width: 80px;
+      }
+
+      fieldset {
+        flex-basis: 100%;
+      }
+
+      select {
+        width: 100%;
+      }
+
+      .select-container::after {
+        left: auto;
+        right: 15px;
       }
     }
   </style>

@@ -140,19 +140,28 @@
       display: none;
     }
 
-    @media (max-width: 1024px) {
+    @media (width <= 1024px) {
       .messages {
         width: 85%;
       }
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .messages {
         width: 100%;
+      }
+
+      .message-container + .message-container {
+        margin-top: 30px;
+      }
+
+      p {
+        margin: 10px 0;
+        font-size: 16px;
       }
 
       .message-container {

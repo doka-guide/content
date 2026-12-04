@@ -49,7 +49,7 @@ tags:
 </article>
 ```
 
-<iframe title="Список статей с aria-flowto" src="demos/base-example/" height="560"></iframe>
+<iframe title="Список статей с aria-flowto" src="demos/base-example/" height="600"></iframe>
 
 JAWS прочтёт код примерно так: «Все новости, заголовок первого уровня. Есть поток». Дальше пользователь может нажать <kbd>Shift =</kbd> и перейти к статье «10 рецептов тыквенного лате» или идти по контенту так, как он расположен в разметке.
 

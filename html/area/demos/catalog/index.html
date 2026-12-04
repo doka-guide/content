@@ -24,9 +24,27 @@
       outline-color: #FFFFFF;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 900px) {
+      img {
+        zoom: 0.75;
+      }
+    }
+
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+    }
+
+    @media (width <= 660px) {
+      img {
+        zoom: 0.5;
+      }
+    }
+
+    @media (width <= 440px) {
+      img {
+        zoom: 0.38;
       }
     }
   </style>

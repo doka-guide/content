@@ -99,6 +99,31 @@
       top: calc(50% - 7px);
     }
 
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .form {
+        width: 100%;
+        max-width: 510px;
+      }
+
+      .form-row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .input-title {
+        margin-right: 0;
+      }
+
+      .input,
+      .checkbox-label {
+        width: 100%;
+      }
+    }
+
   </style>
 </head>
 <body>

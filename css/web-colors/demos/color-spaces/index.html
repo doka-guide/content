@@ -175,7 +175,17 @@
 
     @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+        gap: 24px;
+      }
+
+      .gradient-bar {
+        height: 32px;
+      }
+
+      .palette-swatch,
+      .hsl-swatch {
+        height: 40px;
       }
 
       .gradient-row {
@@ -188,8 +198,7 @@
 
       .palette-row,
       .hsl-row {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 6px;
+        gap: 4px;
       }
     }
   </style>

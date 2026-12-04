@@ -52,7 +52,7 @@ tags:
 </div>
 ```
 
-<iframe title="Кастомное обязательное поле" src="demos/custom-required-field/" height="380"></iframe>
+<iframe title="Кастомное обязательное поле" src="demos/custom-required-field/" height="400"></iframe>
 
 ## Как пишется
 

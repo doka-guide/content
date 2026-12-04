@@ -47,7 +47,7 @@
 
     @media (width <= 600px) {
       .demo {
-        grid-template-columns: 1fr;
+        gap: 12px;
       }
     }
 
@@ -119,6 +119,16 @@
       padding: 1px 5px;
       border-radius: 4px;
       font-size: 12px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .card {
+        padding: 12px;
+      }
     }
   </style>
 </head>

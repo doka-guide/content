@@ -168,9 +168,23 @@
       color: #2E9AFF;
     }
 
-    @media (width <= 560px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px 20px 50px;
+        padding: 20px;
+      }
+
+      .letters,
+      .ligature-cards {
+        gap: 10px;
+      }
+
+      .letter-card {
+        padding: 16px;
+      }
+
+      .ligature-card {
+        padding: 16px;
+        gap: 12px;
       }
 
       .letter-card__glyph {

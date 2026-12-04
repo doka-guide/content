@@ -158,14 +158,14 @@
       );
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .form {
         width: 100%;
-        padding: 55px 30px;
+        padding: 30px 20px;
       }
 
       .input-label {
@@ -189,6 +189,10 @@
       .radio-label + .radio-label {
         margin-top: 10px;
         margin-left: 0;
+      }
+
+      .form + .form {
+        margin-top: 30px;
       }
     }
   </style>

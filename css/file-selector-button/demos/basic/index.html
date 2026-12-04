@@ -30,12 +30,6 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
-      body {
-        padding: 30px;
-      }
-    }
-
     .container {
         display: grid;
         gap: 16px;
@@ -78,6 +72,17 @@
     .uploader::file-selector-button:focus {
       outline: 2px solid #94b6ff;
       outline-offset: 2px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .uploader {
+        max-width: 100%;
+        font-size: 1rem;
+      }
     }
   </style>
   </head>

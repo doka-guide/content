@@ -132,7 +132,7 @@
       }
 
       .container {
-        grid-template-columns: 1rem max-content;
+        grid-template-columns: 1rem minmax(0, 1fr);
         grid-template-areas:
         'corner1 size'
         'corner1 orientation'
@@ -144,6 +144,15 @@
       .corner_2 {
         display: block;
         grid-area: corner2;
+      }
+
+      fieldset {
+        min-width: 0;
+      }
+
+      .form {
+        flex-wrap: wrap;
+        gap: 0.5rem;
       }
     }
   </style>
@@ -251,7 +260,8 @@
       const left = container.querySelector('.left')
       const leftSize = left.querySelector('.size-count')
       const page = container.querySelector('.page')
-      const demoCount = 1.7
+      // на узком экране страница уменьшается, чтобы влезть в демку
+      const demoCount = matchMedia('(width <= 768px)').matches ? 0.95 : 1.7
 
       let width = 0
       let height = 0

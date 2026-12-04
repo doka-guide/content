@@ -43,7 +43,7 @@ heading.textContent = 'Новый заголовок'
 // Результат: <h1>Новый заголовок</h1>
 ```
 
-<iframe title="Пример использования свойства" src="demos/index/" height="850"></iframe>
+<iframe title="Пример использования свойства" src="demos/index/" height="980"></iframe>
 
 ## Как понять
 

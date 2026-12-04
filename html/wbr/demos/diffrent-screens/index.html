@@ -85,9 +85,15 @@
       width: fit-content;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+    }
+
+    @media (width <= 420px) {
+      .container {
+        zoom: 0.8;
       }
     }
   </style>

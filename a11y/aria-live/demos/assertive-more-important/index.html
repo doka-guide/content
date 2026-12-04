@@ -32,11 +32,6 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
-      body {
-        padding: 30px;
-      }
-    }
 
     #container {
       display: flex;
@@ -106,6 +101,26 @@
     button:focus {
       border: 2px solid #FFFFFF;
       outline: none;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      #buttonContainer {
+        flex-wrap: nowrap;
+      }
+
+      button {
+        flex: 1;
+        min-width: 0;
+      }
+
+      #itemContainer {
+        flex: 1 1 120px;
+        min-width: 0;
+      }
     }
   </style>
 </head>

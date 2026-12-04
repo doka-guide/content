@@ -30,9 +30,9 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
     }
 
@@ -53,6 +53,13 @@
     .normal {
       font-size: 3rem;
       background: lightblue;
+    }
+
+    @media (width <= 768px) {
+      .trimmed,
+      .normal {
+        font-size: 2rem;
+      }
     }
   </style>
 </head>

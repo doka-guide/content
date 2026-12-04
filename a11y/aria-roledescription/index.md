@@ -52,7 +52,7 @@ tags:
 </section>
 ```
 
-<iframe title="Слайд презентации" src="demos/presentation-slide/" height="600"></iframe>
+<iframe title="Слайд презентации" src="demos/presentation-slide/" height="630"></iframe>
 
 Скринридер прочитает эту разметку примерно так: «Инкунабулы, слайд».
 

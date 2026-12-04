@@ -98,27 +98,32 @@
       max-width: 350px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
-      .form-field {
-        display: block;
-      }
-
-      .form-field__input {
+      form {
         width: 100%;
       }
 
-      textarea {
-        min-width: 100%;
-        max-width: 100%;
+      .form-field + .form-field {
+        margin-top: 15px;
       }
 
       .form-field__name {
-        margin-right: 0;
-        margin-bottom: 10px;
+        flex: none;
+        width: 85px;
+        margin-right: 10px;
+        font-size: 1rem;
+      }
+
+      .form-field__input,
+      textarea {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        max-width: none;
       }
     }
   </style>

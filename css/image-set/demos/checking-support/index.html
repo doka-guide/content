@@ -26,9 +26,9 @@
       color: #ffffff;
     }
 
-    @media (max-width: 640px) {
+    @media (width <= 640px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
     }
 
@@ -45,9 +45,19 @@
       max-width: 100%;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       .container {
-        flex-direction: column;
+        gap: 15px;
+      }
+
+      .container > div {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        font-size: 1rem;
       }
     }
 
@@ -97,6 +107,14 @@
       background-repeat: no-repeat;
       max-width: 100%;
       aspect-ratio: 1 / 1;
+    }
+
+    @media (width <= 768px) {
+      .preview {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 300 / 240;
+      }
     }
   </style>
 </head>

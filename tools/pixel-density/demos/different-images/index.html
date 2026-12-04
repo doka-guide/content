@@ -30,12 +30,6 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
-      body {
-        padding: 30px;
-      }
-    }
-
     .demo {
       width: 65%;
     }
@@ -87,6 +81,16 @@
       .demo__picture {
         width: 512px;
         height: 512px;
+      }
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .demo {
+        width: 100%;
       }
     }
   </style>

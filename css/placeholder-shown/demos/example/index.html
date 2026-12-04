@@ -77,14 +77,28 @@
       text-overflow: ellipsis;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+        font-size: 16px;
+      }
+
+      .option-container + .option-container {
+        margin-top: 20px;
       }
 
       .option-title {
+        width: auto;
         margin-right: 0;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
+      }
+
+      .option-comment {
+        font-size: 14px;
+      }
+
+      .input {
+        width: 100%;
       }
 
       .option-container {

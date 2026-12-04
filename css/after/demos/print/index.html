@@ -32,15 +32,16 @@
       font-weight: 700;
       text-decoration: none;
       pointer-events: none;
+      overflow-wrap: anywhere;
     }
 
     a::after {
       content: " (ссылка: " attr(href) ")";
     }
 
-    @media (max-width: 767px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
         font-size: 18px;
       }
     }

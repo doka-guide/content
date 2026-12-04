@@ -60,7 +60,7 @@ tags:
 }
 ```
 
-<iframe title="Пример без column-span" src="demos/without-span/" height="270"></iframe>
+<iframe title="Пример без column-span" src="demos/without-span/" height="310"></iframe>
 
 Как мы видим, получилось не очень красиво. Заголовок может переноситься по колонкам – скорее всего, мы не ожидаем такого поведения от [блочного](/css/display/#kak-ponyat) элемента. Чтобы было красиво, зададим для заголовка `column-span`.
 
@@ -70,6 +70,6 @@ h2 {
 }
 ```
 
-<iframe title="Пример с column-span" src="demos/with-span/" height="300"></iframe>
+<iframe title="Пример с column-span" src="demos/with-span/" height="340"></iframe>
 
 Заголовок «выпал» из общего потока многоколоночного текста. Теперь он растянут на всю ширину, до и после него есть переносы, а параграфы разделились по колонкам так, словно мы задали `column-count` для каждого из них.

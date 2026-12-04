@@ -89,13 +89,22 @@
       transform: rotateY(180deg);
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .box-container {
-        flex-direction: column;
+        gap: 12px;
+      }
+
+      .box {
+        width: 90px;
+        height: 90px;
+      }
+
+      .box-inner {
+        font-size: 16px;
       }
 
       label {

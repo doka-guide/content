@@ -69,7 +69,7 @@ tags:
 }
 ```
 
-<iframe title="Стилизованная область с inert" src="demos/styled-inert-area/" height="300"></iframe>
+<iframe title="Стилизованная область с inert" src="demos/styled-inert-area/" height="360"></iframe>
 
 ## Подсказки
 

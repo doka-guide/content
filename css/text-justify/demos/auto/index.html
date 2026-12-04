@@ -84,13 +84,19 @@
       text-justify: inter-character;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
       }
 
       .option-container {
         flex-direction: column;
+        align-items: stretch;
+        margin-block-start: 15px;
       }
 
       .option-title {
@@ -99,11 +105,17 @@
 
       .option-title {
         margin-inline-end: 0;
-        margin-block-end: 10px;
+        margin-block-end: 5px;
+        text-align: start;
       }
 
       .option {
-        inline-size: calc(100vw - 60px);
+        inline-size: 100%;
+        padding: 10px 15px;
+      }
+
+      p {
+        font-size: 14px;
       }
     }
   </style>

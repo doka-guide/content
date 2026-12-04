@@ -322,3 +322,30 @@ body._dark {
   font-size: 14px;
   margin-top: 8px;
 }
+
+@media (width <= 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .main-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .code,
+  .code__select {
+    font-size: 14px;
+  }
+
+  .item {
+    min-width: 50px;
+    padding: 8px 6px;
+    font-size: 16px;
+  }
+
+  .item__order {
+    font-size: 12px;
+  }
+}

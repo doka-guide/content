@@ -69,13 +69,18 @@
       block-size: 38px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       .container {
-        padding: 30px 0;
+        padding: 20px 0;
+        gap: 15px;
       }
 
       .menu-list {
-        flex-direction: column;
+        gap: 5px 15px;
+      }
+
+      .menu-list__item:not(:last-child) {
+        margin-inline-end: 0;
       }
     }
   </style>

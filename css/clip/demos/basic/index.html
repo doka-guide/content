@@ -47,9 +47,11 @@
       clip: rect(40px, 190px, 180px, auto);
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         flex-direction: column;
+        gap: 16px;
+        zoom: 0.8;
       }
 
       figcaption {

@@ -66,7 +66,7 @@ tags:
 }
 ```
 
-<iframe title="Селектор потомка" src="demos/nested-selector/" height="420"></iframe>
+<iframe title="Селектор потомка" src="demos/nested-selector/" height="460"></iframe>
 
 ## Как понять
 

@@ -75,14 +75,21 @@
         }
       }
 
-      @media (max-width: 768px) {
+      @media (width <= 768px) {
         body {
-          padding: 30px;
+          padding: 20px;
         }
 
         .product-list {
-          grid-template-columns: none;
-          grid-template-rows: repeat(3, 1fr);
+          gap: 15px;
+
+          .product-list__item {
+            padding: 8px;
+          }
+        }
+
+        .product-card {
+          font-size: 14px;
         }
       }
     </style>

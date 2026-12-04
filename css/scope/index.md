@@ -58,7 +58,7 @@ tags:
 }
 ```
 
-<iframe title="Область действия @scope" src="demos/basic/" height="440"></iframe>
+<iframe title="Область действия @scope" src="demos/basic/" height="530"></iframe>
 
 ## Как пишется
 

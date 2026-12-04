@@ -129,12 +129,13 @@
       color: #FFFFFF;
     }
 
-    @media (max-width: 825px) {
+    @media (width <= 825px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       form {
+        width: 100%;
         grid-template-columns: 1fr;
         grid-template-areas:
           "input"
@@ -142,12 +143,31 @@
           "submit";
       }
 
+      .title {
+        margin-bottom: 10px;
+      }
+
       textarea, .output {
         width: 100%;
+        font-size: 14px;
+      }
+
+      textarea {
+        height: 150px;
+      }
+
+      .output {
+        height: auto;
+        min-height: 150px;
       }
 
       .outputBlock {
-        margin-top: 25px;
+        margin-top: 15px;
+      }
+
+      .button {
+        min-width: 0;
+        margin-top: 15px;
       }
     }
   </style>

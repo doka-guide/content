@@ -50,7 +50,7 @@ tags:
 </p>
 ```
 
-<iframe title="Кастомный заголовок" src="demos/custom-heading/" height="500"></iframe>
+<iframe title="Кастомный заголовок" src="demos/custom-heading/" height="570"></iframe>
 
 [Скринридеры](/a11y/screenreaders/) прочтут код примерно так: «Гайвань, заголовок первого уровня».
 

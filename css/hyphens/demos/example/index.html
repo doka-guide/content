@@ -59,16 +59,26 @@
 
     @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .demo {
-        flex-direction: column;
-        gap: 30px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 15px;
       }
 
       .col {
+        width: auto;
+      }
+
+      .col:first-child {
+        grid-column: 1 / -1;
         width: 200px;
+      }
+
+      .col-title {
+        margin-bottom: 6px;
       }
     }
   </style>

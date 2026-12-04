@@ -69,7 +69,7 @@ p {
 }
 ```
 
-<iframe title="Размер шрифта в em" src="demos/em/" height="370"></iframe>
+<iframe title="Размер шрифта в em" src="demos/em/" height="390"></iframe>
 
 А вот как сочетается значение `em`, когда родительский элемент задан в процентах.
 
@@ -119,7 +119,7 @@ span {
 }
 ```
 
-<iframe title="Размер шрифта в rem" src="demos/rem/" height="365"></iframe>
+<iframe title="Размер шрифта в rem" src="demos/rem/" height="390"></iframe>
 
 И ещё три примера, как можно задать размер шрифта.
 

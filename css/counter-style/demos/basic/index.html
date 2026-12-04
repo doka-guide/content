@@ -32,12 +32,6 @@
         font-family: "Roboto", sans-serif;
       }
 
-      @media (width <= 768px) {
-        body {
-          padding: 30px;
-        }
-      }
-
       .container {
         width: 100%;
         max-width: 820px;
@@ -69,7 +63,7 @@
       }
       @media (width <= 768px) {
         .demo-grid {
-          grid-template-columns: 1fr;
+          gap: 10px;
         }
       }
 
@@ -111,6 +105,28 @@
       }
       li {
         margin: 6px 0;
+      }
+
+      @media (width <= 768px) {
+        body {
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 1.25rem;
+        }
+
+        h2 {
+          font-size: 1rem;
+        }
+
+        .card {
+          padding: 10px;
+        }
+
+        li {
+          margin: 4px 0;
+        }
       }
     </style>
   </head>

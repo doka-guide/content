@@ -55,6 +55,42 @@
       border-radius: 50%;
       background-color: rgb(0 0 0 / 15%);
     }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      /* На узком экране все минимальные ширины уменьшены вдвое, пропорции между сетками те же */
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(calc(var(--item-width) / 2), 1fr));
+        grid-gap: 10px;
+      }
+
+      .grid + .grid {
+        margin-top: 15px;
+      }
+
+      .card {
+        padding: 12px 8px;
+      }
+
+      .card__name {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      .card__location {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+
+      .card__image {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 8px;
+      }
+    }
   </style>
 </head>
 <body>

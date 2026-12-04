@@ -103,24 +103,42 @@
       padding: 10px 0;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      h2 {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-size: 20px;
+      }
+
+      pre {
+        padding: 0 0 10px;
+        font-size: 14px;
       }
 
       .call {
         display: block;
       }
 
+      .call + .call {
+        margin-top: 15px;
+      }
+
       .button {
         width: 100%;
+        min-width: 0;
         margin-right: 0;
-        margin-bottom: 10px;
+        margin-bottom: 5px;
       }
 
       .result {
         display: block;
         width: 100%;
+        min-height: 30px;
+        padding: 5px 0;
       }
     }
   </style>

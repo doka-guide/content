@@ -351,7 +351,7 @@ tags:
 
 В итоге получился скелетон, который довольно точно описывает форму и структуру карточки.
 
-<iframe title="Карточка и скелетон" src="demos/card-and-skeleton/" height="540"></iframe>
+<iframe title="Карточка и скелетон" src="demos/card-and-skeleton/" height="640"></iframe>
 
 
 ## Подсказки

@@ -66,9 +66,17 @@
       content: ".";
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
+      html {
+        font-size: 18px;
+      }
+
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      li::before {
+        top: 6px;
       }
     }
   </style>

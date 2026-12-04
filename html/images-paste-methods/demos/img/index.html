@@ -29,7 +29,7 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -38,6 +38,18 @@
     img {
       aspect-ratio: 1;
       height: 80dvh;
+    }
+
+    @media (width <= 768px) {
+      .container {
+        width: 100%;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
     }
   </style>
 </head>

@@ -49,13 +49,17 @@
       margin-top: 30px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .meter {
         width: 100%;
+      }
+
+      .meter + .code {
+        margin-top: 20px;
       }
     }
   </style>

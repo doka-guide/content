@@ -75,13 +75,17 @@
       list-style: none;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
 
       .container {
-        width: 60%;
+        width: 100%;
+      }
+
+      h2 {
+        margin-top: 24px;
       }
 
       .list-wrapper {

@@ -83,7 +83,7 @@
     }
 
     .card {
-      padding: 16px;
+      padding: 12px;
       border: 1px solid #2E3138;
       border-radius: 10px;
       background-color: #282A2E;
@@ -101,6 +101,16 @@
     @container (max-width: 380px) {
       .cards {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .card {
+        padding: 10px;
       }
     }
   </style>

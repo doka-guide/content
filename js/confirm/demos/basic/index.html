@@ -87,9 +87,9 @@
       background-color: #41E847;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .button-container {
@@ -98,15 +98,18 @@
       }
 
       .button-container + .button-container {
-        margin-top: 50px;
+        margin-top: 15px;
       }
 
       .button-title {
         margin-left: 0;
+        padding: 10px 0;
+        font-size: 14px;
       }
 
       .button {
-        margin-top: 25px;
+        min-width: 0;
+        margin-top: 10px;
       }
     }
   </style>

@@ -49,9 +49,9 @@
       color: #000000;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .wrapper {
@@ -59,7 +59,13 @@
       }
 
       .news-card {
-        padding: 55px 30px;
+        margin-top: 15px;
+        padding: 25px 20px;
+      }
+
+      .news-card__title {
+        margin-bottom: 10px;
+        font-size: 20px;
       }
     }
   </style>

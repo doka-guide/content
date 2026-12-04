@@ -248,13 +248,26 @@
       margin-top: 25px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .row {
         display: block;
+      }
+
+      .row + .row {
+        margin-top: 20px;
+      }
+
+      .row--center {
+        display: flex;
+      }
+
+      .row-label {
+        margin-top: 20px;
+        margin-bottom: 15px;
       }
 
       .row-title, select {
@@ -265,11 +278,33 @@
       .row-title {
         display: block;
         margin-right: 0;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
+        font-size: 20px;
+      }
+
+      .radio-label {
+        margin-right: 25px;
+      }
+
+      .radio-label + .radio-label {
+        margin-left: 0;
+      }
+
+      .status-message {
+        height: auto;
+        min-height: 22px;
       }
 
       .button, .radio {
         margin-bottom: 15px;
+      }
+
+      .row--center .button {
+        flex: 1;
+        min-width: 0;
+        padding-right: 10px;
+        padding-left: 10px;
+        margin-bottom: 0;
       }
     }
   </style>
