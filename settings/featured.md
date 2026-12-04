@@ -79,72 +79,72 @@ active:
   - css/linear-gradient
   - css/container
   - html/datalist
+  - html/video
+  - css/attr
+  - recipes/center
+  - css/grid-guide
+  - tools/oop
   - a11y/aria-hidden
+  - tools/docker
+  - tools/how-the-browser-creates-pages
+  - js/events
+  - html/article
+  - css/web-colors
+  - css/animation
+  - js/closures
+  - tools/markdown
+  - html/img
+  - css/pseudoelements
+  - css/specificity
+  - js/deal-with-forms
+  - tools/gitlab-ci-cd
+  - html/div
+  - a11y/content-hidden
+  - html/tables
+  - a11y/aria-intro
+  - a11y/screenreaders
+  - tools/webpack
+  - tools/web-security
+  - js/function-context
+  - css/flexbox-guide
+  - html/input
+  - recipes/snow
+  - html/form
+  - css/box-shadow
+  - css/keyframes
+  - js/execution-order
   - js/promise
   - tools/ci-cd
-  - tools/docker
-  - js/events
-  - css/attr
-  - js/execution-order
-  - html/flow
-  - html/doctype
-  - js/closures
-  - html/article
-  - recipes/snow
-  - css/keyframes
-  - css/pseudoelements
-  - css/scrollbar-gutter
-  - css/media
-  - tools/clean-architecture
-  - html/video
-  - css/box-shadow
-  - a11y/aria-intro
-  - tools/web-security
   - recipes/popup
-  - html/div
-  - html/tables
-  - css/specificity
-  - tools/how-the-browser-creates-pages
-  - a11y/css-impact-on-a11y
   - css/display
-  - recipes/checkbox-radio-style
-  - recipes/git-rebase-onto
-  - js/deal-with-forms
-  - html/section
-  - js/function
-  - tools/webpack
-  - css/transform-function
-  - css/animation
-  - a11y/screenreaders
-  - css/custom-properties
-  - tools/markdown
-  - css/box-sizing
-  - html/select
-  - html/footer
-  - a11y/live-region
-  - js/boolean
-  - html/img
-  - tools/oop
-  - tools/network
-  - recipes/center
   - css/position
+  - css/transform-function
   - recipes/progress
-  - css/grid-guide
-  - css/flexbox-guide
-  - html/head
-  - a11y/content-hidden
-  - tools/cors
-  - js/async-in-js
-  - js/function-context
-  - tools/json
   - html/nav
-  - css/box-model
-  - html/form
+  - js/async-in-js
+  - tools/network
+  - css/scrollbar-gutter
+  - js/boolean
+  - tools/cors
+  - html/doctype
+  - tools/json
+  - tools/clean-architecture
+  - html/section
+  - html/footer
+  - html/flow
   - js/var-let
+  - js/function
+  - a11y/live-region
+  - html/head
+  - html/select
+  - css/custom-properties
+  - recipes/git-rebase-onto
+  - css/box-model
+  - a11y/css-impact-on-a11y
+  - css/box-sizing
   - recipes/character-counter
-  - tools/gitlab-ci-cd
-  - html/input
+  - css/media
+  - recipes/checkbox-radio-style
   - js/infinite-scroll
-  - css/web-colors
 ---
 
