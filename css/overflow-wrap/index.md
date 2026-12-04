@@ -39,7 +39,7 @@ p {
 }
 ```
 
-<iframe title="Очень длинное слово" src="demos/default/" height="100"></iframe>
+<iframe title="Очень длинное слово" src="demos/default/" height="270"></iframe>
 
 ## Как пишется
 

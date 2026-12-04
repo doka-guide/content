@@ -147,7 +147,10 @@ Intersection Observer работает через колбэк. При созд�
 const callback = (entries, observer) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      console.log('Элемент пересёк границу области и всё ещё соприкасается с ней!')
+      console.log(
+        'Элемент пересёк границу области ' +
+        'и всё ещё соприкасается с ней!'
+      )
 
       observer.unobserve(entry.target)
     }
@@ -187,7 +190,10 @@ const callback = (entries) => {
         console.log('Элемент появился в области наблюдения')
       }
 
-      if (intersectionRatio >= 0.45 && intersectionRatio < 0.75) {
+      if (
+        intersectionRatio >= 0.45 &&
+        intersectionRatio < 0.75
+      ) {
         console.log('Элемент наполовину в области наблюдения')
       }
 

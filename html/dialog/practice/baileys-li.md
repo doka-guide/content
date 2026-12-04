@@ -61,7 +61,8 @@ function returnScroll() {
 Теперь добавим обработчик клика на элемент диалога. Если пользователь нажал на подложку, то `currentTarget` будет совпадать с `target`. Иначе клик пришёл на дочерний DOM-узел, и `target` укажет на него.
 
 ```javascript
-const supportsClosedBy = "closedBy" in HTMLDialogElement.prototype;
+const supportsClosedBy =
+  "closedBy" in HTMLDialogElement.prototype;
 
 if (!supportsClosedBy) {
   dialogElement.addEventListener("click", closeOnBackDropClick);
@@ -91,7 +92,8 @@ function closeOnBackDropClick({ currentTarget, target }) {
 ```javascript
 function closeDialogOnOutsideClick({ target }) {
   const isClickOnDialog = target === dialogElement;
-  const isClickOnDialogChildrenNodes = dialogElement.contains(target);
+  const isClickOnDialogChildrenNodes =
+    dialogElement.contains(target);
 
   const isClickOutsideOfDialog = !(
     isClickOnDialog || isClickOnDialogChildrenNodes

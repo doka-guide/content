@@ -62,7 +62,9 @@ tags:
   <option value="grish111a@doka.guide">Просто Гриша</option>
   <option value="brigadir@doka.guide">Бригадир</option>
   <option value="s0123tr1012dgs@doka.guide">Не знаю кто</option>
-  <option value="printerDanila01@doka.guide">Почта для принтера</option>
+  <option value="printerDanila01@doka.guide">
+    Почта для принтера
+  </option>
 </datalist>
 ```
 

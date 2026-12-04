@@ -27,7 +27,7 @@ Pixel Perfect — это подход в вёрстке, когда итогов
 
 Мы его сверстали, получилось вот так:
 
-<iframe title="Результат вёрстки" src="demos/incorrect/" height="400"></iframe>
+<iframe title="Результат вёрстки" src="demos/incorrect/" height="740"></iframe>
 
 Видите ли вы отличия с первого взгляда?
 
@@ -94,7 +94,7 @@ Pixel Perfect — это подход в вёрстке, когда итогов
 
 Результат:
 
-<iframe title="Исправленная вёрстка" src="demos/correct/" height="400"></iframe>
+<iframe title="Исправленная вёрстка" src="demos/correct/" height="740"></iframe>
 
 При сравнении с макетом видно, что вёрстка совпадает с ним практически идеально:
 

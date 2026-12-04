@@ -62,7 +62,9 @@ a::before {
 
 ```html
 <div class="message">
-  <p class="warning">Внимание! Этот абзац является важным предупреждением!</p>
+  <p class="warning">
+    Внимание! Этот абзац является важным предупреждением!
+  </p>
 </div>
 
 <div class="message">

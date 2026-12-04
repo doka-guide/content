@@ -121,7 +121,8 @@ tags:
 const post = {
   title: 'Заголовок поста',
   body:
-    'Текст поста в лучшей на свете социальной сети Switter. Все совпадения вымышлены и случайны.',
+    'Текст поста в лучшей на свете социальной сети Switter. ' +
+    'Все совпадения вымышлены и случайны.',
   likes: 77,
   reposts: 7,
 }
@@ -279,8 +280,14 @@ function throttle(callee, timeout) {
 
 ```js
 ;(() => {
-  window.addEventListener('scroll', throttle(checkPosition, 250))
-  window.addEventListener('resize', throttle(checkPosition, 250))
+  window.addEventListener(
+    'scroll',
+    throttle(checkPosition, 250)
+  )
+  window.addEventListener(
+    'resize',
+    throttle(checkPosition, 250)
+  )
 })()
 ```
 

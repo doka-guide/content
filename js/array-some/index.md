@@ -47,7 +47,7 @@ console.log(noEvenNumber)
 
 Интерактивный пример:
 
-<iframe title="Используем some для проверки массива" src="demos/index/" height="930"></iframe>
+<iframe title="Используем some для проверки массива" src="demos/index/" height="970"></iframe>
 
 ## Как пишется
 

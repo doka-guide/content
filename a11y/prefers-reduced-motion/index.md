@@ -128,7 +128,9 @@ const prefersReducedMotion = window.matchMedia(
   '(prefers-reduced-motion: reduce)')
 
 a.addEventListener('click', () => {
-  const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth'
+  const behavior = prefersReducedMotion.matches
+    ? 'auto'
+    : 'smooth'
 
   window.scrollTo({
     x: 0,
@@ -242,7 +244,7 @@ window.matchMedia('prefers-reduced-motion: reduce')
 
 Посмотрите, проигрывается ли анимация ниже. При активном режиме котик должен быть статичным.
 
-<iframe title="Отключаем анимацию" src="demos/disable-animation/" height="250"></iframe>
+<iframe title="Отключаем анимацию" src="demos/disable-animation/" height="290"></iframe>
 
 ```html
 <picture>

@@ -48,4 +48,4 @@ p {
 }
 ```
 
-<iframe title="Варианты значений column-rule-style" src="demos/multiple-values/" height="380"></iframe>
+<iframe title="Варианты значений column-rule-style" src="demos/multiple-values/" height="520"></iframe>
