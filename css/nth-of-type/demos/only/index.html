@@ -68,9 +68,21 @@
       color: #000000;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      h2 {
+        margin-bottom: 12px;
+      }
+
+      h2:not(:first-of-type) {
+        margin-top: 25px;
+      }
+
+      ul {
+        padding-left: 34px;
       }
 
       ul {

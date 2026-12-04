@@ -187,7 +187,7 @@
       outline: none;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -207,11 +207,15 @@
       }
 
       .modes {
-        margin-bottom: 50px;
+        margin-bottom: 30px;
+      }
+
+      .mode + .mode {
+        margin-top: 20px;
       }
     }
 
-    @media (max-width: 480px) {
+    @media (width <= 480px) {
       li {
         width: 60px;
       }

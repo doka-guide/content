@@ -46,4 +46,4 @@ p {
 }
 ```
 
-<iframe title="Пример для свойства column-rule-color" src="demos/basic/" height="320"></iframe>
+<iframe title="Пример для свойства column-rule-color" src="demos/basic/" height="420"></iframe>

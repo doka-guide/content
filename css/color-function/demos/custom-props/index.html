@@ -31,12 +31,6 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (width <= 768px) {
-      body {
-        padding: 30px;
-      }
-    }
-
     :root {
       --text-color: white;
       --background-color: #2E9AFF;
@@ -56,6 +50,16 @@
       color: color(from var(--text-color) srgb r g b / 0.9);
       border: 1px solid color(from var(--accent-color) display-p3 r g b / 0.75);
       background-color: color(from var(--background-color) xyz x y z / 0.2);
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .color {
+        padding: 30px 20px;
+      }
     }
   </style>
 </head>

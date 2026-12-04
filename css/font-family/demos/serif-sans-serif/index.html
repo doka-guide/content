@@ -58,14 +58,27 @@
       font-family: serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+        font-size: 16px;
       }
 
       .container {
         width: 100%;
-        padding: 55px 30px;
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .generic {
+        margin-top: 25px;
+      }
+
+      .generic h2 {
+        font-size: 18px;
       }
     }
   </style>

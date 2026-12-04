@@ -63,6 +63,21 @@
       grid-row: span 2;
       gap: 0;
     }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      pre {
+        padding: 10px;
+      }
+    }
   </style>
 </head>
 <body>

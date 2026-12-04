@@ -54,10 +54,22 @@
       filter: drop-shadow(4px 4px 10px red);
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
-        flex-direction: column;
+        padding: 20px;
+      }
+
+      figure {
+        padding: 20px 15px 12px;
+      }
+
+      figcaption {
+        margin-top: 12px;
+        font-size: 12px;
+      }
+
+      img {
+        width: 110px;
       }
     }
   </style>

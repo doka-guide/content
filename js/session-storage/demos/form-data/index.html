@@ -125,17 +125,21 @@
       margin-left: 25px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       form {
         width: 100%;
       }
 
-      .input-container, .buttons {
+      .input-container {
         display: block;
+      }
+
+      .input-container + .input-container {
+        margin-top: 15px;
       }
 
       .input-label, .input {
@@ -145,20 +149,20 @@
 
       .input-label {
         margin-right: 0;
-        margin-bottom: 10px;
+        margin-bottom: 5px;
+        font-size: 18px;
       }
 
       .buttons {
-        margin-top: 25px;
+        margin-top: 20px;
       }
 
       .button {
-        width: 100%;
+        min-width: 0;
       }
 
       .button + .button {
-        margin-left: 0;
-        margin-top: 10px;
+        margin-left: 10px;
       }
     }
   </style>

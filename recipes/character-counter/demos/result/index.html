@@ -41,6 +41,7 @@
 
     .solution {
       width: 410px;
+      max-width: 100%;
     }
 
     .solution::after {
@@ -82,14 +83,14 @@
       margin-left: 10px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .riddle {
         width: 100%;
-        padding: 55px 30px;
+        padding: 40px 20px;
       }
     }
   </style>

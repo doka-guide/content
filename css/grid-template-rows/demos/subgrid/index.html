@@ -163,13 +163,39 @@
       background-color: rgb(46 154 255 / 0.1);
     }
 
-    @media (width <= 600px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 15px;
+        gap: 20px;
       }
 
       .cards {
-        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .card {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .cards.use-subgrid .card {
+        row-gap: 8px;
+      }
+
+      .card-title {
+        font-size: 13px;
+        hyphens: auto;
+      }
+
+      .card-body {
+        font-size: 12px;
+        line-height: 1.4;
+        hyphens: auto;
+      }
+
+      .card-btn {
+        padding: 6px 8px;
+        font-size: 12px;
       }
     }
 

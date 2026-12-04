@@ -46,7 +46,7 @@ tags:
 
 Допустим, в этом случае нам не важно, сколько пунктов в списке, поэтому мы используем ненумерованный список — [`<ul>`](/html/ul/).
 
-<iframe title="Списки с маркерами и без них" src="demos/list-style-none/" height="450"></iframe>
+<iframe title="Списки с маркерами и без них" src="demos/list-style-none/" height="480"></iframe>
 
 ### Свойство `list-style: none`
 
@@ -98,7 +98,7 @@ tags:
 
 Посмотрим на получившийся «нарядный» список. В демке он под заголовком «`::before`».
 
-<iframe title="Списки с кастомными маркерами" src="demos/lists-with-custom-markers/" height="450"></iframe>
+<iframe title="Списки с кастомными маркерами" src="demos/lists-with-custom-markers/" height="550"></iframe>
 
 А как это звучит?
 
@@ -122,7 +122,7 @@ tags:
 
 Снова глянем на демку — теперь нас интересует список с маркерами-галочками.
 
-<iframe title="Списки с кастомными маркерами" src="demos/lists-with-custom-markers/" height="450"></iframe>
+<iframe title="Списки с кастомными маркерами" src="demos/lists-with-custom-markers/" height="550"></iframe>
 
 В этом случае NVDA не будет зачитывать содержимое псевдоэлемента и опустит слово «маркер» перед элементом списка. То есть, как и в примере с `list-style: none` без кастомных маркеров, снова получим:
 
@@ -148,7 +148,7 @@ tags:
 
 Список собрали и теперь самое время отправляться за покупками. Допустим, в нашем магазине карточки товаров выглядят как кнопки с эмодзи и текстами.
 
-<iframe title="Изменение порядка элементов с помощью свойства order" src="demos/flex-order-property/" height="480"></iframe>
+<iframe title="Изменение порядка элементов с помощью свойства order" src="demos/flex-order-property/" height="570"></iframe>
 
 В демке обычный блок с [`display: flex`](/css/display/#kak-pishetsya). Попробуем озвучить весь список товаров скринридером.
 
@@ -262,7 +262,7 @@ p {
 
 Окей, у таблицы есть свойство `display: table`. Может, всё дело в нём? Попробуем сверстать псевдотаблицу с помощью обычных `<div>`, но зададим блоку-обёртке `display: table`. В демке это первый вариант с заголовком «Таблица и `display: table`».
 
-<iframe title="Таблицы и гриды" src="demos/table-with-grid-layout/" height="840"></iframe>
+<iframe title="Таблицы и гриды" src="demos/table-with-grid-layout/" height="850"></iframe>
 
 Увы, скринридер всё ещё не считает это таблицей и снова читает только контент внутри блоков в ожидаемом нами порядке:
 

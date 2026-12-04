@@ -153,9 +153,31 @@
       transition-timing-function: ease;
     }
 
-    @media (max-width: 768px) {
-      body, .code-section {
-        padding: 30px;
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .code-section {
+        padding: 15px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      header,
+      main {
+        margin-block: 0 15px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .button {
+        min-inline-size: 0;
       }
     }
   </style>

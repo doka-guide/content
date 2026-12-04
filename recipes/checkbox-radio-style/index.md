@@ -42,7 +42,7 @@ tags:
 
 Самый простой способ изменить внешний вид интерактивных элементов управления в веб-формах — использовать CSS-свойство [`accent-color`](/css/accent-color/). Оно изменяет акцентный цвет выделения элемента.
 
-<iframe title="Стилизация при помощи accent-color" src="demos/checkbox-radio-accent-color/" height="300"></iframe>
+<iframe title="Стилизация при помощи accent-color" src="demos/checkbox-radio-accent-color/" height="370"></iframe>
 
 ```html
 <form>
@@ -77,7 +77,7 @@ input[type="radio"] {
 
 Метод с псевдоэлементами [`::before`](/css/before/) и [`::after`](/css/after/) для создания кастомного чекбокса или радиокнопки.
 
-<iframe title="Стилизация при помощи псевдоэлемента" src="demos/checkbox-radio-pseudo-elements/" height="400"></iframe>
+<iframe title="Стилизация при помощи псевдоэлемента" src="demos/checkbox-radio-pseudo-elements/" height="430"></iframe>
 
 Напишем простую разметку.
 
@@ -245,7 +245,7 @@ input[type="radio"] {
 
 Этот метод похож на предыдущий, но в нём используем дополнительный `<div>`, который перекрывает `<input>` для более сложных эффектов или анимаций.
 
-<iframe title="Стилизация при помощи псевдоэлемента и контейнера" src="demos/checkbox-radio-pseudo-elements-div/" height="370"></iframe>
+<iframe title="Стилизация при помощи псевдоэлемента и контейнера" src="demos/checkbox-radio-pseudo-elements-div/" height="410"></iframe>
 
 Напишем HTML для кастомных чекбокса и радиокнопки. В нашем случае это мордочка Доки с открытыми и закрытыми глазками 👁️👄👁️ Не забудем указать атрибут [`aria-hidden: true`](/a11y/aria-hidden/), чтобы пользователям скринридеров не пришлось слушать названия символов, которые используем в иконке U•ᴥ•U.
 

@@ -122,9 +122,9 @@
       font-variant-numeric: stacked-fractions;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       h1, .option-description {
@@ -133,16 +133,16 @@
 
       .option {
         flex-direction: column;
-        margin-block-start: 50px;
+        margin-block-start: 20px;
       }
 
       .option-description {
         margin-inline-end: auto;
-        margin-block-end: 10px;
+        margin-block-end: 4px;
       }
 
       .option-example {
-        font-size: 18px;
+        font-size: 24px;
       }
     }
   </style>

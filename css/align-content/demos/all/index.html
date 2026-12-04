@@ -130,13 +130,27 @@
       background-color: #2E9AFF;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .wrapper {
         width: 90%;
+        gap: 2rem;
+      }
+
+      .controls {
+        gap: 1.5rem;
+      }
+
+      .display-controls,
+      .value-controls {
+        gap: 0.5rem 1.25rem;
+      }
+
+      .parent {
+        height: 240px;
       }
     }
   </style>

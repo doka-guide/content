@@ -73,9 +73,9 @@
       width: 350px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .form-row {
@@ -84,12 +84,17 @@
 
       .row-label {
         display: inline-block;
+        font-size: 20px;
         margin-right: 0;
         margin-bottom: 10px;
       }
 
       .input {
         width: 100%;
+      }
+
+      .form-row + .form-row {
+        margin-top: 15px;
       }
     }
   </style>

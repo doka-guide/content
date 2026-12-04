@@ -46,11 +46,18 @@
     .label {
       display: block;
       width: 350px;
+      max-width: 100%;
       margin: 10px auto 0;
       color: #c5c5c5;
       font-size: 14px;
       font-style: italic;
       pointer-events: none;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
     }
   </style>
 </head>

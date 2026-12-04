@@ -58,7 +58,7 @@ tags:
 </label>
 ```
 
-<iframe title="Поля ввода с шагами" src="demos/basic/" height="250"></iframe>
+<iframe title="Поля ввода с шагами" src="demos/basic/" height="360"></iframe>
 
 ## Подсказки
 

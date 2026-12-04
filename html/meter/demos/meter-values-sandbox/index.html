@@ -120,9 +120,9 @@
       width: 350px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .form-row {
@@ -131,6 +131,7 @@
 
       .row-label {
         margin-right: 0;
+        font-size: 20px;
       }
 
       .input {
@@ -139,6 +140,14 @@
 
       .input, .container {
         width: 100%;
+      }
+
+      .form {
+        margin: 15px 0;
+      }
+
+      .form-row + .form-row {
+        margin-top: 15px;
       }
     }
   </style>

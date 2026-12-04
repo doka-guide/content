@@ -88,7 +88,7 @@ li:nth-last-of-type(1),
 }
 ```
 
-<iframe title="Псевдоклассы группы type" src="demos/every/" height="370"></iframe>
+<iframe title="Псевдоклассы группы type" src="demos/every/" height="430"></iframe>
 
 Если нам нужно выбрать единственный элемент своего родителя, используется псевдокласс `:only-of-type` (что эквивалентно комбинации `:first-of-type:last-of-type`):
 

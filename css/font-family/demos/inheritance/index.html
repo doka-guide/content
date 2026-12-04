@@ -250,9 +250,17 @@
       font-family: inherit;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      .form-row + .form-row {
+        margin-block-start: 15px;
+      }
+
+      .row-label {
+        font-size: 20px;
       }
 
       .controls {
@@ -262,7 +270,7 @@
 
       form {
         width: 100%;
-        padding: 55px 30px;
+        padding: 30px 20px;
       }
 
       .form-row {

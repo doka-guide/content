@@ -134,9 +134,14 @@
       color: #F498AD;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      .section,
+      .controls {
+        margin-block-start: 30px;
       }
 
       .container, h1, .section p, .controls {

@@ -83,7 +83,7 @@ tags:
 </aside>
 ```
 
-<iframe title="Список сносок" src="demos/footnotes/" height="960"></iframe>
+<iframe title="Список сносок" src="demos/footnotes/" height="1010"></iframe>
 
 ## Как пишется
 

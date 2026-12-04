@@ -49,6 +49,24 @@
     .vertical-lr {
       writing-mode: vertical-lr;
     }
+
+    @media (width <= 768px) {
+      body {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 20px;
+        font-size: 16px;
+      }
+
+      .box {
+        width: 100%;
+      }
+
+      .horizontal {
+        grid-column: 1 / -1;
+        height: auto;
+      }
+    }
   </style>
 </head>
 <body>

@@ -98,28 +98,43 @@
       font-size: 14px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .row {
-        gap: 25px;
+        gap: 10px;
       }
 
       h2 {
         width: 100%;
         padding-block-end: 0;
+        font-size: 18px;
       }
 
       .container {
         width: 100%;
         flex-direction: column;
         align-items: flex-start;
+        gap: 25px;
       }
 
       .column, form, .form-row, input {
         width: 100%;
+      }
+
+      .form-row {
+        min-height: 88px;
+      }
+
+      label {
+        margin-bottom: 5px;
+        font-size: 18px;
+      }
+
+      input {
+        padding: 8px 12px;
       }
     }
   </style>

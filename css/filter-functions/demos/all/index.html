@@ -15,6 +15,7 @@
     body {
       margin: 0;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       place-items: center;
       background-color: #18191c;
     }
@@ -23,6 +24,7 @@
 
     .filters {
       width: 800px;
+      max-width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1em;
@@ -70,6 +72,26 @@
       width: 100%;
       height: auto;
       object-fit: cover;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 0 10px;
+      }
+
+      .filters {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.5em;
+      }
+
+      .filters__button {
+        padding: 0.6em 0.8em;
+      }
+
+      .filters__code {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+      }
     }
   </style>
 </head>

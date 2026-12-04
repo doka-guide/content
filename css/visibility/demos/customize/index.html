@@ -65,6 +65,25 @@
     .customized button._visible {
       visibility: visible;
     }
+
+    @media (width <= 768px) {
+      body {
+        font-size: 20px;
+      }
+
+      .container {
+        padding: 15px;
+      }
+
+      .buttons {
+        gap: 6px;
+        font-size: 1.5rem;
+      }
+
+      .buttons > button {
+        padding: 10px;
+      }
+    }
   </style>
 </head>
 <body>

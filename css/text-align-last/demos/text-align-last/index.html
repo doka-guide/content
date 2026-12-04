@@ -96,14 +96,18 @@
       text-align-last: end;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
       }
 
       .option-container {
         display: block;
-        overflow: scroll;
+        margin-block-start: 15px;
       }
 
       h1,
@@ -118,7 +122,8 @@
       }
 
       .option {
-        inline-size: calc(100vw - 60px);
+        inline-size: 100%;
+        padding: 15px;
       }
     }
   </style>

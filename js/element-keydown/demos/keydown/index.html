@@ -62,9 +62,16 @@
       color: #000000;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        flex-direction: column;
+        gap: 25px;
+        padding: 20px;
+      }
+
+      input {
+        width: 100%;
+        margin-top: 10px;
       }
     }
   </style>

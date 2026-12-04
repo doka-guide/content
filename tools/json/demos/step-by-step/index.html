@@ -148,9 +148,9 @@
       outline-width: 0;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .container {
@@ -166,14 +166,31 @@
 
       .front img {
         width: auto;
-        max-height: 50vh;
+        max-height: 120px;
         max-width: 100%;
+      }
+
+      ul {
+        gap: 10px;
+      }
+
+      ul li {
+        flex-basis: calc((100% - 20px) / 3);
+      }
+
+      .button {
+        padding: 9px 5px;
+        font-size: 15px;
       }
 
       .back {
         margin-left: 0;
         margin-top: 25px;
-        padding: 55px 30px;
+        padding: 20px;
+      }
+
+      ol li:last-child div {
+        height: 150px;
       }
     }
   </style>

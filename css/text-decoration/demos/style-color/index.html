@@ -103,7 +103,7 @@
       text-decoration-color: #41E847;
     }
 
-    @media (max-width: 800px) {
+    @media (width <= 800px) {
       h1 {
         font-size: 19px;
       }
@@ -114,6 +114,31 @@
 
       p {
         padding-inline-start: 230px;
+      }
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+        font-size: 15px;
+      }
+
+      h1,
+      p::before {
+        inline-size: auto;
+        padding-inline-end: 0;
+        text-align: start;
+      }
+
+      p {
+        margin-block-start: 15px;
+        padding-inline-start: 0;
+        padding-block-start: 22px;
+      }
+
+      p::before {
+        inset: 0 auto auto 0;
+        font-size: 14px;
       }
     }
   </style>

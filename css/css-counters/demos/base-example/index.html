@@ -104,30 +104,35 @@
       grid-row: col 2;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .poem {
-        gap: 1em;
+        gap: 0.5em;
       }
 
       .container__elem {
-        width: 100%;
-        padding: 45px 30px;
+        width: calc(50% - 0.3125rem);
+        padding: 12px 8px;
         background-color: #2E9AFF;
       }
 
       .container__elem::after {
         content: counter(verse);
-        font-size: 3.5rem;
+        font-size: 3rem;
         position: absolute;
         font-weight: bold;
         top: 2%;
-        left: 80%;
+        left: 60%;
         z-index: -1;
         color: rgba(255, 255, 255, 0.3);
+      }
+
+      .container__paragraph {
+        font-size: 13px;
+        line-height: 1.35;
       }
     }
   </style>

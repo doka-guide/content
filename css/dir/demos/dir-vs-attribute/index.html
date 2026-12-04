@@ -97,12 +97,18 @@
 
     @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .case {
-        grid-template-columns: 1fr;
-        gap: 8px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 8px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .case > code {
+        grid-column: 1 / -1;
       }
     }
   </style>

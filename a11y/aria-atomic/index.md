@@ -45,7 +45,7 @@ tags:
 <button>Купить</button>
 ```
 
-<iframe title="Корзина с товарами" src="demos/cart/" height="570"></iframe>
+<iframe title="Корзина с товарами" src="demos/cart/" height="650"></iframe>
 
 Скринридеры каждый раз будут зачитывать не только изменившееся количество копий игр, но и их названия.
 

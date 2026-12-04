@@ -28,9 +28,15 @@
       outline-color: #FFFFFF;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+    }
+
+    @media (width <= 420px) {
+      img {
+        zoom: 0.85;
       }
     }
   </style>

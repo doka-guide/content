@@ -37,15 +37,13 @@
       border-radius: 50%;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        flex-direction: column;
         padding: 30px;
       }
 
       .box + .box {
-        margin-top: 100px;
-        margin-left: 0;
+        margin-left: 50px;
       }
     }
   </style>

@@ -113,9 +113,9 @@
       width: 1px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .container {
@@ -125,6 +125,15 @@
       .input-label, .event-log {
         flex-direction: column;
         gap: 10px;
+      }
+
+      .event-logs,
+      .event-log + .event-log {
+        margin-top: 20px;
+      }
+
+      .textarea {
+        height: 70px;
       }
     }
   </style>

@@ -108,19 +108,29 @@
       line-height: 1;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
-      label, .input {
+      .range {
+        flex-wrap: nowrap;
+        gap: 15px;
+      }
+
+      label {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .input {
         width: 100%;
       }
 
       .input-title {
         display: block;
         margin-inline-end: 0;
-        margin-block-end: 15px;
+        margin-block-end: 10px;
       }
     }
   </style>

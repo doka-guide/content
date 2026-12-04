@@ -82,15 +82,13 @@
       }
     }
 
-    @media (max-width: 768px) {
-      .parent {
-        flex-direction: column;
-        width: 200px;
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
       }
 
-      .child-container + .child-container {
-        margin-left: initial;
-        margin-top: 25px;
+      .parent {
+        zoom: 0.6;
       }
     }
   </style>

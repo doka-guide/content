@@ -199,22 +199,32 @@
       background-color: #2E9AFF;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      .disclaimer {
+        font-size: 16px;
       }
 
       .form {
-        margin-top: 30px;
+        margin-top: 20px;
       }
 
       .form-section {
         display: block;
+        margin-bottom: 15px;
       }
 
       .group-title {
         margin-right: 0;
-        margin-bottom: 15px;
+        margin-bottom: 8px;
+        font-size: 20px;
+      }
+
+      .input-label {
+        font-size: 16px;
       }
 
       .radio,
@@ -224,13 +234,6 @@
 
       .inputs-container, .progress-bar, .button {
         width: 100%;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .inputs-container {
-        flex-direction: column;
-        gap: 5px;
       }
     }
   </style>

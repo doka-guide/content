@@ -104,7 +104,7 @@
       }
     }
 
-    @media screen and (max-width: 942px) {
+    @media (width <= 942px) {
       body {
         padding: 30px;
         flex-direction: column;
@@ -114,6 +114,21 @@
       }
       .code {
         margin-block-end: 34px;
+      }
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .code {
+        margin-block-end: 20px;
+        font-size: 12px;
+      }
+
+      svg {
+        inline-size: min(80vh, 260px);
       }
     }
   </style>

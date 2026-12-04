@@ -61,9 +61,13 @@
       color: #FF8630;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
+      html {
+        font-size: 16px;
+      }
+
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .container {

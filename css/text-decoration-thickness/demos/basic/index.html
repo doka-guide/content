@@ -65,6 +65,21 @@
     .shorthand {
       text-decoration: underline solid #2e9aff 5px;
     }
+
+    @media (width <= 768px) {
+      body {
+        gap: 30px;
+        padding: 30px 20px;
+      }
+
+      p {
+        padding: 22px 20px 18px;
+      }
+
+      p::after {
+        inset-inline-start: 20px;
+      }
+    }
   </style>
 </head>
   <body>

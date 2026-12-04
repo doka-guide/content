@@ -121,13 +121,22 @@
       user-select: auto;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-block-end: 12px;
+        font-size: 1.375rem;
+      }
+
+      .form {
+        margin-block-end: 12px;
       }
 
       .content {
-        padding: 55px 30px;
+        padding: 25px 20px;
       }
     }
   </style>

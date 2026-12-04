@@ -142,13 +142,33 @@
       height: 150px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px;
       }
 
-      .upload-zone {
-        padding: 55px 30px;
+      .form-upload {
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .upload-zone_dragover {
+        min-height: 250px;
+      }
+
+      .form-upload__label {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .form-upload__input {
+        max-width: 100%;
+      }
+
+      .form-upload__container {
+        width: auto;
       }
 
       .form-upload__title {

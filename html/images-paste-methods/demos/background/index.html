@@ -26,7 +26,7 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -36,6 +36,13 @@
         aspect-ratio: 16 / 10;
         background: url('./kotik.jpg') no-repeat top / cover;
         height: 80dvh;
+    }
+
+    @media (width <= 768px) {
+      .container {
+        width: 100%;
+        height: auto;
+      }
     }
   </style>
 </head>

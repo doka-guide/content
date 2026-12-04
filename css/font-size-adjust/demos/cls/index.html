@@ -27,12 +27,6 @@
       color: #FFFFFF;
     }
 
-    @media (max-width: 768px) {
-      .page {
-        padding: 30px 24px;
-      }
-    }
-
     .btn {
       font-family: Arial, sans-serif;
       font-size: 14px;
@@ -101,6 +95,22 @@
       font-size: 12px;
       color: #9B9FAB;
       text-align: center;
+    }
+
+    @media (width <= 768px) {
+      .page {
+        padding: 20px;
+        gap: 20px;
+      }
+
+      .container {
+        gap: 16px;
+      }
+
+      .text {
+        font-size: 16px;
+        line-height: 1.5;
+      }
     }
   </style>
 </head>

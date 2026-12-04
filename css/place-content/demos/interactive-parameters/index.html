@@ -119,9 +119,37 @@
       background-color: #F498AD;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .select-wrapper {
+        width: 100%;
+        height: auto;
+        gap: 15px;
+      }
+
+      label {
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      select {
+        max-width: 100%;
+        padding: 8px 10px;
+        font-size: 14px;
+      }
+
+      code {
+        padding: 10px 0;
+      }
+
+      .container {
+        width: 140px;
+        height: 140px;
       }
     }
   </style>

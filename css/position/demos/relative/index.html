@@ -81,23 +81,30 @@
       z-index: 1;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .option {
         display: block;
       }
 
+      .option + .option {
+        margin-top: 20px;
+      }
+
       .option-title {
         width: 100%;
         margin-right: 0;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
+        font-size: 15px;
+        text-align: left;
       }
 
       .parent {
         width: 100%;
+        padding: 15px;
       }
     }
   </style>

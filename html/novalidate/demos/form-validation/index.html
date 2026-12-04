@@ -199,9 +199,9 @@
       font-size: 1.125rem;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .form-row {
@@ -210,7 +210,8 @@
 
       .row-label {
         margin-right: 0;
-        margin-bottom: 10px;
+        font-size: 1.25rem;
+        margin-bottom: 6px;
       }
 
       .row-input, .button-form {
@@ -220,6 +221,16 @@
       .row-textarea {
         min-width: 100%;
         max-width: 100%;
+        min-height: 80px;
+      }
+
+      .form-swither-container {
+        margin-bottom: 20px;
+        gap: 15px;
+      }
+
+      .form-row + .form-row {
+        margin-top: 15px;
       }
     }
   </style>

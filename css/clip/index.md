@@ -64,7 +64,7 @@ img {
 
 Эта демка поможет лучше понять, как работает свойство:
 
-<iframe title="Картинка" src="demos/interactive/" height="450"></iframe>
+<iframe title="Картинка" src="demos/interactive/" height="480"></iframe>
 
 ## Подсказки
 

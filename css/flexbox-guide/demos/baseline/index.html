@@ -62,6 +62,32 @@
       color: transparent;
       line-height: 1;
     }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .container {
+        flex-wrap: wrap;
+        gap: 15px 10px;
+        padding: 10px;
+      }
+
+      .block {
+        width: calc((100% - 10px) / 2);
+        padding: 5px;
+      }
+
+      .block:not(.big, .small) {
+        font-size: 12px;
+      }
+
+      .block:first-of-type:before {
+        left: -10px;
+        right: -10px;
+      }
+    }
   </style>
 </head>
 <body>

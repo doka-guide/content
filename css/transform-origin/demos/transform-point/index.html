@@ -76,10 +76,16 @@
       }
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        grid-auto-flow: row;
+        gap: 60px;
         padding: 30px;
+      }
+
+      .parent,
+      .element {
+        inline-size: 100px;
+        block-size: 100px;
       }
     }
   </style>

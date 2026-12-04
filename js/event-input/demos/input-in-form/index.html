@@ -189,13 +189,30 @@
       width: 1px;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
-      .has-columns {
+      .container {
         flex-direction: column;
+        gap: 25px;
+      }
+
+      .container > * {
+        width: auto;
+      }
+
+      .controls {
+        row-gap: 15px;
+      }
+
+      .event-log {
+        gap: 10px;
+      }
+
+      .textarea {
+        height: 110px;
       }
     }
   </style>

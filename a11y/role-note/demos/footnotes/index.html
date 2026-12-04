@@ -91,14 +91,30 @@
       content: ".";
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       div {
         width: 100%;
-        padding: 55px 30px;
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 1.375rem;
+      }
+
+      p {
+        font-size: 0.85rem;
+      }
+
+      hr {
+        margin: 24px auto 20px;
+      }
+
+      aside {
+        font-size: 13px;
       }
     }
   </style>

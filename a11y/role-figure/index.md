@@ -39,7 +39,7 @@ tags:
 </div>
 ```
 
-<iframe title="Группа картинок с общей подписью" src="demos/figure-with-caption/" height="480"></iframe>
+<iframe title="Группа картинок с общей подписью" src="demos/figure-with-caption/" height="560"></iframe>
 
 Скринридеры прочитают код демки примерно так: «Фигура, на первой картинке чихуахуа, на второй — карликовый пинчер».
 
@@ -52,7 +52,7 @@ tags:
 </div>
 ```
 
-<iframe title="Группа картинок без общей подписи" src="demos/figure-without-caption/" height="470"></iframe>
+<iframe title="Группа картинок без общей подписи" src="demos/figure-without-caption/" height="520"></iframe>
 
 На этот раз скринридеры расскажут о демке так: «Фигура. Графика, чихуахуа. Графика, карликовый пинчер».
 
@@ -164,7 +164,7 @@ tags:
 
 Скринридеры никак не расскажут о `figure` и его содержимом, если оставить его без подписи или описания.  Это похоже на поведение [тега `<img>`](/html/img/) с пустым атрибутом `alt`.
 
-<iframe title="Группа картинок без подписей и описания" src="demos/just-figure/" height="470"></iframe>
+<iframe title="Группа картинок без подписей и описания" src="demos/just-figure/" height="510"></iframe>
 
 Для элементов с `figure` можно использовать и другие [глобальные ARIA-атрибуты](/a11y/aria-attrs/#globalnye-atributy).
 

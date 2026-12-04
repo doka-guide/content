@@ -32,7 +32,7 @@
 
     @media (max-width: 720px) {
       .cart-product {
-        grid-template-columns: repeat(4, 1fr); /* 4 столбца одинаковой ширины для мобильника */
+        grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 столбца одинаковой ширины для мобильника */
         grid-template-areas:
           "image        image    price       rating"
           "image        image    description description"
@@ -243,13 +243,20 @@
       background-color: #2E9AFF;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
       }
 
       .cart-product {
-        margin-top: 30px;
+        margin-top: 20px;
+      }
+
+      .cart-product > div {
+        padding: 15px 0;
+        font-size: 14px;
+        hyphens: auto;
+        overflow-wrap: anywhere;
       }
     }
   </style>

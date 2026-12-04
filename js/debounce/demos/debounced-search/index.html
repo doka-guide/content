@@ -23,7 +23,7 @@
     }
 
     .form {
-      width: 600px;
+      max-width: 600px;
       margin: auto;
       display: flex;
       flex-wrap: wrap;
@@ -95,7 +95,7 @@
     }
 
     .search-results {
-      width: 600px;
+      max-width: 600px;
       margin-top: 25px;
       margin-left: auto;
       margin-right: auto;
@@ -121,6 +121,25 @@
       left: 0;
       top: calc(50% - 5px);
       background-color: #FFD829;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .input-label {
+        flex: 1;
+        margin-right: 10px;
+      }
+
+      .input {
+        min-width: 0;
+      }
+
+      .button {
+        width: auto;
+      }
     }
   </style>
 </head>

@@ -119,7 +119,7 @@ p[dir="rtl"] {
 
 В демке собраны пять вариантов разметки. Синяя метка загорается, если на абзаце срабатывает `:dir(rtl)`, розовая — если `[dir="rtl"]`:
 
-<iframe title="Когда срабатывают :dir() и [dir]" src="demos/dir-vs-attribute/" height="420"></iframe>
+<iframe title="Когда срабатывают :dir() и [dir]" src="demos/dir-vs-attribute/" height="450"></iframe>
 
 ### Взаимодействие с `:lang()`
 

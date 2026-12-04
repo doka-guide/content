@@ -128,4 +128,4 @@ Google преимущественно использует мобильную в
   }
 ```
 
-<iframe title="Адаптивная навигация" src="demos/adaptive-navbar/" height="590"></iframe>
+<iframe title="Адаптивная навигация" src="demos/adaptive-navbar/" height="680"></iframe>
