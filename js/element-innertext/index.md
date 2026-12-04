@@ -43,7 +43,7 @@ console.log(button)
 // <button type="submit" id="submit">Done</button>
 ```
 
-<iframe title="Как работает свойство" src="demos/index/" height="800"></iframe>
+<iframe title="Как работает свойство" src="demos/index/" height="930"></iframe>
 
 ## Как понять
 

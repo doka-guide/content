@@ -15,7 +15,7 @@
       }
 
       body {
-        padding: 50px;
+        padding: 40px;
         overflow: hidden;
         background-color: #18191c;
         color: #ffffff;
@@ -46,6 +46,18 @@
 
       p {
         margin-top: 0;
+      }
+
+      @media (width <= 768px) {
+        body {
+          padding: 20px;
+        }
+
+        .element {
+          width: 100%;
+          border-width: 30px 15px;
+          font-size: 24px;
+        }
       }
     </style>
   </head>

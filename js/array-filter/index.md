@@ -50,7 +50,7 @@ const jLanguages = languages.filter(function (language) {
 
 Интерактивный пример:
 
-<iframe title="Как работает Array.filter" src="demos/index/" height="890"></iframe>
+<iframe title="Как работает Array.filter" src="demos/index/" height="930"></iframe>
 
 ## Как пишется
 

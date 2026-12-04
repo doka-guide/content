@@ -59,7 +59,7 @@ const usernamesById = users.reduce(function (result, user) {
 
 Интерактивный пример:
 
-<iframe title="Группировка элементов массива при помощи reduce" src="demos/index/" height="920"></iframe>
+<iframe title="Группировка элементов массива при помощи reduce" src="demos/index/" height="980"></iframe>
 
 ## Как пишется
 

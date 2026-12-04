@@ -144,7 +144,7 @@ tags:
 }
 ```
 
-<iframe title="Пример flex-grow" src="demos/grow-basis/" height="300"></iframe>
+<iframe title="Пример flex-grow" src="demos/grow-basis/" height="370"></iframe>
 
 Ещё один пример без `flex-basis` для закрепления. Попробуем задать ширину параграфов: для первого параграфа зададим 300 px, а для второго 600 px.
 
@@ -188,7 +188,7 @@ tags:
 }
 ```
 
-<iframe title="Пример flex-grow" src="demos/grow-width/" height="300"></iframe>
+<iframe title="Пример flex-grow" src="demos/grow-width/" height="350"></iframe>
 
 Здесь получается не совсем ожидаемый от `flex-grow` результат, если не знать как работает свойство на самом деле. Но мы-то уже знаем, давайте посчитаем:
 
@@ -240,7 +240,7 @@ tags:
 }
 ```
 
-<iframe title="Пример flex-shrink" src="demos/shrink/" height="300"></iframe>
+<iframe title="Пример flex-shrink" src="demos/shrink/" height="580"></iframe>
 
 У нас в примере два элемента, у каждого есть изначальная ширина (`flex-basis` равен 400 px и 800 px соответственно). Итого 1200 px. Однако ширина флекс-контейнера всего 800 px.
 

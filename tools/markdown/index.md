@@ -252,7 +252,7 @@ Markdown предлагает два стиля написания заголо�
 > *— Стив Джобс, Речь в Стенфорде*
 ```
 
-<iframe title="Многострочная цитата" src="demos/quote2/" height="230"></iframe>
+<iframe title="Многострочная цитата" src="demos/quote2/" height="280"></iframe>
 
 ```md
 > Первая, родительская цитата

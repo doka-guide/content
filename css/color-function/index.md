@@ -55,7 +55,7 @@ CSS-функция `color()` позволяет указать цвет в ко�
 
 Если ваш монитор поддерживает пространство Display P3, вы увидите разницу в демке.
 
-<iframe title="Display P3" src="demos/display-p3/" height="400"></iframe>
+<iframe title="Display P3" src="demos/display-p3/" height="430"></iframe>
 
 ### Параметры для абсолютного значения
 
