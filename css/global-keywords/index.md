@@ -61,7 +61,13 @@ tags:
 Зададим для `span` значение `font-style: initial`. Текст внутри `<span>` получит `normal` и станет прямым:
 
 ```html
-<em>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium quis quos soluta officia quod ipsum, molestias tempore blanditiis, earum obcaecati quas nostrum sint explicabo maiores eos in? <span>Unde, dignissimos veniam.</span></em>
+<em>
+  Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+  Accusantium quis quos soluta officia quod ipsum, molestias
+  tempore blanditiis, earum obcaecati quas nostrum sint
+  explicabo maiores eos in?
+  <span>Unde, dignissimos veniam.</span>
+</em>
 ```
 
 ```css

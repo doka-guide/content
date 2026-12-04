@@ -34,8 +34,7 @@ document.addEventListener('click', event => {
   console.log('Позиция y относительно экрана', event.clientY)
 }, false)
 
-// { x: ..., y: ..., top: ..., left: ...,
-//   right: ..., bottom: ... }
+// { x: …, y: …, top: …, left: …, right: …, bottom: … }
 const rect = element.getBoundingClientRect()
 ```
 
