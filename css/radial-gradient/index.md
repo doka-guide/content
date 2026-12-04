@@ -60,7 +60,9 @@ tags:
 
 ```css
 .element {
-  background-image: radial-gradient(yellow, coral, blue, green, white, black);
+  background-image: radial-gradient(
+    yellow, coral, blue, green, white, black
+  );
 }
 ```
 

@@ -405,7 +405,9 @@ const daily = new DailyAmount(budget, history)
 ```js
 /*
   Формула будет примерно такой:
-  (Сумма на день) = ((Сумма в бюджете) / (Количество дней)) - (Потрачено сегодня)
+  (Сумма на день) =
+    (Сумма в бюджете) / (Количество дней)
+    - (Потрачено сегодня)
 
   Мы слегка упрощаем, не учитывая всякие сложные случаи,
   но основа подсчёта будет именно такой.
@@ -435,7 +437,8 @@ class DailyAmount {
       // находится ли указанная дата в сегодняшних сутках.
       // Если да, то мы прибавим ко значению сумму траты,
       // если нет, то не прибавим ничего.
-      return (result += isToday(record.dateTime) ? record.amount : 0)
+      const sum = isToday(record.dateTime) ? record.amount : 0
+      return result + sum
     }, 0)
 
     // Вернём разницу как результат:
@@ -472,7 +475,8 @@ class History {
   // А вычисление потраченного сегодня — в Историю:
   get spentToday() {
     return this.records.reduce((result, record) => {
-      return (result += isToday(record.dateTime) ? record.amount : 0)
+      const sum = isToday(record.dateTime) ? record.amount : 0
+      return result + sum
     }, 0)
   }
 }
@@ -633,7 +637,10 @@ interface ImmuneSystem {
 // то есть какие интерфейсы реализует.
 // Композиция в этом случае — это перебор
 // тех интерфейсов, которые нам нужны.
-class Human implements CardioVascularSystem, ImmuneSystem, SkeletalSystem {
+class Human implements
+  CardioVascularSystem,
+  ImmuneSystem,
+  SkeletalSystem {
   // ...
 }
 
@@ -756,7 +763,9 @@ class Pet {
 
 const pet = new Pet();
 console.log(pet.name); // Маруся
-console.log(pet.#name); // SyntaxError: reference to undeclared private field or method #name
+console.log(pet.#name);
+// SyntaxError: reference to undeclared private field
+// or method #name
 
 ```
 

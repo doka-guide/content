@@ -459,7 +459,7 @@ HWB — ещё один способ описать цвет через отте
 
 ```css
 .element {
-  /* Берём синий и сдвигаем оттенок на 180° — получаем оранжевый */
+  /* Синий со сдвигом оттенка на 180° — оранжевый */
   color: oklch(from blue l c calc(h + 180));
 
   /* Осветляем произвольный цвет из переменной */
@@ -498,8 +498,10 @@ background: linear-gradient(red, oklch(from red l c h / 0));
 ```css
 .element {
   color: #6e4aff;
-  border: 1px solid currentColor;  /* рамка того же цвета, что текст */
-  fill: currentColor;              /* для SVG-иконок */
+  /* Рамка того же цвета, что текст */
+  border: 1px solid currentColor;
+  /* Для SVG-иконок */
+  fill: currentColor;
 }
 
 /* При hover достаточно изменить одно свойство */

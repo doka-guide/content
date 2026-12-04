@@ -174,7 +174,9 @@ const flashLightView = {
 
   initEvents() {
     const powerButton = document.querySelector(`[name="power"]`)
-    powerButton.addEventListener("click", () => flashLightController.toggle())
+    powerButton.addEventListener("click", () => {
+      flashLightController.toggle()
+    })
 
     // Код для событий других кнопок
   },
@@ -212,7 +214,9 @@ const flashLightView = {
 
   initEvents() {
     const powerButton = document.querySelector(`[name="power"]`)
-    powerButton.addEventListener("click", () => flashLightController.toggle())
+    powerButton.addEventListener("click", () => {
+      flashLightController.toggle()
+    })
   },
 }
 ```
