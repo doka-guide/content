@@ -36,7 +36,7 @@ tags:
 
 Живой пример:
 
-<iframe title="Демонстрация работы метода" src="demos/Lopinopulos-XwKRaZ/" height="150"></iframe>
+<iframe title="Демонстрация работы метода" src="demos/Lopinopulos-XwKRaZ/" height="210"></iframe>
 
 ## Как понять
 

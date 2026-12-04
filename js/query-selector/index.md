@@ -66,7 +66,7 @@ tags:
 
 Динамический пример, введите селектор в поле поиска и нажмите «Искать»:
 
-<iframe title="Как работает querySelector" src="demos/Lopinopulos-oReWwv/" height="450"></iframe>
+<iframe title="Как работает querySelector" src="demos/Lopinopulos-oReWwv/" height="640"></iframe>
 
 ## Как понять
 

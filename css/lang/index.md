@@ -59,7 +59,7 @@ blockquote:lang(en) {
 }
 ```
 
-<iframe title="Несколько языков" src="demos/many-lang/" height="130"></iframe>
+<iframe title="Несколько языков" src="demos/many-lang/" height="230"></iframe>
 
 ## Как пишется
 
@@ -86,4 +86,4 @@ p:lang(es) {
 <p><q lang="pl">cześć</q></p>
 ```
 
-<iframe title="Кавычки" src="demos/q/" height="130"></iframe>
+<iframe title="Кавычки" src="demos/q/" height="230"></iframe>

@@ -35,14 +35,14 @@ tags:
 
 ```css
 .block {
-  border: 1px solid black;
+  border: 1px solid white;
 
   outline: 5px solid green;
   outline-offset: 10px;
 }
 ```
 
-<iframe title="Обводка" src="demos/outline/" height="210"></iframe>
+<iframe title="Обводка" src="demos/outline/" height="390"></iframe>
 
 ## Как пишется
 
@@ -72,7 +72,7 @@ tags:
 
 Проще всего понять на примерах:
 
-<iframe title="Разные виды обводок" src="demos/every/" height="550"></iframe>
+<iframe title="Разные виды обводок" src="demos/every/" height="530"></iframe>
 
 ### `outline-color`
 

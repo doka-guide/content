@@ -1,47 +1,96 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Пример работы цикла — for — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    #result{
-      display: flex;
-      flex-grow: 0;
-      flex-shrink: 0;
-      flex-wrap: wrap;
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    .square{
-      margin: 10px;
-      width: 100px;
-      height: 100px;
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .button {
+      padding: 8px 16px;
+      border: 2px solid #282A2E;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      border-color: #FFD829;
+    }
+
+    #result {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .square {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 6px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>
 <body>
-<button onclick="makeForExample()">Обновить цвета</button>
-<br>
-<div id="result">
-
-</div>
+  <button class="button" type="button" onclick="makeForExample()">Обновить цвета</button>
+  <div id="result"></div>
   <script>
+    // Цвета из палитры Доки
+    const colors = ['#2E9AFF', '#F498AD', '#FF8630', '#FFD829', '#FFFFFF']
+
     function createSquare(target) {
-      // simple random color
-      var color = '#'+Math.random().toString(16).substr(-6);
-      // Create div and add to DOM
-      var div = document.createElement('div');
-      div.className = "square";
-      div.style.background = color;
-      target.appendChild(div);
+      // Случайный цвет из списка
+      const color = colors[Math.floor(Math.random() * colors.length)]
+      // Создаём div и добавляем в DOM
+      const div = document.createElement('div')
+      div.className = 'square'
+      div.style.background = color
+      target.appendChild(div)
     }
 
     function makeForExample() {
-      const container = document.querySelector('#result');
-      container.innerHTML = '';
-      for(i=0;i<10;i++){
-        createSquare(container);
+      const container = document.querySelector('#result')
+      container.innerHTML = ''
+      for (let i = 0; i < 10; i++) {
+        createSquare(container)
       }
     }
-    makeForExample();
+    makeForExample()
   </script>
 </body>
 </html>

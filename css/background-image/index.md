@@ -62,7 +62,7 @@ div {
 ```css
 body {
   background-image: url("background.png");
-  background-color: #09ff00;
+  background-color: #2E9AFF;
 }
 ```
 
@@ -75,7 +75,7 @@ body {
 ```css
 body {
   background-image: url("confetti.png"),  url("landscape.jpg");
-  background-color: gray;
+  background-color: #18191C;
 }
 ```
 

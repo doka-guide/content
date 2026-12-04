@@ -52,7 +52,7 @@ console.log(spanFromBody.length)
 
 Динамический пример, в котором поиск ведётся по кликнутому блоку:
 
-<iframe title="Демонстрация работы метода" src="demos/Lopinopulos-LoZaJp/" height="300"></iframe>
+<iframe title="Демонстрация работы метода" src="demos/Lopinopulos-LoZaJp/" height="440"></iframe>
 
 ## Как понять
 

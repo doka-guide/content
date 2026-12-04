@@ -147,7 +147,7 @@ tags:
 </video>
 ```
 
-<iframe title="Видео с обложкой" src="demos/poster/" height="430"></iframe>
+<iframe title="Видео с обложкой" src="demos/poster/" height="460"></iframe>
 
 А теперь добавим несколько форматов одного видео. Первым идёт WebM с кодеком AV1, запасным — MP4 с кодеком H.264:
 
@@ -162,4 +162,4 @@ tags:
 </video>
 ```
 
-<iframe title="Видео разных форматов" src="demos/formats/" height="430"></iframe>
+<iframe title="Видео разных форматов" src="demos/formats/" height="460"></iframe>

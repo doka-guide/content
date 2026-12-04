@@ -63,7 +63,7 @@ tags:
 
 Динамический пример, введи селектор в поле поиска и «Искать»:
 
-<iframe title="Как работает querySelectorAll" src="demos/Lopinopulos-wbqdPe/" height="450"></iframe>
+<iframe title="Как работает querySelectorAll" src="demos/Lopinopulos-wbqdPe/" height="640"></iframe>
 
 ## Как понять
 

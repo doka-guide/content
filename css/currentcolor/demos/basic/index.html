@@ -4,10 +4,11 @@
   <title>Цвет тени по тексту — currentColor — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    * {
+    *, *::before, *::after {
       padding: 0;
       margin: 0;
       box-sizing: border-box;
@@ -15,6 +16,7 @@
 
     html {
       height: 100%;
+      color-scheme: dark;
     }
 
     body {
@@ -22,12 +24,13 @@
       align-items: center;
       justify-content: center;
       height: 100%;
-      background-color: #dfdfdf;
+      background-color: #18191C;
+      color: #FFFFFF;
       font-family: "Roboto", sans-serif;
     }
 
     p {
-      color: darkblue;
+      color: #2E9AFF;
       padding: 5px 10px;
       border-radius: 3px;
       box-shadow: 0 0 10px currentColor;
