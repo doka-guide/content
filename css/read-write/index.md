@@ -7,6 +7,8 @@ baseline:
       - css.selectors.read-write
 authors:
   - delioncourts
+contributors:
+  - drakesbot12
 keywords:
   - псевдокласс
 related:
@@ -15,58 +17,71 @@ related:
   - css/pseudoclasses
 tags:
   - doka
-  - placeholder
 ---
-
 ## Кратко
 
-Псевдокласс `:read-write` показывает что элемент, например, [`<input>`](/html/input/) или [`<textarea>`](/html/textarea/), изменяется.
+Псевдокласс `:read-write` применяется к элементам формы и другим узлам, которые пользователь может редактировать. Он помогает отличать редактируемые поля от тех, которые доступны только для чтения.
+
+К таким элементам относятся, например, текстовые [`<input>`](/html/input/), [`<textarea>`](/html/textarea/) и любые элементы с атрибутом [`contenteditable`](/html/global-attrs/).
 
 ## Пример
 
-Псевдокласс `:read-write` показывает, что поле ввода можно изменить.
+Покажем базовое использование: выделим редактируемые поля синей рамкой, а поле только для чтения приглушим.
 
 ```html
-<form>
-  <label for="input-field">Зима близко</label>
-  <input id="input-field" type="text">
-</form>
+<label>
+  Редактируемое поле
+  <input type="text" placeholder="Можно менять текст">
+</label>
+<label>
+  Только для чтения
+  <input type="text" value="Нельзя редактировать" readonly>
+</label>
+<label>
+  Многострочное поле
+  <textarea placeholder="Пишите сюда..."></textarea>
+</label>
 ```
-
-```css
-input:read-write {
-  border: 1px solid blue;
-}
-```
-
-Как и другие селекторы псевдоклассов, `:read-write` может использоваться с другими псевдоэлементами и псевдоклассами.
-
-```css
-textarea:read-write:focus {
-  box-shadow: 0 5px 10px gray;
-}
-
-textarea:read-write::before {
-  content: "Что-то меняется...";
-  color: #aaa;
-}
-```
-
-## Как пишется
-
-Элементы, к которым применяется псевдокласс `:read-write`:
-
-- `<input>` — элементы любого типа, с возможностью редактирования и доступные не только для чтения. Это означает что у них не установлены атрибуты `:read-only` или [`disabled`](/html/disabled/).
-- `<textarea>` — элементы доступны для изменения (без атрибутов `:read-only` или `disabled`).
-- Любой элемент не `<input>` и не `<textarea>`, у которого установлен атрибут [contenteditable](/html/global-attrs/).
-
-После элемента из списка выше ставим двоеточие и пишем ключевое слово `read-write`.
 
 ```css
 input:read-write,
-input:-moz-read-write {
-  border: 1px solid red;
+textarea:read-write {
+  border-color: #2E9AFF;
+}
+
+input:read-only {
+  opacity: 0.5;
 }
 ```
 
-Псевдокласс `:read-write` поддерживается в Chrome, Safari и Opera. Firefox поддерживает псевдокласс со специальным префиксом `-moz-`.
+<iframe title="Демонстрация работы :read-write" src="demos/basic/" height="480"></iframe>
+
+## Как пишется
+
+Псевдокласс `:read-write` выбирает элементы, которые можно редактировать:
+
+- текстовые `<input>` без атрибутов `readonly` и [`disabled`](/html/disabled/);
+- `<textarea>` без `readonly` и `disabled`;
+- любые элементы с `contenteditable`.
+
+```css
+input:read-write,
+textarea:read-write,
+[contenteditable]:read-write {
+  border: 1px solid #2E9AFF;
+}
+```
+
+Поля, которые нельзя редактировать в принципе, под `:read-write` не попадают. Это, например, `<input>` с типами `checkbox`, `radio`, `range` и `button`. Они всегда считаются доступными только для чтения.
+
+## Как понять
+
+Браузер сам определяет, может ли пользователь изменить содержимое элемента.
+
+Поле попадает под `:read-write`, если в него можно вводить текст и у него нет атрибутов `readonly` и `disabled`. Элемент, который не является полем формы, попадает под `:read-write`, только если у него есть атрибут `contenteditable`.
+
+Все остальные элементы попадают под противоположный псевдокласс [`:read-only`](/css/read-only/).
+
+## Подсказки
+
+💡 `:read-write` пригодится, если скрипт включает и выключает редактирование полей: добавляет или убирает атрибуты `readonly`, `disabled` или `contenteditable`. Стили переключатся сами, без дополнительных классов.
