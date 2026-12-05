@@ -67,8 +67,10 @@ tags:
 ```
 
 ```css
-@function --inner-radius(--parent-radius <length>, --offset <length>)
-returns <length> {
+@function --inner-radius(
+  --parent-radius <length>,
+  --offset <length>
+) returns <length> {
   result: max(0px, calc(var(--parent-radius) - var(--offset)));
 }
 
@@ -82,7 +84,8 @@ returns <length> {
 }
 
 .card-content {
-  border-radius: --inner-radius(var(--radius), var(--padding)); /* 24px - 8px = 16px */
+  /* 24px - 8px = 16px */
+  border-radius: --inner-radius(var(--radius), var(--padding));
 
   background-color: #18191C;
   padding: 1rem;
@@ -186,7 +189,8 @@ background: --transparent(red);
   --duration: 1s;
   --easing: linear;
 
-  result: var(--animation) var(--duration) var(--count) var(--easing);
+  result:
+    var(--animation) var(--duration) var(--count) var(--easing);
 }
 ```
 
@@ -302,8 +306,10 @@ div {
 Например, при расчёте внутреннего радиуса можно случайно получить отрицательное значение.
 
 ```css
-@function --inner-radius(--parent-radius <length>, --offset <length>)
-returns <length> {
+@function --inner-radius(
+  --parent-radius <length>,
+  --offset <length>
+) returns <length> {
   result: max(0px, /* без max() функция вернёт -2px */
     calc(var(--parent-radius) - var(--offset))
   );
@@ -317,7 +323,8 @@ returns <length> {
   border-radius: var(--radius);
 }
 .card-content {
-  border-radius: --inner-radius(var(--radius), var(--padding)); /* 0px */
+  /* 0px */
+  border-radius: --inner-radius(var(--radius), var(--padding));
 }
 ```
 
