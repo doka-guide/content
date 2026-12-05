@@ -1,80 +1,114 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Демонстрация работы - Element.classList — Дока</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
+  <title>Как работает .classList — Element.classList — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
     .base {
-      margin: 50px;
       padding: 20px;
+      border: 2px solid transparent;
       font-size: 32px;
-      display: inline-block;
+      text-align: center;
       transition: opacity 0.5s;
       opacity: 1;
     }
 
     .controls {
-      padding: 0 50px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .control {
-      margin-bottom: 10px;
+    /* Классы, которые добавляет и убирает скрипт */
+    .border-accent {
+      border-color: #FFD829;
     }
 
-    .text-black {
-      color: black;
+    .text-blue {
+      color: #2E9AFF;
     }
 
-    .text-red {
-      color: red
-    }
-
-    .border-blue {
-      border: 2px solid blue;
-    }
-
-    .bg-yellow {
-      background: yellow;
-    }
-
-    .button {
-      padding: 6px;
-      font-size: 16px;
-      background: #71d8ea;
-      border-radius: 4px;
-    }
-
-    .reset {
-      background: transparent
+    .bg-white {
+      background-color: #FFFFFF;
     }
 
     .fade {
       opacity: 0;
     }
+
+    .button {
+      padding: 8px 16px;
+      border: 2px solid #282A2E;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      border-color: #FFD829;
+    }
+
+    .reset {
+      background-color: transparent;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+        gap: 20px;
+      }
+
+      .base {
+        font-size: 24px;
+      }
+    }
   </style>
 </head>
 <body>
-<div id="target" class="base text-black">
-  Смотри, мама, я дизайнер!
-</div>
+  <div id="target" class="base">
+    Смотри, мама, я дизайнер!
+  </div>
 
-<div class="controls">
-  <div class="control">
-    <button id="add" class="button">Добавить оформление</button>
+  <div class="controls">
+    <button id="add" class="button" type="button">Добавить оформление</button>
+    <button id="remove" class="button" type="button">Убрать оформление</button>
+    <button id="toggle" class="button" type="button">Красиво исчезнуть</button>
+    <button id="reset" class="button reset" type="button">Верни как было!</button>
   </div>
-  <div class="control">
-    <button id="remove" class="button">Убрать оформление</button>
-  </div>
-  <div class="control">
-    <button id="toggle" class="button">Красиво исчезнуть</button>
-  </div>
-  <div class="control">
-    <button id="reset" class="button reset">Верни как было!</button>
-  </div>
-</div>
+
   <script>
-    const INITIAL_CLASSES =  ['border-blue', 'text-red', 'bg-yellow']
+    const INITIAL_CLASSES = ['border-accent', 'text-blue', 'bg-white']
     let availableClasses = INITIAL_CLASSES.slice()
     let added = []
     const target = document.getElementById('target')
@@ -104,7 +138,7 @@
     removeButton.addEventListener('click', handleRemoveClass)
 
     const toggleButton = document.getElementById('toggle')
-    let visible = true;
+    let visible = true
 
     function handleToggleClick() {
       target.classList.toggle('fade')
@@ -116,15 +150,14 @@
 
     toggleButton.addEventListener('click', handleToggleClick)
 
-    const resetButton = document.getElementById('reset');
+    const resetButton = document.getElementById('reset')
 
     function handleResetClick() {
       added = []
       availableClasses = [...INITIAL_CLASSES]
       target.classList.remove(...INITIAL_CLASSES)
-      console.log('kekeke')
 
-      if(!visible) {
+      if (!visible) {
         handleToggleClick()
       }
     }

@@ -46,6 +46,7 @@
     .select {
       position: relative;
       width: 300px;
+      overflow-y: auto;
       border: 1px solid #FFFFFF;
       border-radius: 6px;
       padding: 10px 15px;
@@ -74,7 +75,7 @@
       font-size: inherit;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
