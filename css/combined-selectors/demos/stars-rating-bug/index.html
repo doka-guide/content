@@ -4,7 +4,14 @@
   <title>Звёздный рейтинг — Комбинированные селекторы — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    html {
+      color-scheme: dark;
+    }
+
     body {
       display: flex;
       align-items: center;
@@ -13,7 +20,9 @@
       min-height: 100vh;
       margin: 0;
       padding: 50px;
-      background-color: #18191c;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
     }
 
     button {
@@ -21,6 +30,7 @@
       padding-bottom: 4%;
       background-color: transparent;
       color: #2E9AFF;
+      font-family: inherit;
       font-size: 5em;
       line-height: 1;
       cursor: pointer;
@@ -34,7 +44,7 @@
       outline: none;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -57,9 +67,9 @@
     <button>★</button>
     <button>★</button>
   </div>
-<script>
-  /* В Safari и Firefox на Mac при клике на кнопку не устанавливается фокус. Этот код устанавливает фокус принудительно */
-  document.querySelectorAll('.rating button').forEach(button => button.addEventListener("click", event => event.target.focus()));
-</script>
+  <script>
+    /* В Safari и Firefox на Mac при клике на кнопку не устанавливается фокус. Этот код устанавливает фокус принудительно */
+    document.querySelectorAll('.rating button').forEach((button) => button.addEventListener('click', (event) => event.target.focus()))
+  </script>
 </body>
 </html>

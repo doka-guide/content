@@ -43,7 +43,7 @@
 }
 ```
 
-<iframe title="Кастомизация маркеров" src="../demos/custom-markers/" height="420"></iframe>
+<iframe title="Кастомизация маркеров" src="../demos/custom-markers/" height="450"></iframe>
 
 Подобным образом можно менять стили маркеров как заблагорассудится.
 

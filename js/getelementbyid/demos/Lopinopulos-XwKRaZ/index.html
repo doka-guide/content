@@ -1,29 +1,73 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Демонстрация работы метода — .getElementById() — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 500;
+    }
+
+    #counter {
+      min-height: 1.2em;
+      color: #FFD829;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
 <body>
-<html>
-  <head></head>
-  <body >
-    <h1>Привет, незнакомец!</h1>
-    <p id="counter"></p>
-  </body>
-</html>
+  <h1>Привет, незнакомец!</h1>
+  <p id="counter"></p>
   <script>
-    let counterTag = document.getElementById('counter');
-    let counter = 0;
+    let counterTag = document.getElementById('counter')
+    let counter = 0
     let timer = setInterval(function() {
-      counterTag.textContent = 'Секунды с момента открытия страницы: ' + counter;
-      ++counter;
-    }, 1000); // заводим таймер на 1 секунду(1000мс)
+      counterTag.textContent = 'Секунды с момента открытия страницы: ' + counter
+      ++counter
+    }, 1000) // Заводим таймер на 1 секунду (1000 мс)
 
-    // убиваем таймер при закрытии страницы
-    window.addEventListener('unload', function() {
-      clearInterval(timer);
-    });
+    // Убиваем таймер при закрытии страницы
+    window.addEventListener('pagehide', function() {
+      clearInterval(timer)
+    })
   </script>
 </body>
 </html>

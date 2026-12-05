@@ -1,6 +1,10 @@
 ---
 title: "`.querySelector()`"
 description: "Получить DOM-элемент по CSS-селектору."
+baseline:
+  - group: dom
+    features:
+      - api.Document.querySelector
 cover:
   author: kirakusto
   desktop: 'images/covers/desktop.svg'
@@ -62,7 +66,7 @@ tags:
 
 Динамический пример, введите селектор в поле поиска и нажмите «Искать»:
 
-<iframe title="Как работает querySelector" src="demos/Lopinopulos-oReWwv/" height="450"></iframe>
+<iframe title="Как работает querySelector" src="demos/Lopinopulos-oReWwv/" height="640"></iframe>
 
 ## Как понять
 

@@ -62,7 +62,22 @@
       width: 250px;
       border: thin solid black;
       background-color: #282A2E;
-      overflow-y: scroll;
+      overflow-y: auto;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .description p {
+        font-size: 18px;
+      }
+
+      .indicators p {
+        width: 130px;
+        margin-left: 15px;
+      }
     }
   </style>
 </head>
