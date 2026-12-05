@@ -4,6 +4,7 @@
 
 ## Декабрь 2026
 
+- 5 декабря, [`@property`](https://doka.guide/css/property/), DrakesWeb
 - 5 декабря, [`@function`](https://doka.guide/css/function/), DrakesWeb
 - 5 декабря, [Что происходит, когда вы вводите URL в адресную строку](https://doka.guide/tools/what-happens-when-you-enter-url/), Julia Volkova
 - 5 декабря, [Базовые операторы в JS](https://doka.guide/js/operators/), Антон Фомичев
