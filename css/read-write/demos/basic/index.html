@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <title>:read-write — Дока демо</title>
+  <title>Редактируемые поля — :read-write — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -32,7 +32,7 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -46,6 +46,9 @@
     }
 
     label {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       font-size: 18px;
       font-weight: 500;
     }
@@ -71,7 +74,7 @@
     input:read-write:focus,
     textarea:read-write:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(46, 154, 255, 0.25);
+      box-shadow: 0 0 0 3px rgb(46 154 255 / 0.25);
     }
 
     textarea {
@@ -79,7 +82,7 @@
       resize: vertical;
     }
 
-    .readonly {
+    input:read-only {
       opacity: 0.5;
     }
   </style>
@@ -88,20 +91,20 @@
 <body>
   <div class="container">
 
-    <div>
-      <label>Редактируемое поле</label>
+    <label>
+      Редактируемое поле
       <input type="text" placeholder="Можно менять текст">
-    </div>
+    </label>
 
-    <div>
-      <label>Только для чтения</label>
-      <input type="text" value="Нельзя редактировать" readonly class="readonly">
-    </div>
+    <label>
+      Только для чтения
+      <input type="text" value="Нельзя редактировать" readonly>
+    </label>
 
-    <div>
-      <label>Textarea (редактируемое)</label>
-      <textarea placeholder="Пиши сюда..."></textarea>
-    </div>
+    <label>
+      Многострочное поле
+      <textarea placeholder="Пишите сюда..."></textarea>
+    </label>
 
   </div>
 </body>
