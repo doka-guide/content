@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Значения preserveAspectRatio — &lt;image&gt; — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .variants {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .variant {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .variant svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Рамка показывает область, которую задают width и height */
+    .frame {
+      fill: none;
+      stroke: #F498AD;
+      stroke-width: 2;
+      stroke-dasharray: 6 4;
+    }
+
+    .name {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 14px;
+      color: rgb(255 255 255 / 0.6);
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .variants {
+        gap: 8px;
+      }
+
+      .name {
+        font-size: 14px;
+      }
+
+      .note {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="variants">
+    <figure class="variant">
+      <svg viewBox="0 0 172 102" role="img" aria-label="preserveAspectRatio meet: вся картинка видна, по бокам пустые поля">
+        <image href="picture.png" x="1" y="1" width="170" height="100" preserveAspectRatio="xMidYMid meet"></image>
+        <rect class="frame" x="1" y="1" width="170" height="100"></rect>
+      </svg>
+      <figcaption>
+        <p class="name">meet</p>
+        <p class="note">вся картинка видна</p>
+      </figcaption>
+    </figure>
+    <figure class="variant">
+      <svg viewBox="0 0 172 102" role="img" aria-label="preserveAspectRatio slice: картинка заполняет область, края обрезаны">
+        <image href="picture.png" x="1" y="1" width="170" height="100" preserveAspectRatio="xMidYMid slice"></image>
+        <rect class="frame" x="1" y="1" width="170" height="100"></rect>
+      </svg>
+      <figcaption>
+        <p class="name">slice</p>
+        <p class="note">края обрезаны</p>
+      </figcaption>
+    </figure>
+    <figure class="variant">
+      <svg viewBox="0 0 172 102" role="img" aria-label="preserveAspectRatio none: картинка растянута, пропорции искажены">
+        <image href="picture.png" x="1" y="1" width="170" height="100" preserveAspectRatio="none"></image>
+        <rect class="frame" x="1" y="1" width="170" height="100"></rect>
+      </svg>
+      <figcaption>
+        <p class="name">none</p>
+        <p class="note">пропорции искажены</p>
+      </figcaption>
+    </figure>
+  </div>
+</body>
+</html>

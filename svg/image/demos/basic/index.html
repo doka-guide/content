@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <title>Пример элемента `<image>` — `<image>` — Дока</title>
+  <title>Картинка внутри SVG — &lt;image&gt; — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -37,14 +37,12 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <svg width="200" height="200">
-      <image
-        href="logo.jpg"
-        width="200"
-        height="200"
-      />
-    </svg>
-  </div>
+  <svg width="200" height="200">
+    <image
+      href="picture.png"
+      width="200"
+      height="200"
+    />
+  </svg>
 </body>
 </html>
