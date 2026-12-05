@@ -2,6 +2,10 @@
 
 <!-- yaspeller ignore:start -->
 
+## Декабрь 2026
+
+- 5 декабря, [Domain Name System (DNS)](https://doka.guide/tools/dns/), Disi
+
 ## Ноябрь 2026
 
 - 29 ноября, [Rollup](https://doka.guide/tools/rollup/), Алёна Батицкая
