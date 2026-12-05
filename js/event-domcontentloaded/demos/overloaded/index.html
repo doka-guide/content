@@ -126,7 +126,7 @@
       overflow: scroll;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -141,7 +141,7 @@
       }
     }
 
-    @media (max-width: 570px) {
+    @media (width <= 570px) {
       .container {
         flex-wrap: wrap;
       }
@@ -150,9 +150,13 @@
         width: 100%;
       }
 
+      .tip {
+        margin-top: 30px;
+      }
+
       .scrollable {
         margin-inline-start: 0;
-        margin-block-start: 40px;
+        margin-block-start: 30px;
         height: 100px;
       }
 

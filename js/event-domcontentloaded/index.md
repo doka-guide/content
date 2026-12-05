@@ -40,4 +40,4 @@ document.addEventListener('DOMContentLoaded', function () {
 
 Событие `DOMContentLoaded` происходит раньше события `load` и гарантирует, что DOM готов. Можно искать по нему узлы и не бояться, что что-то не догрузилось (кроме стилей, картинок и так далее).
 
-<iframe title="Разница между событиями load и DOMContentloaded" src="demos/overloaded/" height="530"></iframe>
+<iframe title="Разница между событиями load и DOMContentloaded" src="demos/overloaded/" height="560"></iframe>
