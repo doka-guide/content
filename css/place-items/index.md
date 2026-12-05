@@ -20,7 +20,7 @@ tags:
 
 ## Кратко
 
-Шорткат для указания значений сразу и для [`align-items`](/css/align-items/) и для [`justify-items`](/css/justify-items/). Указывать нужно именно в таком порядке.
+Шорткат для указания значений сразу и для [`align-items`](/css/align-items/), и для [`justify-items`](/css/justify-items/). Указывать нужно именно в таком порядке.
 
 ## Пример
 

@@ -68,7 +68,7 @@ _MVC (сокращение от Model—View—Controller)_ — это архи�
 
 Пользователь подаёт команды программе. Контроллер получает эти команды и преобразует данные в модели. Модель обновляется и уведомляет представление о том, что нужно перерисовать интерфейс, чтобы отобразить изменения в данных.
 
-![Взаимоотношение компонентов в паттерне MVC](images/mvc.jpg)
+![Взаимоотношение компонентов в паттерне MVC](images/mvc.png)
 
 <aside>
 
@@ -174,7 +174,9 @@ const flashLightView = {
 
   initEvents() {
     const powerButton = document.querySelector(`[name="power"]`)
-    powerButton.addEventListener("click", () => flashLightController.toggle())
+    powerButton.addEventListener("click", () => {
+      flashLightController.toggle()
+    })
 
     // Код для событий других кнопок
   },
@@ -212,7 +214,9 @@ const flashLightView = {
 
   initEvents() {
     const powerButton = document.querySelector(`[name="power"]`)
-    powerButton.addEventListener("click", () => flashLightController.toggle())
+    powerButton.addEventListener("click", () => {
+      flashLightController.toggle()
+    })
   },
 }
 ```

@@ -1,6 +1,10 @@
 ---
 title: "`column-width`"
 description: "Какой ширины должны быть колонки, на которые вы разобьёте текст?"
+baseline:
+  - group: multi-column
+    features:
+      - css.properties.column-width
 authors:
   - xpleesid
 editors:
@@ -56,7 +60,7 @@ p {
 
 В примере ниже можно поменять ширину колонки и посмотреть, как браузер будет рассчитывать общее число колонок.
 
-<iframe title="Изменение ширины колонки" src="demos/basic/" height="250"></iframe>
+<iframe title="Изменение ширины колонки" src="demos/basic/" height="450"></iframe>
 
 В следующем примере мы зададим одновременно и `column-width`, и `column-count`.
 
@@ -69,4 +73,4 @@ p {
 
 Передвигая слайдер, мы меняем размер контейнера. Граница поможет нам визуализировать его размеры. Изменяя ширину контейнера, можно увидеть, как браузер уменьшает число колонок при необходимости.
 
-<iframe title="Изменение числа колонок браузером" src="demos/adaptive/" height="220"></iframe>
+<iframe title="Изменение числа колонок браузером" src="demos/adaptive/" height="430"></iframe>
