@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Радиус внутреннего блока через функцию — @function — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    @function --inner-radius(--parent-radius <length>, --offset <length>)
+    returns <length> {
+      result: max(0px, calc(var(--parent-radius) - var(--offset)));
+    }
+
+    .card {
+      --radius: 24px;
+      --padding: 8px;
+
+      padding: var(--padding);
+      border-radius: var(--radius);
+      background-color: #2E9AFF;
+    }
+
+    .card-content {
+      border-radius: --inner-radius(var(--radius), var(--padding));
+
+      background-color: #18191C;
+      padding: 1rem;
+    }
+
+    .note {
+      max-width: 400px;
+      font-size: 14px;
+      text-align: center;
+      color: #F498AD;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-content">Радиус внутреннего блока: <span class="radius"></span></div>
+  </div>
+  <p class="note" hidden>Ваш браузер пока не поддерживает @function, поэтому у внутреннего блока нет скругления</p>
+
+  <script>
+    const content = document.querySelector('.card-content')
+    const radius = getComputedStyle(content).borderTopLeftRadius
+
+    document.querySelector('.radius').textContent = radius
+
+    // Без поддержки @function объявление отбрасывается, радиус остаётся 0px
+    if (radius === '0px') {
+      document.querySelector('.note').hidden = false
+    }
+  </script>
+</body>
+</html>
