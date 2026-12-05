@@ -4,6 +4,7 @@
 
 ## Декабрь 2026
 
+- 5 декабря, [Базовые операторы в JS](https://doka.guide/js/operators/), Антон Фомичев
 - 5 декабря, [`font-synthesis`](https://doka.guide/css/font-synthesis/), Руслан Газиев
 - 5 декабря, [Domain Name System (DNS)](https://doka.guide/tools/dns/), Disi
 
