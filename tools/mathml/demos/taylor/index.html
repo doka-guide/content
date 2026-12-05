@@ -53,7 +53,7 @@
       font-size: 1.5rem;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 1rem;
       }
@@ -65,8 +65,10 @@
     <h3>Формула Тейлора</h3>
 
     <math display="block">
-      <mi>f</mi>
-      <mo>(</mo><mi>x</mi><mo>)</mo>
+      <mrow>
+        <mi>f</mi>
+        <mo>(</mo><mi>x</mi><mo>)</mo>
+      </mrow>
       <mo>=</mo>
       <munderover>
         <mo>∑</mo>
@@ -87,9 +89,9 @@
               <mo>)</mo>
             </mrow>
           </msup>
-          <mo>(</mo>
-          <mi>a</mi>
-          <mo>)</mo>
+          <mrow>
+            <mo>(</mo><mi>a</mi><mo>)</mo>
+          </mrow>
         </mrow>
         <mrow>
           <mi>n</mi>
@@ -100,7 +102,7 @@
         <mrow>
           <mo>(</mo>
           <mi>x</mi>
-          <mo>-</mo>
+          <mo>−</mo>
           <mi>a</mi>
           <mo>)</mo>
         </mrow>
