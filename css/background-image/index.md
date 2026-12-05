@@ -1,6 +1,10 @@
 ---
 title: "`background-image`"
 description: "Полезное свойство, если нужно поставить на фон картинку или задать декоративное изображение. Можно даже градиент!"
+baseline:
+  - group: background-image
+    features:
+      - css.properties.background-image
 cover:
   author: kirakusto
   desktop: 'images/covers/desktop.svg'
@@ -58,7 +62,7 @@ div {
 ```css
 body {
   background-image: url("background.png");
-  background-color: #09ff00;
+  background-color: #2E9AFF;
 }
 ```
 
@@ -71,7 +75,7 @@ body {
 ```css
 body {
   background-image: url("confetti.png"),  url("landscape.jpg");
-  background-color: gray;
+  background-color: #18191C;
 }
 ```
 
