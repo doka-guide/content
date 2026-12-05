@@ -1,41 +1,95 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Выбор каждого N-элемента — for — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    #result{
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      text-align: center;
     }
-    .winner{
-      background: yellow;
+
+    /* Сетка 10 × 10 для 100 билетов */
+    #result {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      width: 100%;
+      max-width: 500px;
     }
-    span{
-      margin: 2px;
-      border: 1px solid blue;
+
+    span {
+      padding: 4px 0;
+      border-radius: 4px;
+      background-color: #282A2E;
+      font-size: 12px;
+    }
+
+    .winner {
+      background-color: #FFD829;
+      color: #18191C;
+      font-weight: 500;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      #result {
+        gap: 3px;
+      }
+
+      span {
+        font-size: 10px;
+      }
     }
   </style>
 </head>
 <body>
-Выигрывает каждый третий билет!
-<br>
-Всего билетов: 100
-<div id="result">
-</div>
+  <p>
+    Выигрывает каждый третий билет!
+    <br>
+    Всего билетов: 100
+  </p>
+  <div id="result"></div>
   <script>
     // Генерация номеров билетов
-    let container = document.querySelector('#result');
-    for(let i = 250;i<350;i++) {
-      let element = document.createElement('span');
-      element.innerText = 'Ticket #'+i
-      container.appendChild(element);
+    let container = document.querySelector('#result')
+    for (let i = 250; i < 350; i++) {
+      let element = document.createElement('span')
+      element.title = 'Ticket #' + i
+      element.innerText = '#' + i
+      container.appendChild(element)
     }
     // Получить все созданные билеты в переменную
-    let tickets = document.querySelectorAll('span');
+    let tickets = document.querySelectorAll('span')
     // Выбор каждого третьего
-    for(let i = 0;i<tickets.length;i = i + 3){
-      tickets[i].classList.add('winner');
+    for (let i = 0; i < tickets.length; i = i + 3) {
+      tickets[i].classList.add('winner')
     }
   </script>
 </body>

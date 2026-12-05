@@ -339,14 +339,14 @@
       </svg>
     `
 
-    // Находим подменю, заменяем в нём span на кнопку
+    // Находим подменю, скрываем его и добавляем иконку к кнопке
     submenus.forEach((item) => {
       const dropdown = item.querySelector(':scope > .menu')
       dropdown.setAttribute('hidden', '')
 
       const button = item.querySelector(':scope > .menu__btn')
 
-      // Добавляем иконку к кнопке, чтобы визуально было понятно открыто меню или нет
+      // Добавляем иконку к кнопке, чтобы визуально было понятно, открыто меню или нет
       button.innerHTML += icon
 
       button.addEventListener('click', function (e) {
@@ -357,7 +357,7 @@
       dropdown.addEventListener('keydown', (e) => {
         e.stopImmediatePropagation()
 
-        if (e.keyCode === 27 && focusIsInside(dropdown)) {
+        if (e.key === 'Escape' && focusIsInside(dropdown)) {
           toggleDropdown(button, dropdown)
           button.focus()
         }
@@ -379,7 +379,7 @@
     }
 
     function collapseDropdownsWhenTabbingOutsideNav(e) {
-      if (e.keyCode === 9 && !focusIsInside(nav)) {
+      if (e.key === 'Tab' && !focusIsInside(nav)) {
         dropdowns.forEach(function (dropdown) {
           dropdown.setAttribute('hidden', '')
           const btn = dropdown.parentNode.querySelector('button')

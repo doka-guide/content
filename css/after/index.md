@@ -1,6 +1,10 @@
 ---
 title: "`::after`"
 description: "Загадочный элемент, которого нет в разметке. Но вот же он, стоит после настоящего элемента!"
+baseline:
+  - group: before-after
+    features:
+      - css.selectors.after
 authors:
   - ezhkov
 contributors:
@@ -56,7 +60,8 @@ a::after {
 ```html
 <article>
   <h1>
-    «Все берут в горсть и нюхают: ааа… гру-шовка!»: вспоминаем, как писали об
+    «Все берут в горсть и нюхают: ааа… гру-шовка!»:
+    вспоминаем, как писали об
     <span class="accent">ароматах</span> классики
   </h1>
   <p>«Все кидаются в лопухи, в крапиву...»</p>
@@ -81,7 +86,7 @@ a::after {
 }
 ```
 
-<iframe title="Выделение слова в предложении" src="demos/word/" height="510"></iframe>
+<iframe title="Выделение слова в предложении" src="demos/word/" height="560"></iframe>
 
 ## Подсказки
 
