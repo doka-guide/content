@@ -4,6 +4,9 @@
 
 ## Декабрь 2026
 
+- 6 декабря, [`:current`](https://doka.guide/css/current/), DrakesWeb
+- 6 декабря, [`:future`](https://doka.guide/css/future/), DrakesWeb
+- 6 декабря, [`:past`](https://doka.guide/css/past/), DrakesWeb
 - 6 декабря, [`:read-write`](https://doka.guide/css/read-write/), DrakesWeb
 - 5 декабря, [MathML — язык для математических формул в браузере](https://doka.guide/tools/mathml/), DrakesWeb
 - 5 декабря, [`@property`](https://doka.guide/css/property/), DrakesWeb
