@@ -1,6 +1,10 @@
 ---
 title: "`input`"
 description: "`Событие, срабатывающее каждый раз при изменении значения."
+baseline:
+  - group: input-event
+    features:
+      - api.Element.input_event
 authors:
   - tarahovmaksim
   - rrramble
@@ -64,6 +68,12 @@ textInput.addEventListener('input', callback)
 ```
 
 Если ввести в текстовое поле слово «Дока» и щёлкнуть вне этого поля, в консоли будут показаны сообщения: «4 раза: Произошло событие `input`».
+
+Также можно обработать событие через [встроенный обработчик событий](/js/element/#vstroennye-obrabotchiki-sobytiy), но этот способ считается устаревшим.
+
+```js
+textInput.oninput = callback
+```
 
 ## Отличие от события `change`
 

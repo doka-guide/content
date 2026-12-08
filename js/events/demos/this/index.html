@@ -4,6 +4,9 @@
   <title>This в функции-обработчике — Событийная модель — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -11,14 +14,26 @@
       box-sizing: border-box;
     }
 
+    html {
+      height: 100%;
+      color-scheme: dark;
+    }
+
+    body {
+      height: 100%;
+    }
+
     body {
       display: flex;
       flex-direction: row;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
       gap: 25px;
       padding: 50px;
       background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
       text-align: center;
     }
 
@@ -40,6 +55,22 @@
     .button:active, .button:focus {
       outline: none;
     }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+        gap: 20px;
+      }
+    }
+
+    /* На телефоне три кнопки встают в один ряд */
+    @media (width <= 500px) {
+      .button {
+        width: 80px;
+        height: 80px;
+        font-size: 44px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -49,7 +80,7 @@
 
   <script>
     function changeColor() {
-      // меняем цвет кнопки, на которой произошло событие. кнопка доступна с помощью ключевого слова this
+      // Меняем цвет кнопки, на которой произошло событие. Кнопка доступна с помощью ключевого слова this
       this.style.backgroundColor = getColor()
     }
 
@@ -62,8 +93,8 @@
     const buttons = document.getElementsByTagName('button')
     for(let i = 0; i < buttons.length; ++i) {
       const button = buttons[i]
-      // к каждой кнопке привязываем обработчик
-      // обратите внимание, что мы не вызываем функцию функцию changeColor, а только пишем ее имя
+      // К каждой кнопке привязываем обработчик
+      // Обратите внимание, что мы не вызываем функцию changeColor, а только пишем её имя
       button.addEventListener('click', changeColor)
     }
   </script>

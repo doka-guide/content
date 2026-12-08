@@ -1,6 +1,10 @@
 ---
 title: "`border-radius`"
 description: "Сглаживает острые углы."
+baseline:
+  - group: border-radius
+    features:
+      - css.properties.border-radius
 authors:
   - solarrust
 contributors:
@@ -40,18 +44,6 @@ tags:
 <iframe title="Кнопка" src="demos/basic/" height="150"></iframe>
 
 Обрати внимание, что мы _переопределили_ стандартную рамку кнопки и слегка закруглили углы. Так же можно сбросить рамку с помощью `none`, скругление всё равно останется.
-
-Если при нажатии добавлять кнопке внутреннюю тень такого же цвета, что и фон, она будет «нажиматься» — получится привлекательно и современно 😉
-
-
-```css
-.btn:focus {
-  box-shadow: inset 0 0 0 3px #e6e6e6;
-  transition: all 0.2s;
-}
-```
-
-<iframe title="Интерактивная кнопка" src="demos/interactive/" height="250"></iframe>
 
 ## Как понять
 

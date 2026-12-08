@@ -1,44 +1,84 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Пример счётчика — for — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    div{
-      font-weight: bold;
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      text-align: center;
+    }
+
+    div {
+      margin-bottom: 10px;
+      color: #FFD829;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    div:last-of-type {
+      margin-bottom: 0;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>
 <body>
-Вывод с 0 до 10
-<div id="countOne"></div>
-Вывод с 10 до 0
-<div id="countTwo"></div>
-Вывод с 30 до 40
-<div id="countThree"></div>
+  Вывод с 0 до 10
+  <div id="countOne"></div>
+  Вывод с 10 до 0
+  <div id="countTwo"></div>
+  Вывод с 30 до 40
+  <div id="countThree"></div>
   <script>
-    let countOne = document.querySelector('#countOne');
-    let countTwo = document.querySelector('#countTwo');
-    let countThree = document.querySelector('#countThree');
+    let countOne = document.querySelector('#countOne')
+    let countTwo = document.querySelector('#countTwo')
+    let countThree = document.querySelector('#countThree')
 
-    let strOne = '';
-    let strTwo = '';
-    let strThree = '';
+    let strOne = ''
+    let strTwo = ''
+    let strThree = ''
 
-    for(let i=0;i<=10;i++){
-      strOne += i;
+    for (let i = 0; i <= 10; i++) {
+      strOne += i
     }
-    countOne.innerText = strOne;
+    countOne.innerText = strOne
 
-    for(let i=10;i>=0;i--){
-      strTwo += i;
+    for (let i = 10; i >= 0; i--) {
+      strTwo += i
     }
-    countTwo.innerText = strTwo;
+    countTwo.innerText = strTwo
 
-    for(let i=30;i<=40;i++){
-      strThree += i;
+    for (let i = 30; i <= 40; i++) {
+      strThree += i
     }
-    countThree.innerText = strThree;
+    countThree.innerText = strThree
   </script>
 </body>
 </html>

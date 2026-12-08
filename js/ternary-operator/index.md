@@ -1,6 +1,10 @@
 ---
 title: "Тернарный оператор"
 description: "`if...else` в одну строку."
+baseline:
+  - group: javascript
+    features:
+      - javascript.operators.conditional
 authors:
   - gingerraccoon
 editors:
@@ -70,7 +74,7 @@ console.log(result)
 
 ## Тернарный оператор как выражение
 
-Тернарный оператор возвращает результат, его можно записать в переменную, как в примере выше, или вернуть с помощью [`return`](/js/return) из функции:
+Тернарный оператор возвращает результат, его можно записать в переменную, как в примере выше, или вернуть с помощью [`return`](/js/return/) из функции:
 
 ```js
 const salutation = function(name) {

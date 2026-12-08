@@ -1,6 +1,10 @@
 ---
 title: "`wheel`"
 description: "Событие, когда кто-то крутит колесо мыши 🖱"
+baseline:
+  - group: wheel-events
+    features:
+      - api.Element.wheel_event
 authors:
   - nlopin
 contributors:
@@ -29,6 +33,15 @@ div.addEventListener('wheel', function(event) {
   console.log(event)
 })
 ```
+
+Также можно обработать событие через [встроенный обработчик событий](/js/element/#vstroennye-obrabotchiki-sobytiy), но этот способ считается устаревшим.
+
+```js
+div.onwheel = function(event) {
+  console.log(event)
+}
+```
+
 
 ## Как понять
 

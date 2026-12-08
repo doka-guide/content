@@ -1,6 +1,10 @@
 ---
 title: "`caret-color`"
 description: "С помощью `caret-color` можно менять цвет курсора в режиме набора текста."
+baseline:
+  - group: caret-color
+    features:
+      - css.properties.caret-color
 authors:
   - mishamad
 contributors:
@@ -68,11 +72,11 @@ form {
   caret-color: #FF8630;
 }
 
-form textarea {
+textarea {
   caret-color: #2E9AFF;
 }
 
-form p {
+p {
   caret-color: #F498AD;
 }
 ```

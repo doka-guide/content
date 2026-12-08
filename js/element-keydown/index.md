@@ -1,6 +1,10 @@
 ---
 title: "`keydown`"
 description: "Событие, когда клавишу нажали."
+baseline:
+  - group: keyboard-events
+    features:
+      - api.Element.keydown_event
 authors:
   - stegur
 contributors:
@@ -24,6 +28,8 @@ tags:
 
 ## Как пишется
 
+Современный способ с [addEventListener](/js/element-addeventlistener/):
+
 ```js
 const input = document.querySelector('input')
 
@@ -31,6 +37,16 @@ input.addEventListener('keydown', function (event) {
   alert('Нажата клавиша ' + event.key)
 })
 ```
+
+Также можно обработать событие через [встроенный обработчик событий](/js/element/#vstroennye-obrabotchiki-sobytiy), но этот способ считается устаревшим.
+
+```js
+input.onkeydown = function (event) {
+  alert('Нажата клавиша ' + event.key)
+}
+```
+
+
 
 ## Как понять
 

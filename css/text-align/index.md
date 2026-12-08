@@ -1,6 +1,10 @@
 ---
 title: "`text-align`"
 description: "Выравниваем текст по левому или правому краю. А может быть по центру?"
+baseline:
+  - group: text-align
+    features:
+      - css.properties.text-align
 authors:
   - solarrust
 contributors:
@@ -45,4 +49,4 @@ tags:
 
 💡 Выравнивание текста нельзя анимировать при помощи [`transition`](/css/transition/) ☹️
 
-💡 В случае необходимости выравнивания последней строки используйте [`text-align-last`](https://developer.mozilla.org/ru/docs/Web/CSS/text-align-last), значения свойства совпадают с `text-align`.
+💡 В случае необходимости выравнивания последней строки используйте [`text-align-last`](/css/text-align-last/), значения свойства совпадают с `text-align`.

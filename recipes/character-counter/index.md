@@ -3,6 +3,8 @@ title: "Счётчик символов в поле ввода"
 description: "Считаем символы при вводе пользователем и не перегружаем браузер."
 authors:
   - inventoris
+contributors:
+  - vitya-ne
 keywords:
   - счётчик
   - подсчёт знаков
@@ -37,7 +39,8 @@ tags:
   const output = document.querySelector('output')
 
   input.addEventListener('input', function () {
-    output.textContent = 0 + this.value.length
+    const str = this.value.trim()
+    output.textContent = 0 + str.length
   })
 ```
 
@@ -158,8 +161,8 @@ output {
 
 ```js
 const solution = document.querySelector('.solution')
-const input = document.querySelector('input')
-const output = document.querySelector('output')
+const input = solution.querySelector('input')
+const output = solution.querySelector('output')
 const ANSWER_LENGTH = 7
 ```
 
@@ -169,20 +172,21 @@ const ANSWER_LENGTH = 7
 input.addEventListener('input', function () {})
 ```
 
-Внутри разместим сам счётчик. С помощью [`this`](/js/function-context/) мы получим доступ к объекту события, в нашем случае к `input`. Его значение получим с помощью метода `value`, это и будут символы, которые пользователь введёт.
+Внутри разместим сам счётчик. С помощью [`this`](/js/function-context/) мы получим доступ к элементу, на котором сработал обработчик, в нашем случае к `input`. Его значение получим с помощью свойства `value`, это и будут символы, которые пользователь введёт. Чтобы избежать подсчёта начальных и концевых пробелов, используем метод [`trim()`](/js/string-wrapper/#ochistka-stroki).
 
-Методом `length` посчитаем их количество и прибавим к нулю, а с помощью метода [`textContent`](/js/element-textcontent/) разместим число в поле вывода:
+Свойством `length` посчитаем их количество и прибавим к нулю, а с помощью свойства [`textContent`](/js/element-textcontent/) разместим число в поле вывода:
 
 ```js
 input.addEventListener('input', function () {
-  output.textContent = 0 + this.value.length
+  const str = this.value.trim()
+  output.textContent = 0 + str.length
 })
 ```
 
 Для красоты можно добавить изменение стилей на случай правильного ответа или превышения числа символов:
 
 ```js
-if (this.value.length > ANSWER_LENGTH) {
+if (str.length > ANSWER_LENGTH) {
   output.style.backgroundColor = '#a52a2a'
   solution.style.setProperty('--solution-emoji', '"❌"')
 } else {
@@ -190,15 +194,15 @@ if (this.value.length > ANSWER_LENGTH) {
   solution.style.setProperty('--solution-emoji', '"🔄"')
 }
 
-if (/^зел[её]ный$/i.test(this.value)) {
+if (/^зел[её]ный$/i.test(str)) {
   output.style.backgroundColor = '#41E847'
   solution.style.setProperty('--solution-emoji', '"✅"')
 }
 ```
 
-Когда символов будет больше семи, мы окрасим счётчик в красный и добавим крестик, а если меньше, то вернём голубой цвет и оставим значок загрузки. В случае правильного ответа окрасим счётчик в зелёный 👽 и добавим галочку.
+Когда символов будет больше семи, мы окрасим счётчик в красный и добавим крестик, а если их семь или меньше, то вернём фиолетовый цвет и оставим значок загрузки. В случае правильного ответа окрасим счётчик в зелёный 👽 и добавим галочку.
 
-А ещё, чтобы слово «зелёный» проходило проверку в любой форме, используем регулярное выражение и метод `test`, который возвращает `true` при совпадении либо `false`.
+А ещё, чтобы слово «зелёный» проходило проверку с «е» и «ё» и в любом регистре, используем регулярное выражение и метод `test()`, который возвращает `true` при совпадении или `false`.
 
 Посчитать символы можно и в [`<textarea>`](/html/textarea/), метод работы тот же:
 
@@ -289,14 +293,15 @@ output {
 
 ```js
 const solution = document.querySelector('.solution')
-const input = document.querySelector('input')
-const output = document.querySelector('output')
+const input = solution.querySelector('input')
+const output = solution.querySelector('output')
 const ANSWER_LENGTH = 7
 
 input.addEventListener('input', function () {
-  output.textContent = 0 + this.value.length
+  const str = this.value.trim()
+  output.textContent = 0 + str.length
 
-  if (this.value.length > ANSWER_LENGTH) {
+  if (str.length > ANSWER_LENGTH) {
     output.style.backgroundColor = '#a52a2a'
     solution.style.setProperty('--solution-emoji', '"❌"')
   } else {
@@ -304,7 +309,7 @@ input.addEventListener('input', function () {
     solution.style.setProperty('--solution-emoji', '"🔄"')
   }
 
-  if (/^зел[её]ный$/i.test(this.value)) {
+  if (/^зел[её]ный$/i.test(str)) {
     output.style.backgroundColor = '#41E847'
     solution.style.setProperty('--solution-emoji', '"✅"')
   }

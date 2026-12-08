@@ -1,6 +1,10 @@
 ---
 title: "`position`"
 description: "Нужно наложить элемент на элемент? Без позиционирования не обойтись."
+baseline:
+  - group: position
+    features:
+      - css.properties.position
 cover:
   author: kirakusto
   desktop: 'images/covers/desktop.svg'
@@ -121,4 +125,4 @@ tags:
 
 💡 Вы можете поэкспериментировать с разными стилями позиционирования и значениями свойств в демке-песочнице ниже:
 
-<iframe title="Общая интерактивная демка по всем стилям позиционирования" src="demos/playground" height="500"></iframe>
+<iframe title="Общая интерактивная демка по всем стилям позиционирования" src="demos/playground/" height="500"></iframe>

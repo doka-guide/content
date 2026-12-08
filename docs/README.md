@@ -29,9 +29,11 @@
 - [Чем вы можете помочь](contributing.md)
 - [Лицензии и правила](license.md)
 - [Руководство по стилю](styleguide.md)
+- [Про подключение Baseline](baseline.md)
 - [Про раздел «На практике»](practice.md)
 - [Про рубрику «На собеседовании»](interviews.md)
-- [Инструкция по проверке орфографии](speller.md)
+- [Проверка орфографии](speller.md)
+- [Про ченджлог](changelog.md)
 - [Инструкция по предпросмотру](preview.md)
 - [Подпись автора](people.md)
 
@@ -50,7 +52,8 @@
 
 - [Поиск](https://github.com/doka-guide/search#readme)
 - [Бэкенд](https://github.com/doka-guide/api#readme)
-- [Дока API](api.md)
+- [Дока API](api.md) — JSON, markdown-версии материалов, файлы для ИИ-агентов, MCP-сервер и инструменты WebMCP
+- [MCP-сервер Доки](https://github.com/doka-guide/mcp#readme)
 
 ## Как запустить Доку
 

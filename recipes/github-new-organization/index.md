@@ -22,7 +22,7 @@ tags:
 ![Меню GitHub.](images/top-user-menu.png)
 ![Открытое меню с опциями, где можно выбрать организацию.](images/new-organization-by-plus.png)
 
-Второй путь — зайти в настройки вашего профиля и в разделе «Access» выбрать вкладку «Your organizations». В открывшемся содержимом вкладки надо перейти по ссылке «New organization». Она находится рядом с заголовком «Organizations».
+Второй путь — зайти в настройки вашего профиля и в разделе «Access» выбрать вкладку «Organizations». В открывшемся содержимом вкладки надо перейти по ссылке «New organization». Она находится рядом с заголовком «Organizations».
 
 ![Меню в профиле пользователя GitHub.](images/your-organizations.png)
 ![Кнопка «New organization».](images/new-organization-by-page.png)

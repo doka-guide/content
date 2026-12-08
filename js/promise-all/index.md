@@ -1,6 +1,10 @@
 ---
 title: "`Promise.all()`"
 description: "Запускаем несколько промисов параллельно и ждём, когда они все выполнятся."
+baseline:
+  - group: promise
+    features:
+      - javascript.builtins.Promise.all
 authors:
   - yurlovr
 editors:
@@ -64,9 +68,15 @@ Promise.all([promise1, promise2, promise3])
 В примере ниже, промис `promise2` завершается с ошибкой:
 
 ```js
-const promise1 = new Promise(resolve => setTimeout(() => resolve(1), 5000))
-const promise2 = new Promise((resolve, reject) => setTimeout(() => reject('error'), 2000))
-const promise3 = new Promise(resolve => setTimeout(() => resolve(3), 1000))
+const promise1 = new Promise(
+  resolve => setTimeout(() => resolve(1), 5000)
+)
+const promise2 = new Promise(
+  (resolve, reject) => setTimeout(() => reject('error'), 2000)
+)
+const promise3 = new Promise(
+  resolve => setTimeout(() => resolve(3), 1000)
+)
 
 Promise.all([promise1, promise2, promise3])
   .then(([response1, response2, response3 ]) => {

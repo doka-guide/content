@@ -14,6 +14,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     body {
       padding: 50px;
       background-color: #18191C;
@@ -33,8 +37,8 @@
 
     .normal-flow-block {
       padding: 35px 20px;
-      background-color: #FFFFFF;
-      color: #663613;
+      background-color: #282A2E;
+      color: #FFFFFF;
     }
 
     .normal-flow-inline {
@@ -49,6 +53,28 @@
 
     span {
       background-color: #2E9AFF;
+    }
+
+    @media (width <= 868px) {
+      body {
+        padding: 30px;
+      }
+
+      .container {
+        width: auto;
+        min-width: auto;
+      }
+    }
+
+    @media (width <= 480px) {
+      body {
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      .normal-flow-block {
+        padding: 15px;
+      }
     }
   </style>
 </head>

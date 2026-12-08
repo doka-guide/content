@@ -1,6 +1,10 @@
 ---
 title: "`submit`"
 description: "Пользователь отправляет форму, а мы реагируем."
+baseline:
+  - group: form
+    features:
+      - api.HTMLFormElement.submit_event
 authors:
   - inventoris
 related:
@@ -23,6 +27,14 @@ tags:
 document.addEventListener('submit', function () {
   alert('Спасибо, что заполнили форму!')
 })
+```
+
+Также можно обработать событие через [встроенный обработчик событий](/js/element/#vstroennye-obrabotchiki-sobytiy), но этот способ считается устаревшим.
+
+```js
+document.onsubmit = function () {
+  alert('Спасибо, что заполнили форму!')
+}
 ```
 
 ## Как понять

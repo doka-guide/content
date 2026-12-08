@@ -1,6 +1,10 @@
 ---
 title: "`.preventDefault()`"
 description: "Отменяет действие по умолчанию для события."
+baseline:
+  - group: events
+    features:
+      - api.Event.preventDefault
 authors:
   - g-milevski
 related:
@@ -35,7 +39,7 @@ links.addEventListener('click', (event) => {
 
 ## Пример
 
-<iframe title="Как работает метод" src="demos/input-focus-delay" height="250"></iframe>
+<iframe title="Как работает метод" src="demos/input-focus-delay/" height="250"></iframe>
 
 ## Как понять
 
@@ -43,7 +47,7 @@ links.addEventListener('click', (event) => {
 
 ```js
 const runTimer = (inputElement) => {
-  setTimetout(() => {
+  setTimeout(() => {
     inputElement.focus()
   }, 5000)
 }

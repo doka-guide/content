@@ -1,6 +1,10 @@
 ---
 title: "`repeating-conic-gradient()`"
 description: "Всего одна функция для повторяющегося конического градиента!"
+baseline:
+  - group: conic-gradients
+    features:
+      - css.types.gradient.repeating-conic-gradient
 authors:
   - solarrust
 related:
@@ -62,8 +66,8 @@ body {
   background-image:
     repeating-conic-gradient(
       from 45deg,
-      #000 0% 25%,
-      #eee 0% 50%
+      #18191C 0% 25%,
+      #2E9AFF 0% 50%
     );
 }
 ```

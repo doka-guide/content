@@ -1,11 +1,12 @@
 ---
 name: 'Алёна Батицкая'
-url: https://twitter.com/ABatickaya
+url: https://blog.alena.rocks/
 photo: photo.png
 roles:
   - doka-core-team
 badges:
   - first-contribution-small
+  - merged-pr-500
 ---
 
 Привет! 🖖

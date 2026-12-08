@@ -1,6 +1,10 @@
 ---
 title: "`background-position`"
 description: "Фоновая картинка подчиняется этому свойству и занимает нужную позицию."
+baseline:
+  - group: background-position
+    features:
+      - css.properties.background-position
 authors:
   - solarrust
 contributors:
@@ -31,8 +35,7 @@ tags:
 
 ```css
 .element {
-  background-color: #49a16c;
-  background-image: url("doggo.png");
+  background-image: url("doggo.svg");
   background-repeat: no-repeat;
 }
 ```

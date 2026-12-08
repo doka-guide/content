@@ -1,6 +1,10 @@
 ---
 title: "`.style`"
 description: "Меняем CSS-стили из кода."
+baseline:
+  - group: css-object-model
+    features:
+      - api.HTMLElement.style
 authors:
   - bespoyasov
 related:
@@ -13,7 +17,7 @@ tags:
 
 ## Кратко
 
-Свойство [`style`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) получает и устанавливает инлайновые стили элемента, то есть те, что записываются через [HTML-атрибут `style`](/html/style/).
+Свойство [`style`](/js/element-style/) получает и устанавливает инлайновые стили элемента, то есть те, что записываются через [HTML-атрибут `style`](/html/style/).
 
 С помощью него можно управлять стилем элемента. [Специфичность](/css/specificity/) этого свойства такая же, как у атрибута `style`.
 

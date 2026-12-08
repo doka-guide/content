@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Переносы в многоколоночном тексте — hyphens — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .demo {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .col-title {
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #2E9AFF;
+    }
+
+    .article {
+      padding: 20px;
+      background-color: #282A2E;
+      font-size: 14px;
+      line-height: 1.6;
+      columns: 2;
+      column-gap: 20px;
+      column-rule: 1px solid rgb(255 255 255 / 0.1);
+      overflow: hidden;
+    }
+
+    .with-hyphens {
+      hyphens: auto;
+    }
+
+    .without-hyphens {
+      hyphens: none;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .demo {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+
+      .article {
+        padding: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo">
+    <div>
+      <p class="col-title">без <code>hyphens</code></p>
+      <div class="article without-hyphens">
+        Многоколоночная вёрстка разбивает текст на узкие столбцы. Длинные слова — «высококвалифицированный», «автоматизированный», «непоследовательный» — не умещаются в колонку и нарушают вёрстку.
+      </div>
+    </div>
+    <div>
+      <p class="col-title"><code>hyphens: auto</code></p>
+      <div class="article with-hyphens">
+        Многоколоночная вёрстка разбивает текст на узкие столбцы. Длинные слова — «высококвалифицированный», «автоматизированный», «непоследовательный» — не умещаются в колонку и нарушают вёрстку.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

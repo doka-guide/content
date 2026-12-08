@@ -14,6 +14,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     body {
       padding: 50px;
       background-color: #18191C;
@@ -35,8 +39,8 @@
 
     .normal-flow-child {
       padding: 35px 20px;
-      background-color: #FFFFFF;
-      color: #663613;
+      background-color: #18191C;
+      color: #FFFFFF;
     }
 
     .normal-flow-child + .normal-flow-child {
@@ -49,7 +53,37 @@
       left: -40px;
       width: 60%;
       height: 200px;
-      background-color: rgb(255 134 48 / 50%);
+      background-color: rgb(255 134 48 / 0.5);
+    }
+
+    @media (width <= 868px) {
+      body {
+        padding: 30px;
+      }
+
+      .container {
+        width: auto;
+        min-width: auto;
+      }
+
+      .positioned {
+        left: -10px;
+      }
+    }
+
+    @media (width <= 480px) {
+      body {
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      .container {
+        padding: 10px;
+      }
+
+      .normal-flow-child {
+        padding: 15px;
+      }
     }
   </style>
 </head>

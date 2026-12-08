@@ -6,6 +6,7 @@ authors:
 contributors:
   - skorobaeus
   - tatianafokina
+  - vitya-ne
 related:
   - html/nav
   - html/ul
@@ -22,13 +23,13 @@ tags:
 
 При создании меню на сайте важно использовать семантические теги, чтобы обеспечить базовую доступность и избежать дополнительных действий с JavaScript.
 
-Готовая разметка многоуровневого меню выглядит следующим образом:
+Готовая разметка многоуровневого меню выглядит так:
 
 ```html
 <body>
   <header class="header">
     <nav
-      class="site-nav enhanced"
+      class="site-nav"
       aria-label="Сайт"
     >
       <ul class="menu">
@@ -42,7 +43,7 @@ tags:
           </button>
 
           <!-- Первый уровень вложенности -->
-          <ul class="menu" id="doka-submenu" hidden>
+          <ul class="menu menu-submenu" id="doka-submenu">
             <li class="menu__item">
               <a
                 href="#"
@@ -51,9 +52,9 @@ tags:
               >
                 Рецепты
               </a>
-            <li>
+            </li>
 
-            <li class="menu__item">
+            <li class="menu__item" data-has-children>
               <button
                 class="menu__btn"
                 aria-expanded="false"
@@ -63,7 +64,7 @@ tags:
               </button>
 
               <!-- Второй уровень вложенности -->
-              <ul class="menu" id="html-submenu" hidden>
+              <ul class="menu menu-submenu" id="html-submenu">
                 <li class="menu__item">
                   <a href="#" class="menu__link">
                     Основы
@@ -82,7 +83,7 @@ tags:
               </ul>
             </li>
 
-            <li class="menu__item">
+            <li class="menu__item" data-has-children>
               <button
                 class="menu__btn"
                 aria-expanded="false"
@@ -92,7 +93,7 @@ tags:
               </button>
 
               <!-- Второй уровень вложенности -->
-              <ul class="menu" id="css-submenu" hidden>
+              <ul class="menu menu-submenu" id="css-submenu">
                 <li class="menu__item">
                   <a href="#" class="menu__link">
                     Основы
@@ -264,42 +265,45 @@ a[aria-current="page"] {
   top: 0;
   left: 104%;
 }
+
+.menu[hidden] {
+  display: none;
+}
 ```
 
 ```js
 const nav = document.querySelector('.site-nav')
 nav.classList.add('enhanced')
 
-const submenus = document.querySelectorAll(
+const submenus = nav.querySelectorAll(
   '.menu__item[data-has-children]'
 )
-const dropdowns = document.querySelectorAll(
+const dropdowns = nav.querySelectorAll(
   '.menu__item[data-has-children] > .menu'
 )
 
-const icon = '<svg>...</svg>'
+const icon = `
+  <svg
+    width="24px"
+    height="24px"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    class="menu__btn-icon"
+  >
+  <path fill="currentColor" d="M5.64645 8.64645c.19526-.19527.51184-.19527.7071 0L12 14.2929l5.6464-5.64645c.1953-.19527.5119-.19527.7072 0 .1952.19526.1952.51184 0 .7071L12 15.7071 5.64645 9.35355c-.19527-.19526-.19527-.51184 0-.7071Z"></path>
+  </svg>
+`
 
-// Находим подменю, заменяем в нём span на кнопку
+// Находим подменю, скрываем его и добавляем иконку к кнопке
 submenus.forEach((item) => {
   const dropdown = item.querySelector(':scope > .menu')
   dropdown.setAttribute('hidden', '')
 
-  const span = item.querySelector(':scope > span')
-  const text = span.innerText
-  const ariaControlsId = span.dataset.controls
-  const button = document.createElement('button')
-
-  // Добавляем класс и необходимые aria-атрибуты
-  button.classList.add('menu__btn')
-  button.setAttribute('aria-expanded', 'false')
-  button.setAttribute('aria-controls', ariaControlsId)
-
-  button.innerText = text
+  const button = item.querySelector(':scope > .menu__btn')
 
   // Добавляем иконку к кнопке, чтобы визуально было
-  // понятно открыто меню или нет
+  // понятно, открыто меню или нет
   button.innerHTML += icon
-  span.replaceWith(button)
 
   button.addEventListener('click', function (e) {
     toggleDropdown(button, dropdown)
@@ -309,7 +313,7 @@ submenus.forEach((item) => {
   dropdown.addEventListener('keydown', (e) => {
     e.stopImmediatePropagation()
 
-    if (e.keyCode === 27 && focusIsInside(dropdown)) {
+    if (e.key === 'Escape' && focusIsInside(dropdown)) {
       toggleDropdown(button, dropdown)
       button.focus()
     }
@@ -331,7 +335,7 @@ function focusIsInside(element) {
 }
 
 function collapseDropdownsWhenTabbingOutsideNav(e) {
-  if (e.keyCode === 9 && !focusIsInside(nav)) {
+  if (e.key === 'Tab' && !focusIsInside(nav)) {
     dropdowns.forEach(function (dropdown) {
       dropdown.setAttribute('hidden', '')
       const btn = dropdown.parentNode.querySelector('button')
@@ -349,7 +353,7 @@ function collapseDropdownsWhenClickingOutsideNav(e) {
       const btn = dropdown.parentNode.querySelector('button')
       btn.setAttribute('aria-expanded', 'false')
     }
-  });
+  })
 }
 
 // Закрываем навигацию, если протапались за её пределы
@@ -367,7 +371,7 @@ window.addEventListener('click', collapseDropdownsWhenClickingOutsideNav)
 
 ### Первый уровень
 
-При создании многоуровневого меню сначала создадим первый, базовый уровень. Семантическая вёрстка будет выглядеть следующим образом:
+При создании многоуровневого меню сначала создадим первый, базовый уровень. Семантическая вёрстка будет выглядеть так:
 
 ```html
 <nav class="site-nav" aria-label="Сайт">
@@ -383,13 +387,13 @@ window.addEventListener('click', collapseDropdownsWhenClickingOutsideNav)
 </nav>
 ```
 
-Для базовой обёртки в большинстве случаев лучше использовать тег [`<nav>`](/html/nav/). Он явно указывает браузеру на свою роль: говорит о том, что является [ориентиром](/a11y/role-navigation/).
+Для базовой обёртки в большинстве случаев лучше использовать тег [`<nav>`](/html/nav/). Он явно указывает браузеру на свою роль: говорит, что он — [ориентир](/a11y/role-navigation/).
 
-Встроенная роль `<nav>` позволяет вспомогательным технологиям понять, для чего нужен элемент и корректно рассказать о нём пользователям. Например, пользователи [скринридеров](/a11y/screenreaders/) смогут попасть в такое меню с помощью специальных сочетаний клавиш и, тем самым, быстрее взаимодействовать со страницей.
+Встроенная роль `<nav>` позволяет вспомогательным технологиям понять, для чего нужен элемент и корректно рассказать о нём пользователям. Например, пользователи [скринридеров](/a11y/screenreaders/) смогут попасть в такое меню с помощью специальных сочетаний клавиш и тем самым быстрее взаимодействовать со страницей.
 
 Хорошо, когда у навигации есть доступное имя. Оно поможет отличить одно меню от другого, когда на сайте несколько вариантов меню. Например, основная навигация по сайту и навигация с хлебными крошками по категориям товаров. В примере для задания доступного имени используем ARIA-атрибут [`aria-label`](/a11y/aria-label/).
 
-Также важно рассказать пользователям о том, что они взаимодействуют с набором связанных элементов. Для этого будем использовать тег [`<ul>`](/html/ul/), который подскажет вспомогательным технологиям сколько элементов в списке. Использование данного тега и [`aria-current`](/a11y/aria-current/) также помогут в определении уровня меню, на котором сейчас находится пользователь.
+Также важно рассказать пользователям о том, что они взаимодействуют с набором связанных элементов. Для этого используем тег [`<ul>`](/html/ul/), который подскажет вспомогательным технологиям, сколько элементов в списке. Этот тег и [`aria-current`](/a11y/aria-current/) также помогут определить уровень меню, на котором сейчас находится пользователь.
 
 ### Вложенные уровни
 
@@ -400,7 +404,7 @@ window.addEventListener('click', collapseDropdownsWhenClickingOutsideNav)
 ```html
 <nav class="site-nav" aria-label="Сайт">
   <ul class="menu">
-    <li class="menu__item">
+    <li class="menu__item" data-has-children>
       <button
         class="menu__btn"
         aria-expanded="false"
@@ -410,10 +414,10 @@ window.addEventListener('click', collapseDropdownsWhenClickingOutsideNav)
       </button>
 
       <ul class="menu" id="doka-menu">
-        <a href="#" class="menu__link">HTML</a>
-        <a href="#" class="menu__link">CSS</a>
-        <a href="#" class="menu__link">JavaScript</a>
-        <a href="#" class="menu__link">Доступность</a>
+        <li class="menu__item"><a href="#" class="menu__link">HTML</a></li>
+        <li class="menu__item"><a href="#" class="menu__link">CSS</a></li>
+        <li class="menu__item"><a href="#" class="menu__link">JavaScript</a></li>
+        <li class="menu__item"><a href="#" class="menu__link">Доступность</a></li>
       </ul>
     </li>
     <!-- Другие элементы -->
@@ -426,9 +430,9 @@ window.addEventListener('click', collapseDropdownsWhenClickingOutsideNav)
 </nav>
 ```
 
-В примере к кнопке добавлены ARIA-атрибуты, которые помогают вспомогательным технологиям лучше взаимодействовать с элементами на странице. Атрибут [`aria-expanded`](/a11y/aria-expanded/) указывает открыт ли пункт меню или нет. [`aria-controls`](/a11y/aria-controls/) связывает кнопку со списком, который она разворачивает или сворачивает.
+В примере к кнопке добавлены ARIA-атрибуты, которые помогают вспомогательным технологиям лучше взаимодействовать с элементами на странице. Атрибут [`aria-expanded`](/a11y/aria-expanded/) указывает, открыт ли пункт меню или нет. [`aria-controls`](/a11y/aria-controls/) связывает кнопку со списком, который она разворачивает или сворачивает.
 
-В таком случае нужно будет написать небольшой скрипт на JavaScript, чтобы можно изменять значение атрибута [`aria-expanded`](/a11y/aria-expanded/) при взаимодействии с кнопкой.
+В таком случае нужно будет написать небольшой скрипт на JavaScript, чтобы изменять значение атрибута [`aria-expanded`](/a11y/aria-expanded/) при взаимодействии с кнопкой.
 
 ```js
 button.addEventListener('click', function (e) {
@@ -469,7 +473,7 @@ function toggleDropdown(button, dropdown) {
 }
 ```
 
-В примере разметка горизонтального многоуровневого меню базируется на CSS-позиционировании. Всем элементам списка [`<li>`](/html/li/) задаётся относительное позиционирование, а вложенному меню `<ul>` — абсолютное. Первый уровень вложенного меню оставляем без смещения, а для второго установим смещение влево на 100%, чтобы меню прилипало к правой границе первого меню.
+В примере разметка горизонтального многоуровневого меню базируется на CSS-позиционировании. Всем элементам списка [`<li>`](/html/li/) задаётся относительное позиционирование, а вложенному меню `<ul>` — абсолютное. Первый уровень вложенного меню оставляем без смещения, а для второго установим смещение слева на 100%, чтобы меню прилипало к правой границе первого меню.
 
 ```css
 /* Первый уровень вложенности */
@@ -489,6 +493,4 @@ function toggleDropdown(button, dropdown) {
 }
 ```
 
-Также при создании многоуровневых меню можно часто встретить вариант, когда элементы меню появляются при наведении на них курсора мыши, — по событию `hover`. В таком случае базовая вёрстка останется аналогичной примеру, только нужно будет доработать стили появления — скрывать вложенное меню по умолчанию свойством `display: none` и показывать при наведении мыши.
-
-В мобильной версии меню выглядит как аккордеон. Часто мобильное меню прячут за иконкой с тремя линиями или точками (бургер) или чем-то подобным. При такой реализации помните о доступности и скрывайте меню полностью, чтобы пользователи не могли сделать на нём фокус с помощью клавиши <kbd>Tab</kbd>. Для этого можно использовать свойство [`display: none`](/css/display/#kak-pishetsya) или HTML-атрибут [`hidden`](/html/hidden/). Данные методы прячут меню из [дерева доступности](/a11y/a11y-tree/), но не дают анимировать открытие и закрытие меню.
+Также при создании многоуровневых меню можно часто встретить вариант, когда элементы меню появляются при наведении на них курсора мыши, — с помощью псевдокласса `:hover`. В таком случае базовая вёрстка останется аналогичной примеру, только нужно будет доработать стили появления — скрывать вложенное меню по умолчанию свойством `display: none` и показывать при наведении мыши.

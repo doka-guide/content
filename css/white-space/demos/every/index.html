@@ -18,10 +18,12 @@
     html {
       color-scheme: dark;
       block-size: 100%;
+      overflow-x: clip;
     }
 
     body {
       min-block-size: 100%;
+      overflow-x: clip;
       padding: 50px;
       display: grid;
       place-items: center;
@@ -37,7 +39,7 @@
     }
 
     h1 {
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 500;
       text-align: right;
     }
@@ -50,11 +52,12 @@
 
     .option-title {
       margin-inline-end: 50px;
+      font-size: 18px;
       text-align: right;
     }
 
     h1, .option-title {
-      inline-size: 180px;
+      inline-size: 210px;
     }
 
     .option {
@@ -91,14 +94,19 @@
       white-space: break-spaces;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
-        padding: 30px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
       }
 
       .option-container {
         display: block;
-        overflow: scroll;
+        margin-block-start: 15px;
+        overflow-x: auto;
       }
 
       h1, .option-title {
@@ -108,11 +116,12 @@
       .option-title {
         display: block;
         margin-inline-end: 0;
-        margin-block-end: 10px;
+        margin-block-end: 5px;
       }
 
       .option {
-        inline-size: calc(100vw - 60px);
+        inline-size: calc(100vw - 40px);
+        padding: 15px;
       }
     }
   </style>

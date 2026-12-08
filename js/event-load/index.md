@@ -1,6 +1,10 @@
 ---
 title: "`load`"
 description: "Запускаем код, когда страница полностью загрузилась."
+baseline:
+  - group: window
+    features:
+      - api.Window.load_event
 authors:
   - nlopin
 contributors:
@@ -37,6 +41,14 @@ const img = document.getElementById('img')
 img.addEventListener('load', function () {
   alert('А вот и картиночка')
 })
+```
+
+Также можно обработать событие через [встроенный обработчик событий](/js/element/#vstroennye-obrabotchiki-sobytiy), но этот способ считается устаревшим.
+
+```js
+img.onload = function () {
+  alert('А вот и картиночка')
+}
 ```
 
 ## Как понять

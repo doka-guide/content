@@ -1,39 +1,99 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Битый цикл — for — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      text-align: center;
+    }
+
+    .button {
+      padding: 8px 16px;
+      border: 2px solid #282A2E;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      border-color: #FFD829;
+    }
+
+    #result {
+      min-height: 1.2em;
+      color: #FFD829;
+      font-weight: 500;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+    }
+  </style>
 </head>
 <body>
-Данный цикл имеет неверное условие выхода, что приводит к бесконечному выполнению.
-<br> Эта песочница умеет определять такие циклы и не допускать их
-<br> Если же такой цикл был на обычной странице - он бы её "подвесил"
-<br>
-<button onclick="badFor()">Сломанный цикл</button>
-<br>
-Это корректный цикл, который нам встречались ранее.
-<br>
-Его выполнение не "подвешивает" страницу
-<br>
-<button onclick="goodFor()">Корректный цикл</button>
-<div id="result">
-
-</div>
+  <p>
+    Данный цикл имеет неверное условие выхода, что приводит к бесконечному выполнению.
+    <br>
+    В демке цикл остановится через 1000 шагов. На обычной странице он бы её «подвесил».
+  </p>
+  <button class="button" type="button" onclick="badFor()">Сломанный цикл</button>
+  <p>
+    Это корректный цикл, который нам встречался ранее.
+    <br>
+    Его выполнение не «подвешивает» страницу.
+  </p>
+  <button class="button" type="button" onclick="goodFor()">Корректный цикл</button>
+  <div id="result"></div>
   <script>
-    let container = document.querySelector('#result');
-    function badFor(){
-      let str = '';
-      for (let i=0;i<10; i--){
-        str += i;
+    let container = document.querySelector('#result')
+    function badFor() {
+      let str = ''
+      let steps = 0
+      for (let i = 0; i < 10; i--) {
+        str += i
+        // Страховка демки: без неё цикл никогда не закончится
+        if (++steps > 1000) {
+          container.innerText = 'Цикл прерван: условие i < 10 всегда истинно'
+          return
+        }
       }
-      container.innerText = str;
+      container.innerText = str
     }
-    function goodFor(){
-      let str = '';
-      for (let i=0;i<10; i++){
-        str += i;
+    function goodFor() {
+      let str = ''
+      for (let i = 0; i < 10; i++) {
+        str += i
       }
-      container.innerText = str;
+      container.innerText = str
     }
   </script>
 </body>

@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Прогресс-бар для статьи — Throttle на примере изменения страницы при прокрутке — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -13,8 +14,12 @@
       box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     body {
-      padding: 60px 0 50px;
+      padding: 0 50px 50px;
       background-color: #18191C;
       color: #FFFFFF;
       font-size: 16px;
@@ -22,24 +27,20 @@
     }
 
     main, header {
-      width: 65%;
-      min-width: 550px;
       max-width: 850px;
-      margin: auto;
+      margin: 0 auto;
     }
 
     main {
       padding: 55px 40px;
-      background-color: #FFFFFF;
-      color: #665610;
+      border-radius: 6px;
+      background-color: #282A2E;
     }
 
     header {
-      position: fixed;
+      position: sticky;
       top: 0;
-      left: 0px;
-      right: 0px;
-      padding: 25px 40px;
+      padding: 25px 0;
       background-color: #18191C;
       font-size: 0;
     }
@@ -50,13 +51,7 @@
       padding: 10px 0;
       font-size: 14px;
       font-style: italic;
-      font-weight: 300;
-    }
-
-    h1 {
-      margin-bottom: 17px;
-      font-size: 26px;
-      font-weight: 500;
+      color: rgb(255 255 255 / 0.6);
     }
 
     p {
@@ -68,7 +63,7 @@
       width: 100%;
       height: 7px;
       border: none;
-      background-color: #665610;
+      background-color: #282A2E;
     }
 
     progress::-moz-progress-bar {
@@ -76,17 +71,27 @@
     }
 
     progress::-webkit-progress-bar {
-      background-color: #665610;
+      background-color: #282A2E;
     }
 
     progress::-webkit-progress-value {
       background-color: #FFD829;
     }
+
+    @media (width <= 768px) {
+      body {
+        padding: 0 30px 30px;
+      }
+
+      main {
+        padding: 30px 20px;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <progress value="0" max="100">
+    <progress value="0" max="100"></progress>
   </header>
   <main>
     <p>Голодная волчиха встала, чтобы идти на охоту. Её волчата, все трое, крепко спали, сбившись в кучу, и грели друг друга. Она облизала их и пошла.</p>
@@ -129,38 +134,36 @@
     <footer>Белолобый, Чехов А.П., 1895</footer>
   </main>
   <script>
-    const progress = document.querySelector('progress');
+    const progress = document.querySelector('progress')
 
     function recalculateProgress() {
-      const viewportHeight = window.innerHeight;
-      const pageHeight = document.body.offsetHeight;
-      const currentPosition = window.scrollY;
+      const viewportHeight = window.innerHeight
+      const pageHeight = document.body.offsetHeight
+      const currentPosition = window.scrollY
 
-      const availableHeight = pageHeight - viewportHeight;
-      const percent = (currentPosition / availableHeight) * 100;
-      progress.value = percent;
-      console.log(percent)
+      const availableHeight = pageHeight - viewportHeight
+      const percent = (currentPosition / availableHeight) * 100
+      progress.value = percent
     }
 
     function throttle(callee, timeout) {
-      let timer = null;
+      let timer = null
 
       return function perform(...args) {
-        if (timer) return;
+        if (timer) return
 
         timer = setTimeout(() => {
-          callee(...args);
+          callee(...args)
 
-          clearTimeout(timer);
-          timer = null;
-        }, timeout);
+          clearTimeout(timer)
+          timer = null
+        }, timeout)
       }
     }
 
-    const optimizedHandler = throttle(recalculateProgress, 50);
-    window.addEventListener('scroll', optimizedHandler);
-    window.addEventListener('resize', optimizedHandler);
-
+    const optimizedHandler = throttle(recalculateProgress, 50)
+    window.addEventListener('scroll', optimizedHandler)
+    window.addEventListener('resize', optimizedHandler)
   </script>
 </body>
 </html>

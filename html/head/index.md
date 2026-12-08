@@ -1,6 +1,10 @@
 ---
 title: "`<head>`"
 description: "Какие настройки страницы скрываются в невидимой голове? Говорим о заголовке страницы, фавиконке, способах подключения стилей и скриптов."
+baseline:
+  - group: head
+    features:
+      - html.elements.head
 cover:
   author: kirakusto
   desktop: 'images/covers/desktop.svg'
@@ -42,7 +46,7 @@ tags:
 
 ## Как пишется
 
-Кроме `<title>`, внутри контейнера `<head>` можно разместить и другие элементы: [`<base>`](/html/base/), [`<link>`](/html/link/), [`<meta>`](/html/meta/), [`<script>`](/html/script/), [`<style>`](/html/style/). Вот пример того, как можно поставить фавиконку — маленькую иконку в углу вкладки браузера.
+Кроме `<title>`, внутри контейнера `<head>` можно разместить и другие элементы: [`<base>`](/html/base/), [`<link>`](/html/link/), [`<meta>`](/html/meta/), [`<script>`](/html/script/), [`<style>`](/html/style/), [`<template>`](/html/template/), [`<noscript>`](/html/noscript/). Вот пример того, как можно поставить фавиконку — маленькую иконку в углу вкладки браузера.
 
 ```html
 <head>

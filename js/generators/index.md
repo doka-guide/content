@@ -1,6 +1,11 @@
 ---
 title: "Генераторы и yield"
 description: "Генератор – это специальная функция, которая может приостанавливать своё выполнение и возвращать в результате объект-итератор."
+baseline:
+  - group: generators
+    features:
+      - javascript.statements.generator_function
+      - javascript.operators.yield
 authors:
   - windrushfarer
   - sergeykrasnolobov
@@ -59,7 +64,9 @@ generator.next()
 generator.next()
 // { value: 'js', done: false }
 generator.next()
-// { value: 'rust', done: true }
+// { value: 'rust', done: false }
+generator.next()
+// { value: undefined, done: true }
 ```
 
 Так как генератор это ещё и **итерируемый объект**, то можно использовать его в цикле [`for..of`](/js/for-of/).

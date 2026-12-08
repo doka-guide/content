@@ -1,6 +1,11 @@
 ---
 title: "`scroll`"
 description: "Событие, когда что-то прокручивается."
+baseline:
+  - group: scroll-elements
+    features:
+      - api.Element.scroll_event
+      - api.Document.scroll_event
 authors:
   - nlopin
 contributors:
@@ -26,10 +31,20 @@ tags:
 
 ## Как пишется
 
+Современный способ с [addEventListener](/js/element-addeventlistener/):
+
 ```js
 document.addEventListener('scroll', function(event) {
   console.log(event)
 })
+```
+
+Также можно обработать событие через [встроенный обработчик событий](/js/element/#vstroennye-obrabotchiki-sobytiy), но этот способ считается устаревшим.
+
+```js
+document.onscroll = function(event) {
+  console.log(event)
+}
 ```
 
 ## Как понять

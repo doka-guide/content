@@ -1,6 +1,10 @@
 ---
 title: "`Array.from()`"
 description: "Функция создаёт новый массив на основе итерируемого или массивоподобного объекта."
+baseline:
+  - group: array-from
+    features:
+      - javascript.builtins.Array.from
 authors:
   - nlopin
 editors:
@@ -51,7 +55,7 @@ const arr = Array.from(uniqueNumbers)
 // [1, 2, 3]
 ```
 
-### Массив из [NodeList](/js/htmlcollection-and-nodelist/)
+### Массив из [HTMLCollection](/js/htmlcollection-and-nodelist/)
 
 Получить URL из всех ссылок на странице:
 

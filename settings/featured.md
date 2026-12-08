@@ -1,10 +1,10 @@
 ---
 pinned:
-  - css/layer
-  - tools/structure-data-in-js
-  - html/semantics
-  - js/web-workers
-  - tools/algorithm-complexity
+  - js/using
+  - html/dialog
+  - css/linear-gradient
+  - css/container
+  - html/datalist
 ready:
   - a11y/live-region
   - a11y/screenreaders
@@ -23,6 +23,9 @@ ready:
   - html/doctype
   - html/div
   - html/head
+  - html/footer
+  - html/tables
+  - html/select
   - css/transform-function
   - css/keyframes
   - css/position
@@ -38,6 +41,8 @@ ready:
   - css/display
   - css/grid-guide
   - css/scrollbar-gutter
+  - css/web-colors
+  - css/animation
   - js/var-let
   - js/boolean
   - js/function
@@ -47,104 +52,99 @@ ready:
   - js/deal-with-forms
   - js/execution-order
   - js/closures
-  - js/geolocation-api
-  - js/array-entries
-  - js/array-reduce-right
+  - js/events
+  - js/promise
   - tools/cors
   - tools/oop
   - tools/clean-architecture
-  - tools/agile
   - tools/markdown
   - tools/network
-  - tools/bundlers
   - tools/gitlab-ci-cd
-  - tools/cli
-  - tools/static-types
   - tools/docker
   - tools/webpack
   - tools/ci-cd
   - tools/how-the-browser-creates-pages
-  - tools/how-to-test-and-why
+  - tools/json
+  - tools/web-security
   - recipes/snow
-  - recipes/lets-encrypt-nginx
   - recipes/progress
   - recipes/character-counter
   - recipes/center
-  - recipes/ajax-form
   - recipes/popup
   - recipes/git-rebase-onto
+  - recipes/checkbox-radio-style
 active:
-  - css/layer
-  - tools/structure-data-in-js
-  - html/semantics
-  - js/web-workers
-  - tools/algorithm-complexity
-  - recipes/ajax-form
-  - css/attr
-  - html/flow
-  - css/specificity
-  - html/form
-  - js/boolean
-  - tools/webpack
-  - tools/how-to-test-and-why
-  - tools/gitlab-ci-cd
-  - html/doctype
-  - tools/markdown
-  - html/div
-  - js/async-in-js
-  - css/keyframes
-  - js/function-context
-  - css/transform-function
-  - html/head
-  - css/box-shadow
-  - a11y/content-hidden
-  - tools/agile
-  - tools/cli
-  - html/section
-  - js/execution-order
-  - js/array-reduce-right
-  - recipes/snow
-  - recipes/popup
-  - js/deal-with-forms
-  - a11y/aria-intro
-  - css/scrollbar-gutter
-  - tools/docker
-  - tools/ci-cd
-  - a11y/aria-hidden
-  - css/flexbox-guide
-  - tools/how-the-browser-creates-pages
-  - recipes/git-rebase-onto
-  - css/box-sizing
-  - tools/static-types
-  - html/img
-  - html/input
-  - js/closures
-  - css/pseudoelements
-  - js/infinite-scroll
-  - css/media
-  - a11y/screenreaders
-  - js/array-entries
-  - recipes/progress
-  - css/display
-  - recipes/lets-encrypt-nginx
-  - css/box-model
-  - css/grid-guide
-  - css/position
-  - tools/bundlers
-  - tools/clean-architecture
-  - tools/cors
-  - a11y/css-impact-on-a11y
-  - recipes/center
-  - js/var-let
+  - js/using
+  - html/dialog
+  - css/linear-gradient
+  - css/container
+  - html/datalist
   - html/video
+  - css/attr
+  - recipes/center
+  - css/grid-guide
   - tools/oop
-  - js/function
-  - recipes/character-counter
-  - js/geolocation-api
-  - a11y/live-region
-  - tools/network
-  - html/nav
-  - css/custom-properties
+  - a11y/aria-hidden
+  - tools/docker
+  - tools/how-the-browser-creates-pages
+  - js/events
   - html/article
+  - css/web-colors
+  - css/animation
+  - js/closures
+  - tools/markdown
+  - html/img
+  - css/pseudoelements
+  - css/specificity
+  - js/deal-with-forms
+  - tools/gitlab-ci-cd
+  - html/div
+  - a11y/content-hidden
+  - html/tables
+  - a11y/aria-intro
+  - a11y/screenreaders
+  - tools/webpack
+  - tools/web-security
+  - js/function-context
+  - css/flexbox-guide
+  - html/input
+  - recipes/snow
+  - html/form
+  - css/box-shadow
+  - css/keyframes
+  - js/execution-order
+  - js/promise
+  - tools/ci-cd
+  - recipes/popup
+  - css/display
+  - css/position
+  - css/transform-function
+  - recipes/progress
+  - html/nav
+  - js/async-in-js
+  - tools/network
+  - css/scrollbar-gutter
+  - js/boolean
+  - tools/cors
+  - html/doctype
+  - tools/json
+  - tools/clean-architecture
+  - html/section
+  - html/footer
+  - html/flow
+  - js/var-let
+  - js/function
+  - a11y/live-region
+  - html/head
+  - html/select
+  - css/custom-properties
+  - recipes/git-rebase-onto
+  - css/box-model
+  - a11y/css-impact-on-a11y
+  - css/box-sizing
+  - recipes/character-counter
+  - css/media
+  - recipes/checkbox-radio-style
+  - js/infinite-scroll
 ---
 

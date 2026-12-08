@@ -14,13 +14,16 @@
       box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     body {
       padding: 50px;
       background-color: #18191C;
       color: #FFFFFF;
       font-size: 16px;
       font-family: "Roboto", sans-serif;
-      overflow: hidden;
     }
 
     .container {
@@ -37,14 +40,13 @@
       width: 60%;
       margin-right: 20px;
       padding: 20px;
-      background-color: rgb(255 134 48 / 50%);
+      background-color: rgb(255 134 48 / 0.5);
     }
 
     .in-float {
       margin: 0;
       padding: 20px;
-      background-color: rgb(255 255 255 / 50%);
-      color: #663613;
+      background-color: rgb(255 255 255 / 0.15);
     }
 
     .in-float + .in-float {
@@ -53,8 +55,8 @@
 
     .normal-flow-child {
       padding: 35px 20px;
-      background-color: #FFFFFF;
-      color: #663613;
+      background-color: #18191C;
+      color: #FFFFFF;
     }
 
     .normal-flow-child + .normal-flow-child {
@@ -63,6 +65,45 @@
 
     .thin {
       width: 60%;
+    }
+
+    @media (width <= 868px) {
+      body {
+        padding: 30px;
+      }
+
+      .container {
+        width: auto;
+        min-width: auto;
+      }
+    }
+
+    @media (width <= 579px) {
+      .floated {
+        font-size: 78%;
+        width: 42%;
+        margin-right: 8px;
+        padding: 4px;
+      }
+
+      .in-float {
+        padding: 4px;
+      }
+    }
+
+    @media (width <= 480px) {
+      body {
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      .container {
+        padding: 10px;
+      }
+
+      .normal-flow-child {
+        padding: 15px;
+      }
     }
   </style>
 </head>

@@ -1,79 +1,177 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Демонстрация работы - querySelector — Дока</title>
+  <title>Как работает querySelector — querySelector() — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    #selector {
-      margin-bottom: 20px;
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    .highlight {
-      background-color: red;
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    #selector {
+      width: 200px;
+      max-width: 100%;
+      margin-bottom: 20px;
+      border: 1px solid #FFFFFF;
+      border-radius: 6px;
+      padding: 8px 15px;
+      background-color: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 18px;
+    }
+
+    #selector:focus {
+      border-color: #FFD829;
+      outline: none;
+    }
+
+    #search-btn {
+      margin-right: 10px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 8px 20px;
+      background-color: #FFD829;
+      color: #000000;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s linear;
+    }
+
+    #search-btn:hover {
+      background-color: #FFFFFF;
+    }
+
+    #search-btn:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
     }
 
     #result {
-      font-style:italic;
+      font-style: italic;
+      color: #F498AD;
     }
 
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Найденные элементы */
+    .highlight {
+      background-color: #FFD829;
+      color: #000000;
+    }
+
+    /* Подписи тегов: div — белая, p — розовая */
     div {
-      border: black thin solid;
+      position: relative;
+      margin-bottom: 15px;
+      border: 1px solid #FFFFFF;
+      padding: 25px 10px 0;
     }
 
-    div:before {
+    div::before {
       content: "div";
-      background-color:black;
-      color: white;
       position: absolute;
+      top: 0;
+      left: 0;
+      padding: 0 6px;
+      background-color: #FFFFFF;
+      color: #000000;
+      font-size: 14px;
     }
 
     p {
-      border: #f26600 thin solid;
-      padding-top: 20px;
-      position:relative;
+      position: relative;
+      margin-bottom: 8px;
+      border: 1px solid #F498AD;
+      padding: 22px 10px 4px;
     }
 
-    p:before {
+    p::before {
       content: "p";
-      background-color:#f26600;
-      color: white;
       position: absolute;
-      top:0
+      top: 0;
+      left: 0;
+      padding: 0 6px;
+      background-color: #F498AD;
+      color: #000000;
+      font-size: 14px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>
 <body>
-<input type="text" id="selector" name="selector" value="div>p">
-<button id="search-btn">Искать</button>
-<span id="result"></span>
+  <input type="text" id="selector" name="selector" value="div>p" aria-label="CSS-селектор">
+  <button id="search-btn">Искать</button>
+  <span id="result"></span>
 
-<h1>Работа querySelector</h1>
-<div id="title">
-  <h2>Глава 1</h2>
-  <p class="first">Это первый параграф внутри div</p>
-  <p>Первый параграф внутри div</p>
-</div>
-<p>Параграф, но не внутри div</p>
-<p>Параграф со <a id="link" href="#">ссылкой</a></p>
+  <h1>Работа querySelector</h1>
+  <div id="title">
+    <h2>Глава 1</h2>
+    <p class="first">Это первый параграф внутри div</p>
+    <p>Первый параграф внутри div</p>
+  </div>
+  <p>Параграф, но не внутри div</p>
+  <p>Параграф со <a id="link" href="#">ссылкой</a></p>
+
   <script>
-    let selectorInput = document.getElementById('selector');
-    let result = document.getElementById('result');
-    let found = null;
+    const selectorInput = document.getElementById('selector')
+    const result = document.getElementById('result')
+    let found = null
 
     document.getElementById('search-btn').addEventListener('click', function() {
-      result.textContent = '';
-      found && found.classList && found.classList.remove('highlight');
+      result.textContent = ''
+      found && found.classList && found.classList.remove('highlight')
       try {
-          found = document.querySelector(selectorInput.value);
-          if (!found) {
-            result.textContent = 'Ничего не найдено, результат: ' + found;
-          } else {
-            found.classList.add('highlight');
-          }
+        found = document.querySelector(selectorInput.value)
+        if (!found) {
+          result.textContent = 'Ничего не найдено, результат: ' + found
+        } else {
+          found.classList.add('highlight')
+        }
       } catch (e) {
-        result.textContent = 'Ошибка! Это не CSS селектор!';
+        result.textContent = 'Ошибка! Это не CSS-селектор!'
       }
-
-    });
+    })
   </script>
 </body>
 </html>

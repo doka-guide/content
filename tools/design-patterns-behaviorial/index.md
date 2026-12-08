@@ -87,11 +87,11 @@ const automobileRoute: RouteStrategy = {
 ```ts
 class Context {
   // При создании укажем стратегию, которую будем использовать:
-  constructor(private routeFinder: Strategy) {}
+  constructor(private routeFinder: RouteStrategy) {}
 
   // Иногда полезно менять стратегию во время работы,
   // сделаем метод для этого
-  public use(routeFinder: Strategy) {
+  public use(routeFinder: RouteStrategy) {
     this.routeFinder = routeFinder
   }
 
@@ -255,7 +255,10 @@ handlePurchase(usdHandler, 'USD', 20)
 Кажется, что цепочка ответственности — это просто переусложнённый перебор вариантов:
 
 ```ts
-function handlePurchase(currency: string, amount: number): void {
+function handlePurchase(
+  currency: string,
+  amount: number
+): void {
   switch (currency) {
       case 'USD':
           return usdHandler(currency, amount);
@@ -422,7 +425,8 @@ class SoftwareEngineerApplicant implements PositionObserver {
     }
 
     console.log(
-      `Привет! Меня зовут ${this.name}. Вот моё резюме на позицию ${position}.`
+      `Привет! Меня зовут ${this.name}. ` +
+        `Вот моё резюме на позицию ${position}.`
     )
   }
 }
@@ -474,7 +478,8 @@ agency.subscribe(mark)
 agency.subscribe(alice)
 
 agency.notify('архитектор')
-// Привет! Меня зовут Марк. Вот моё резюме на позицию архитектор.
+// Привет! Меня зовут Марк.
+// Вот моё резюме на позицию архитектор.
 
 agency.notify('тимлид')
 // Привет! Меня зовут Алиса. Вот моё резюме на позицию тимлид.

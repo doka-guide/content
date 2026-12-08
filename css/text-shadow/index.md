@@ -1,6 +1,10 @@
 ---
 title: "`text-shadow`"
 description: "Создайте эффект объёмного текста."
+baseline:
+  - group: text-shadow
+    features:
+      - css.properties.text-shadow
 authors:
   - solarrust
 contributors:
@@ -21,7 +25,7 @@ tags:
 
 ## Пример
 
-Добавим нашему заголовку весёлую розовую тень!
+Добавим нашему заголовку голубую тень!
 
 ```html
 <h1>Улыбнись!</h1>
@@ -29,7 +33,7 @@ tags:
 
 ```css
 h1 {
-  text-shadow: 5px 5px #ffe2e7;
+  text-shadow: 5px 5px #2e9aff;
 }
 ```
 

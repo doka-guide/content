@@ -1,6 +1,10 @@
 ---
 title: "`radial-gradient()`"
 description: "Функция для создания кругового градиента."
+baseline:
+  - group: gradients
+    features:
+      - css.types.gradient.radial-gradient
 authors:
   - ezhkov
 editors:
@@ -56,7 +60,9 @@ tags:
 
 ```css
 .element {
-  background-image: radial-gradient(yellow, coral, blue, green, white, black);
+  background-image: radial-gradient(
+    yellow, coral, blue, green, white, black
+  );
 }
 ```
 

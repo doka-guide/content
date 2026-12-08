@@ -1,6 +1,10 @@
 ---
 title: "Универсальный селектор"
 description: "Как выбрать все элементы на странице? И при чём тут лоботомированная сова?"
+baseline:
+  - group: selectors
+    features:
+      - css.selectors.universal
 authors:
   - solarrust
 editors:
@@ -82,7 +86,7 @@ tags:
 }
 ```
 
-Такой приём в шутку называют «лоботомированная сова». Можно подробнее почитать о способах его использования в статье «[Аксиоматический CSS и лоботомированные совы](https://frontender.info/axiomatic-css-and-lobotomized-owls/)».
+Такой приём в шутку называют «лоботомированная сова». Можно подробнее почитать о способах его использования в статье «[Аксиоматический CSS и лоботомированные совы](https://github.com/FrontenderMagazine/axiomatic-css-and-lobotomized-owls/blob/master/rus.md/)».
 
 ## Подсказки
 
