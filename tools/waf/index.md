@@ -1,6 +1,6 @@
 ---
 title: "Web Application Firewall"
-description: "Web Application Firewall, инструмент защиты для веб-сайтов."
+description: "Как защитить сайт от вредных HTTP-запросов с ModSecurity и OWASP CRS"
 authors:
   - disinterpreter
 keywords:
@@ -17,36 +17,37 @@ tags:
 
 ## Кратко
 
-_Web Application Firewall_ он же _WAF_ — комплекс мер по предупреждению и защите вашего сайта.
-WAF существуют в виде ПО, которое мы разворачиваем поверх своего [веб-сервера](https://doka.guide/tools/web-server/), либо, которое может разворачиваться у облачного провайдера, например, CloudFlare.
+_Web Application Firewall_ (_WAF_), или межсетевой экран для веб-приложений, — программа, которая проверяет HTTP-запросы к сайту по набору правил и блокирует подозрительные.
+WAF бывает модулем [веб-сервера](/tools/web-server/), отдельным сервером перед ним или сервисом облачного провайдера, например Cloudflare.
 
-Мы рассмотрим настройку базового WAF на своём веб-сервере.
+Разберём, как настроить базовый WAF на своём веб-сервере.
 
 ## Как понять
 
-Firewall (межсетевой экран), в понимании работы сети, подразумевает ПО, которое выполняет защиту и разграничение доступа.
-Web Application Firewall это ПО, которое выполняет защиту веб-сайта, отбивая подозрительные или потенциально плохие HTTP-запросы.
-Из-за большого количества уязвимостей, WAF рекомендуется для любых сайтов, особенно, для тех, где присутствует бэкенд.
+Firewall, или межсетевой экран, — программа, которая защищает сеть и разграничивает доступ.
+Web Application Firewall защищает сайт: отбивает подозрительные или потенциально опасные [HTTP](/tools/http-protocol/)-запросы.
+Уязвимостей много, поэтому WAF стоит поставить на любой сайт, особенно если у него есть бэкенд.
 
-Принцип работы WAF достаточно прост, есть набор правил — _сигнатур_, по которым межсетевой экран проверяет каждый пришедший HTTP-запрос. Сам набор сигнатур называется OWASP Top Ten, он содержит правила для 10 типов уязвимостей, их список опубликован на сайте https://owasp.org/Top10/2025/#top-102025-list
+Но WAF — дополнительный слой защиты. Уязвимости в коде он не исправляет, а атакующий может подобрать запрос, который WAF пропустит.
+
+WAF проверяет каждый пришедший HTTP-запрос по набору правил — _сигнатур_. Самый известный открытый набор — [OWASP Core Rule Set](https://coreruleset.org/) (_CRS_). Его выпускает OWASP — открытое сообщество специалистов по безопасности веб-приложений. CRS защищает от распространённых атак: SQL-инъекций, XSS, обхода путей и других.
+
+CRS не блокирует запрос по первому совпадению. Каждое сработавшее правило добавляет запросу баллы аномалии. Если сумма достигает порога, по умолчанию 5, WAF блокирует запрос. Часть правил проверяет и ответы сервера.
+
+У OWASP есть и [Top Ten](https://owasp.org/Top10/2025/#top-102025-list) — рейтинг десяти главных категорий рисков веб-приложений. Это не набор правил, а список того, о чём стоит помнить. CRS закрывает многие риски из него, но не все: например, ошибки в архитектуре приложения WAF не увидит.
 
 ## Установка и настройка
 
-Мы будем использовать веб-сервер [Angie](https://angie.software/) это форк nginx с исправленными проблемами и готовыми скомпилированными пакетами на все случаи.
+Используем веб-сервер [Angie](https://angie.software/). Это открытый форк [nginx](/tools/nginx-web-server/) под лицензией BSD-2-Clause от бывших разработчиков nginx. Angie совместим с nginx по конфигурации и выпускает готовые пакеты для популярных дистрибутивов Linux, в том числе с динамическими модулями вроде ModSecurity. Есть и коммерческая версия — Angie PRO.
 
-В данной статье мы не будем расписывать установку, так как она доступна на сайте и затрагивает все современные ОС
-https://angie.software/angie/docs/installation/oss_packages/
-Однако, в качестве примера мы будем использовать Debian.
-
-Вы можете попробовать проделать те же самые шаги на веб-серверах nginx и Apache HTTP Server, однако процесс настройки и установки зависит от операционных систем и их пакетов.
-Вы также можете использовать данный способ как "фронтенд веб-сервер" проксируя очищенные данные с него на ваш веб-сервер или произвести [миграцию](https://angie.software/angie/docs/configuration/migration/) на Angie с nginx.
+Установку расписывать не будем: [инструкция на сайте Angie](https://angie.software/angie/docs/installation/oss_packages/) охватывает все современные операционные системы. В примерах используем Debian.
 
 ### Пример конфигурации по умолчанию
 
-Это упрощённый пример любого веб-сайта на сервере Angie
+Упрощённая конфигурация сайта на сервере Angie. Директива `listen [::]:80 ipv6only=off` открывает один сокет сразу для IPv6 и IPv4:
+
 ```nginx
 server {
-    # Открыл один сокет для v6 и v4 одновременно
     listen       [::]:80 ipv6only=off;
     server_name  webserver.internal;
     location / {
@@ -60,13 +61,17 @@ server {
 }
 ```
 
-### Установка плагина
-Необходимо добавить WAF. Сначала установим angie-модуль для работы с WAF. Он называется ModSecurity.
-Это можно сделать командой `apt install angie-module-modsecurity`
+### Установка модуля
 
-После установки мы получим такое сообщение:
+Сначала установим модуль ModSecurity. Он добавляет WAF в Angie:
 
+```bash
+sudo apt install angie-module-modsecurity
 ```
+
+После установки появится такое сообщение:
+
+```text
 ----------------------------------------------------------------------
 
 The ModSecurity dynamic module for Angie has been installed.
@@ -80,8 +85,9 @@ https://github.com/owasp-modsecurity/ModSecurity-nginx
 
 ----------------------------------------------------------------------
 ```
-Ему же и будем следовать, добавим в файл `/etc/angie/angie.conf` эту строку.
-Добавить можно в любое глобальное место, например, перед директивой events
+
+Добавим эту строку в файл `/etc/angie/angie.conf`, как просит сообщение. Строка должна стоять в начале файла, до блоков `events` и `http`:
+
 ```nginx
 load_module modules/ngx_http_modsecurity_module.so;
 
@@ -92,37 +98,44 @@ events {
 
 ### Установка сигнатур
 
-Для работы с WAF нам нужны сигнатуры.
-Самый популярный набор это [coreruleset](https://github.com/coreruleset/coreruleset/), данный набор соответствует OWASP Top Ten.
-На момент написания статьи, последняя версия набора сигнатур была 4.22.0, её и будем ставить.
+Для работы WAF нужны сигнатуры, возьмём [CRS](https://github.com/coreruleset/coreruleset/).
+В примере ставим версию 4.22.0: на ней сняты логи ниже. Актуальный номер смотрите на [странице релизов CRS](https://github.com/coreruleset/coreruleset/releases). Для рабочего сайта подойдёт ветка с долгой поддержкой, она отмечена в списке как LTS.
 
-Загрузим сигнатуры через git-теги, этими командами
+Скачаем набор нужной версии по [git](/tools/git-cli/)-тегу. На минимальном Debian git может не оказаться, тогда сначала установите его командой `sudo apt install git`.
+
 ```bash
 cd /var/lib/angie/modsecurity/
-git clone -b v4.22.0 https://github.com/coreruleset/coreruleset
+sudo git clone -b v4.22.0 \
+  https://github.com/coreruleset/coreruleset
 ```
-И включим минимально необходимые примеры конфигурации ModSecurity
-Предупреждаем, делайте это находясь в директории `/var/lib/angie/modsecurity/`
+
+Не выходя из директории `/var/lib/angie/modsecurity/`, создадим рабочие файлы настроек из примеров. Для этого скопируем их без расширения `.example`:
+
 ```bash
-cp coreruleset/crs-setup.conf.example coreruleset/crs-setup.conf
-cp coreruleset/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example coreruleset/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
-cp coreruleset/rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example coreruleset/rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
+cd coreruleset
+sudo cp crs-setup.conf.example crs-setup.conf
+cd rules
+sudo cp REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example \
+  REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+sudo cp RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf.example \
+  RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf
 ```
-Добавим сигнатуры в сам ModSecurity, раскомментировав путь до новых файлов.
-Для этого надо зайти в файл `/etc/angie/modsecurity/rules.conf` и раскомментировать эти строки
-```
+
+Файлы `REQUEST-900-…` и `RESPONSE-999-…` нужны для исключений. В них потом добавляют правила для обычных запросов, которые WAF ошибочно счёл опасными.
+
+Подключим сигнатуры к ModSecurity. Для этого в файле `/etc/angie/modsecurity/rules.conf` уберите `#` перед этими строками:
+
+```text
 Include /var/lib/angie/modsecurity/coreruleset/crs-setup.conf
 Include /var/lib/angie/modsecurity/coreruleset/rules/*.conf
 ```
 
-### Добавление ModSecurity на веб-сайт
-ModSecurity добавлен на сам веб-сервер, осталось подключить его к нужному веб-сайту.
-Для этого надо добавить две строки в конфигурацию вашего виртуального хоста.
-Если взять пример конфигурации выше, то эти строки можно добавить после директивы `server_name`.
-Конечная конфигурация будет выглядеть:
+### Подключение ModSecurity к сайту
+
+Осталось подключить ModSecurity к нужному сайту. Добавьте две строки в блок `server` сайта, например после директивы `server_name`. Итоговая конфигурация:
+
 ```nginx
 server {
-    # Открыл один сокет для v6 и v4
     listen       [::]:80 ipv6only=off;
     server_name  webserver.internal;
     modsecurity on;
@@ -138,24 +151,26 @@ server {
 }
 ```
 
-Проверяем весь конфиг командой `angie -t`, должны получить:
-```
+Проверим конфигурацию командой `sudo angie -t`. Должно получиться так:
+
+```text
 angie: the configuration file /etc/angie/angie.conf syntax is ok
 angie: configuration file /etc/angie/angie.conf test is successful
 ```
 
-И перезапускаем веб-сервер командой `systemctl restart angie` или `service angie restart`
+Перезапустим веб-сервер командой `sudo systemctl restart angie` или `sudo service angie restart`.
 
-## Тестирование
+## Проверка
 
-Кажется, всё включено, но надо это протестировать.
-Тут всё очень просто, достаточно curl команды
+Кажется, всё включено, но это надо проверить. Отправим утилитой curl запрос, похожий на [SQL-инъекцию](/tools/web-security/):
+
 ```bash
 curl http://webserver.internal/?id=1%27%20OR%201=1--
 ```
-Идём читать лог-файлы по пути `/var/log/angie/modsecurity/audit.log`
 
-Там будет лежать полная информация о срабатывании в формате от A до Z
+Сейчас ModSecurity работает в режиме обнаружения: записывает подозрительные запросы в лог, но пропускает их.
+
+Откроем лог `/var/log/angie/modsecurity/audit.log`. Путь к нему задаёт директива `SecAuditLog` в настройках ModSecurity. Запись разбита на секции с буквами от A до Z. В секции B — запрос, в E и F — тело и заголовки ответа, в H — сработавшие правила:
 
 ```text
 ---YfbqJyDU---A--
@@ -192,38 +207,25 @@ ModSecurity: Warning. Matched "Operator `Ge' with parameter `5' against variable
 ---YfbqJyDU---Z--
 ```
 
-Стоит упомянуть, на данном этапе ModSecurity работает в режиме **только уведомлений**, после того как вы сделаете исправления на вашем сайте, чтобы не было ложных срабатываний, вы должны перевести WAF в режим отбрасывания вредных запросов.
+Запрос прошёл: в секции F код 200, а в секции H — предупреждения о сработавших правилах.
 
-## Включение WAF в работу по отбиванию вредоносного трафика
-Необходимо зайти в файл `/etc/angie/modsecurity/modsecurity.conf`
-И поменять параметр с
-```text
-SecRuleEngine DetectionOnly
-```
-на
+Перед включением блокировки посмотрите в логе, какие обычные запросы WAF счёл опасными. Это ложные срабатывания. Для них добавьте исключения. Исключения с действием `ctl:` пишите в `REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf`, а директивы вроде `SecRuleRemoveById` — в `RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf`. Подробнее — в [документации CRS о ложных срабатываниях](https://coreruleset.org/docs/2-how-crs-works/2-3-false-positives-and-tuning/).
+
+## Включение блокировки
+
+Переведём WAF в режим блокировки. В файле `/etc/angie/modsecurity/modsecurity.conf` замените значение директивы `SecRuleEngine` с `DetectionOnly` на `On`:
+
 ```text
 SecRuleEngine On
 ```
-Не забудьте проверить конфигурацию и сделайте перезапуск веб-сервера.
 
-## Окончательное тестирование
+Не забудьте проверить конфигурацию и перезапустить веб-сервер.
 
-Исполним curl команду из прошлого тестирования и посмотрим на результат в лог-файле.
+## Проверка блокировки
+
+Повторим curl-запрос и посмотрим лог. Ниже только секции F и H, длинные строки сокращены:
 
 ```text
----AUbE1s6z---A--
-[10/Jan/2026:12:10:28 +0300] 176803622855.594605 ::ffff:192.168.1.10 30723 ::ffff:192.168.1.123 80
----AUbE1s6z---B--
-GET /?id=1%27%20OR%201=1-- HTTP/1.1
-Host: webserver.internal
-User-Agent: curl/8.0.1
-Accept: */*
-
----AUbE1s6z---D--
-
----AUbE1s6z---E--
-<html>\x0d\x0a<head><title>403 Forbidden</title></head>\x0d\x0a<body>\x0d\x0a<center><h1>403 Forbidden</h1></center>\x0d\x0a<hr><center>Angie/1.11.1</center>\x0d\x0a</body>\x0d\x0a</html>\x0d\x0a
-
 ---AUbE1s6z---F--
 HTTP/1.1 403
 Server: nginx/1.29.3
@@ -233,16 +235,18 @@ Content-Type: text/html
 Connection: keep-alive
 
 ---AUbE1s6z---H--
-ModSecurity: Warning. detected SQLi using libinjection. [file "/var/lib/angie/modsecurity/coreruleset/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf"] [line "46"] [id "942100"] [rev ""] [msg "SQL Injection Attack Detected via libinjection"] [data "Matched Data: s&1c found within ARGS:id: 1' OR 1=1--"] [severity "2"] [ver "OWASP_CRS/4.22.0"] [maturity "0"] [accuracy "0"] [tag "application-multi"] [tag "language-multi"] [tag "platform-multi"] [tag "attack-sqli"] [tag "paranoia-level/1"] [tag "OWASP_CRS"] [tag "OWASP_CRS/ATTACK-SQLI"] [tag "capec/1000/152/248/66"] [hostname "webserver.internal"] [uri "/"] [unique_id "176803622855.594605"] [ref "v9,11"]
-ModSecurity: Access denied with code 403 (phase 2). Matched "Operator `Ge' with parameter `5' against variable `TX:BLOCKING_INBOUND_ANOMALY_SCORE' (Value: `5' ) [file "/var/lib/angie/modsecurity/coreruleset/rules/REQUEST-949-BLOCKING-EVALUATION.conf"] [line "222"] [id "949110"] [rev ""] [msg "Inbound Anomaly Score Exceeded (Total Score: 5)"] [data ""] [severity "0"] [ver "OWASP_CRS/4.22.0"] [maturity "0"] [accuracy "0"] [tag "anomaly-evaluation"] [tag "OWASP_CRS"] [hostname "webserver.internal"] [uri "/"] [unique_id "176803622855.594605"] [ref ""]
-
----AUbE1s6z---I--
-
----AUbE1s6z---J--
-
----AUbE1s6z---Z--
+ModSecurity: Warning. detected SQLi using libinjection.
+  … [id "942100"]
+  [msg "SQL Injection Attack Detected via libinjection"] …
+ModSecurity: Access denied with code 403 (phase 2).
+  … [id "949110"]
+  [msg "Inbound Anomaly Score Exceeded (Total Score: 5)"] …
 ```
 
-Обратим внимание на поле E, теперь, после включения WAF в режим отбивания, веб-сервер отдаёт код 403, а не 200.
+Теперь в секции F код 403, а не 200, а в секции H — «Access denied». Всё работает: WAF блокирует подозрительный запрос.
 
-Другими словами, всё работает!
+## Другие веб-серверы
+
+Те же шаги можно повторить на nginx и Apache HTTP Server: модуль ModSecurity есть и для них. Но установка и настройка там зависят от операционной системы и её пакетов.
+
+Ещё Angie с WAF можно поставить перед вашим веб-сервером: он пропустит к нему только запросы, которые прошли проверку. А можно целиком [перенести сайт с nginx на Angie](https://angie.software/angie/docs/configuration/migration/).
