@@ -29,7 +29,7 @@
       font-family: "Roboto", sans-serif;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
@@ -64,7 +64,7 @@
       padding: 25px;
       border: 1px solid #2E9AFF;
       border-radius: 10px;
-      background-color: #1f2023;
+      background-color: #282A2E;
       display: none;
     }
 
@@ -110,22 +110,22 @@
     </nav>
 
     <div class="hint">
-      Нажми на пункт меню — меняется <code>:target</code>
+      Нажмите на пункт меню — меняется <code>:target</code>
     </div>
 
     <section id="html">
       <h2>HTML</h2>
-      <p>Это содержимое становится активным, потому что его id совпадает с якорем в URL.</p>
+      <p>Это содержимое показывается, потому что его id совпадает с якорем в URL.</p>
     </section>
 
     <section id="css">
       <h2>CSS</h2>
-      <p>Когда этот блок становится :target, он отображается и получает акцентную рамку.</p>
+      <p>Когда этот блок становится целью, он появляется на экране.</p>
     </section>
 
     <section id="js">
       <h2>JavaScript</h2>
-      <p>Псевдокласс :target реагирует на изменение fragment identifier (#js).</p>
+      <p>Псевдокласс :target реагирует на изменение фрагмента URL (#js).</p>
     </section>
   </div>
 </body>
