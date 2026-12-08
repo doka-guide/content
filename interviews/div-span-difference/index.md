@@ -4,4 +4,4 @@ related:
   - html/span
 ---
 
-Чем div отличается от span?
+Чем `div` отличается от `span`?
