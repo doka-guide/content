@@ -94,6 +94,40 @@
       page-break-after: always;
     }
 
+    /* Длинная поэма листается внутри своего блока, а не вся страница */
+    .poem {
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .container {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .container > .noprint {
+        order: -1;
+      }
+
+      .button-place,
+      .button-config {
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .poem {
+        max-height: 460px;
+      }
+
+      pre {
+        font-size: 12px;
+      }
+    }
+
     @media print {
       .noprint {
         display: none !important;
@@ -101,6 +135,11 @@
 
       body {
         color: black;
+      }
+
+      .poem {
+        max-height: none;
+        overflow: visible;
       }
     }
   </style>

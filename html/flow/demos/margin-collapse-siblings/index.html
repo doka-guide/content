@@ -6,12 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
     }
 
     body {
@@ -57,8 +61,8 @@
       position: relative;
       margin: 30px 0;
       padding: 35px 20px;
-      background-color: #FFFFFF;
-      color: #663613;
+      background-color: #18191C;
+      color: #FFFFFF;
       transform: translateY(100vh);
     }
 
@@ -73,7 +77,7 @@
       left: 0;
       height: 30px;
       width: 100%;
-      background-color: rgb(255 134 48 / 25%);
+      background-color: rgb(255 134 48 / 0.4);
     }
 
     .normal-flow-child:before {
@@ -83,7 +87,7 @@
       left: 0;
       height: 30px;
       width: 100%;
-      background-color: rgb(255 134 48 / 25%);
+      background-color: rgb(255 134 48 / 0.4);
     }
 
     .normal-flow-child:nth-child(2):before {
@@ -102,7 +106,7 @@
 
     .floated {
       z-index: 2;
-      background: #ffffff;
+      background-color: #18191C;
     }
 
     .button {
@@ -113,7 +117,7 @@
       padding: 8px 15px;
       color: #000000;
       font-size: 18px;
-      font-weight: 300;
+      font-weight: 400;
       font-family: inherit;
       transition: background-color 0.2s linear;
     }
@@ -125,7 +129,7 @@
     }
 
     .button:focus, .button:focus-visible {
-      border: 2px solid #ffffff;
+      border: 2px solid #FFFFFF;
       outline: none;
     }
 
@@ -139,6 +143,7 @@
 
     .input-range {
       width: 100%;
+      accent-color: #FF8630;
     }
 
     @keyframes blinker {
@@ -147,7 +152,7 @@
       100% {opacity: 1.0;}
     }
 
-    @media (max-width: 868px) {
+    @media (width <= 868px) {
       body {
         padding: 30px;
       }
@@ -162,10 +167,14 @@
       }
     }
 
-    @media (max-width: 480px) {
-      body,
-      .normal-flow-child {
+    @media (width <= 480px) {
+      body {
         padding: 20px;
+        font-size: 14px;
+      }
+
+      .normal-flow-child {
+        padding: 15px;
       }
 
       .button {

@@ -1,6 +1,10 @@
 ---
 title: "`currentColor`"
 description: "Удобный способ _унаследовать_ цвет текста родительского элемента."
+baseline:
+  - group: currentcolor
+    features:
+      - css.types.color.currentcolor
 authors:
   - lordoys
 keywords:
@@ -23,8 +27,8 @@ tags:
 
 ```css
 .element {
-  color: darkblue;
-  box-shadow: 0 0 5px currentColor;
+  color: #2E9AFF;
+  box-shadow: 0 0 10px currentColor;
 }
 ```
 
@@ -44,12 +48,12 @@ tags:
 .element {
   color: red;
   border: 3px solid currentColor;
-  box-shadow: 0 0 5px currentColor;
-  color: black;
+  box-shadow: 0 0 10px currentColor;
+  color: white;
 }
 ```
 
-Всё будет черным цветом.
+Всё будет белым цветом.
 
 <iframe title="Пример каскада" src="demos/supplemental/" height="100"></iframe>
 
