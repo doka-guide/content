@@ -4,6 +4,7 @@
 
 ## Декабрь 2026
 
+- 8 декабря, [Препроцессоры и шаблонизаторы HTML](https://doka.guide/tools/html-preprocessors/), DrakesWeb
 - 8 декабря, [`scroll-timeline`](https://doka.guide/css/scroll-timeline/), DrakesWeb
 - 8 декабря, [Что такое вспомогательные технологии](https://doka.guide/a11y/assistive-technologies/), Кирилл Белоусов
 - 6 декабря, [`:current`](https://doka.guide/css/current/), DrakesWeb
