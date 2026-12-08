@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <title>Название демо — Title статьи — Дока</title>
+  <title>Полоса прогресса чтения — scroll-timeline — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,11 +38,10 @@
 
       border-radius: 16px;
       border: 1px solid #2E9AFF;
-      background: rgba(255,255,255,0.05);
+      background: rgb(255 255 255 / 0.05);
 
       scroll-timeline: --scroll-block y;
     }
-
 
     .container h1 {
       font-weight: bold;
@@ -81,7 +80,7 @@
       opacity: 0.85;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px;
       }
