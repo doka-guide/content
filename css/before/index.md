@@ -1,6 +1,10 @@
 ---
 title: "`::before`"
 description: "Удобный способ создать элемент без дополнительной HTML-разметки."
+baseline:
+  - group: before-after
+    features:
+      - css.selectors.before
 cover:
   author: kirakusto
   desktop: 'images/covers/desktop.svg'
@@ -58,7 +62,9 @@ a::before {
 
 ```html
 <div class="message">
-  <p class="warning">Внимание! Этот абзац является важным предупреждением!</p>
+  <p class="warning">
+    Внимание! Этот абзац является важным предупреждением!
+  </p>
 </div>
 
 <div class="message">

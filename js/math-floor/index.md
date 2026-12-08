@@ -1,6 +1,13 @@
 ---
 title: "`Math.floor()`, `Math.round()`, `Math.ceil()` и `Math.trunc()`"
 description: "Округляем разными способами."
+baseline:
+  - group: number
+    features:
+      - javascript.builtins.Math.floor
+      - javascript.builtins.Math.round
+      - javascript.builtins.Math.ceil
+      - javascript.builtins.Math.trunc
 authors:
   - nlopin
 related:
@@ -77,4 +84,4 @@ console.log(Math.trunc(-0.123))
 // -0
 ```
 
-<iframe title="Округление" src="demos/Lopinopulos-RzNGZQ/" height="150"></iframe>
+<iframe title="Округление" src="demos/Lopinopulos-RzNGZQ/" height="400"></iframe>

@@ -44,7 +44,7 @@
       background-color: #C56FFF;
     }
 
-    /* эти стили нужны только для демки, чтобы работал dran'n'drop */
+    /* эти стили нужны только для демки, чтобы работал drag'n'drop */
     .button {
       position: absolute;
     }
@@ -63,7 +63,7 @@
       outline: none;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       .button {
         min-width: 60px;
       }
@@ -76,6 +76,7 @@
 
     .tooltip {
       inset: unset;
+      margin: 0;
       max-width: 300px;
       bottom: 10px;
       padding: 10px 40px;
@@ -220,7 +221,7 @@
     })
   </script>
   <script>
-    // этот скрипт реализует dran'n'drop для демки
+    // этот скрипт реализует drag'n'drop для демки
     let isDragging = false
     let offsetX, offsetY
 
@@ -229,19 +230,19 @@
     document.addEventListener('mousedown', (e) => {
         isDragging = true
 
-        const rect = tooltipAnchor.getBoundingClientRect();
+        const rect = tooltipAnchor.getBoundingClientRect()
         offsetX = e.clientX - rect.left
         offsetY = e.clientY - rect.top
 
         tooltipAnchor.style.cursor = 'grabbing'
-    });
+    })
 
     document.addEventListener('mousemove', (e) => {
         if (!isDragging) return
 
         tooltipAnchor.style.left = (e.clientX - offsetX) + 'px'
         tooltipAnchor.style.top = (e.clientY - offsetY) + 'px'
-    });
+    })
 
     document.addEventListener('mouseup', () => {
         isDragging = false
