@@ -12,6 +12,12 @@ import { spawnSync } from 'node:child_process'
 const DICTIONARY = '.yaspeller.json'
 const CONFIG = 'cspell.json'
 
+// После установки npm лезет на старый эндпоинт аудита, который сам же выводит
+// из эксплуатации. С вечера 3 сентября 2026 реестр отвечает на него минутами:
+// шаг в CI вырос с семи секунд до семи минут, и всё это время процесс просто
+// ждал. Аудит тут и не нужен — линтер ставится на один прогон.
+const NPM_ENV = { ...process.env, npm_config_audit: 'false', npm_config_fund: 'false' }
+
 // Словарь разделён на два списка, чтобы русские слова и латиница не мешались:
 // dictionary — кириллица, latin — термины, имена и аббревиатуры.
 export function loadDictionary(source) {
@@ -45,21 +51,32 @@ function runCspell(files) {
     'npx',
     [
       '--yes',
-      '--package=cspell',
-      '--package=@cspell/dict-ru_ru',
+      '--package=cspell@10.4.1',
+      '--package=@cspell/dict-ru_ru@2.3.4',
       'cspell',
       '--config',
       CONFIG,
+      // Без флага cspell выходит с 1, когда все файлы попали в ignorePaths
+      // (например, PR только с people/), и проверка краснела бы зря.
+      '--no-must-find-files',
       '--no-progress',
       '--no-summary',
       '--no-color',
       '--show-suggestions',
       ...files,
     ],
-    { encoding: 'utf8' },
+    { encoding: 'utf8', env: NPM_ENV },
   )
   if (result.error) throw result.error
-  return parse((result.stdout || '') + '\n' + (result.stderr || ''))
+  const output = (result.stdout || '') + '\n' + (result.stderr || '')
+  const found = parse(output)
+  // cspell выходит с 1, когда нашёл слова. Ненулевой код без единого слова —
+  // это сбой (npm не скачал пакет, cspell сменил формат вывода), а не
+  // чистый текст: без этой проверки галка была бы зелёной.
+  if (result.status !== 0 && found.length === 0) {
+    throw new Error(`cspell завершился с кодом ${result.status}:\n${output.trim()}`)
+  }
+  return found
 }
 
 function main() {

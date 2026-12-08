@@ -12,6 +12,7 @@ groups:
       - while
       - for
       - expressions-vs-statements
+      - operators
       - ref-type-vs-value-type
       - function
       - closures
@@ -26,6 +27,7 @@ groups:
       - iterator
       - date
       - destructuring-assignment
+      - using
   - name: "Примитивные типы данных"
     items:
       - number

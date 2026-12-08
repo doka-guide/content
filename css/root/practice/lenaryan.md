@@ -1,14 +1,14 @@
 🛠 Поскольку `:root` — это псевдокласс, его [специфичность](/css/specificity/) будет выше, чем селекторов по тегу `html` или `svg`.
 
-В примере ниже фон документа окрасится в персиковый цвет, а не в томатный.
+В примере ниже фон документа окрасится в голубой цвет, а не в розовый.
 
 ```css
 :root {
-  background-color: peachpuff;
+  background-color: #2E9AFF;
 }
 
 html {
-  background-color: tomato;
+  background-color: #F498AD;
 }
 ```
 

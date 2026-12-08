@@ -34,7 +34,7 @@ tags:
 
 Когда мы работаем над проектом, мы сталкиваемся с проблемами и задачами разного уровня. Самые очевидные из них — это продуктовые задачи, когда нам надо сверстать продающую страницу, добавить аналитику, настроить процессы поставки кода на продакшен, написать тесты.
 
-Кроме таких задач мы сталкиваемся и с низкоуровневыми проблемами: как назвать функцию или переменную, куда положить файл, как разбить модуль на несколько, табы или пробелы в конце концов :–)
+Кроме таких задач мы сталкиваемся и с низкоуровневыми проблемами: как назвать функцию или переменную, куда положить файл, как разбить модуль на несколько, табы или пробелы, в конце концов :–)
 
 Решение второго набора задач — и есть стиль кода.
 
@@ -131,7 +131,7 @@ console.log(2)
 [1, 2].map(num => num * 2)
 ```
 
-Из-за отсутствия `;` на 1-й строке этот код на самом деле становится таким:
+Из-за отсутствия `;` на первой строке этот код на самом деле становится таким:
 
 ```js
 console.log(2)[1, 2].map(num => num * 2)
@@ -140,10 +140,10 @@ console.log(2)[1, 2].map(num => num * 2)
 Что приводит к ошибке:
 
 ```
-Uncaught TypeError: Cannot read property '2' of undefined.
+Uncaught TypeError: Cannot read properties of undefined (reading '2')
 ```
 
-Также при отсутствии точки с запятой мы можем случайно вернуть [`undefined`](/js/undefined/) вместо нужного результата из функции:
+Также из-за автоматической расстановки точек с запятой мы можем случайно вернуть [`undefined`](/js/undefined/) вместо нужного результата из функции:
 
 ```js
 function theMeaningOfLife() {
@@ -154,7 +154,7 @@ function theMeaningOfLife() {
 theMeaningOfLife() // undefined
 ```
 
-Функция `theMeaningOfLife()` возвращает не `42`, а `undefined`, потому что перенос после `return` рассматривается, как конец строки. Заданный и единый стиль кода позволяет избежать подобных ошибок.
+Функция `theMeaningOfLife()` возвращает не `42`, а `undefined`, потому что перенос после `return` рассматривается как конец инструкции. Заданный и единый стиль кода позволяет избежать подобных ошибок.
 
 ### Ревью проходит быстрее
 
@@ -178,9 +178,9 @@ theMeaningOfLife() // undefined
 
 Автором кода становятся не конкретные люди, программисты, разработчики, а команда, проект.
 
-Если код, который мы пишем «не лично наш», у нас меньше причин его «защищать» на ревью. Это уменьшает вероятность конфликтов и упрощает поиск ошибок. Мы всё ещё можем отстаивать свои решения, но мы чувствуем меньше трения, если надо их поменять.
+Если код, который мы пишем, «не лично наш», у нас меньше причин его «защищать» на ревью. Это уменьшает вероятность конфликтов и упрощает поиск ошибок. Мы всё ещё можем отстаивать свои решения, но мы чувствуем меньше трения, если надо их поменять.
 
-В обезличенном коде, как правило, меньше сложных и заумных конструкций. Такой код проще читать начинающим разработчикам, что уменьшает автобусный фактор (bus factor), а это делает проект более живучим.
+В обезличенном коде, как правило, меньше сложных и заумных конструкций. Такой код проще читать начинающим разработчикам, что увеличивает автобусный фактор (bus factor), а это делает проект более живучим.
 
 <aside>
 
@@ -233,7 +233,7 @@ class SomeClass {
 
 - нам не требуется руками расставлять точки с запятой;
 - не нужно заменять вручную одни кавычки на другие;
-- не за чем спорить о табах и пробелах ;–)
+- незачем спорить о табах и пробелах ;–)
 
 ### Линтеры
 
@@ -251,7 +251,7 @@ class SomeClass {
 
 Если мы укажем в правилах, что нам нужен `camelCase` в названии, линтер [найдёт неправильные написания](https://eslint.org/demo#eyJ0ZXh0IjoidmFyIHNvbWVfZXhhbXBsZSA9ICdiYXInOyIsIm9wdGlvbnMiOnsicGFyc2VyT3B0aW9ucyI6eyJlY21hVmVyc2lvbiI6NSwic291cmNlVHlwZSI6InNjcmlwdCIsImVjbWFGZWF0dXJlcyI6e319LCJydWxlcyI6eyJjb25zdHJ1Y3Rvci1zdXBlciI6MiwiZm9yLWRpcmVjdGlvbiI6MiwiZ2V0dGVyLXJldHVybiI6Miwibm8tYXN5bmMtcHJvbWlzZS1leGVjdXRvciI6Miwibm8tY2FzZS1kZWNsYXJhdGlvbnMiOjIsIm5vLWNsYXNzLWFzc2lnbiI6Miwibm8tY29tcGFyZS1uZWctemVybyI6Miwibm8tY29uZC1hc3NpZ24iOjIsIm5vLWNvbnN0LWFzc2lnbiI6Miwibm8tY29uc3RhbnQtY29uZGl0aW9uIjoyLCJuby1jb250cm9sLXJlZ2V4IjoyLCJuby1kZWJ1Z2dlciI6Miwibm8tZGVsZXRlLXZhciI6Miwibm8tZHVwZS1hcmdzIjoyLCJuby1kdXBlLWNsYXNzLW1lbWJlcnMiOjIsIm5vLWR1cGUtZWxzZS1pZiI6Miwibm8tZHVwZS1rZXlzIjoyLCJuby1kdXBsaWNhdGUtY2FzZSI6Miwibm8tZW1wdHkiOjIsIm5vLWVtcHR5LWNoYXJhY3Rlci1jbGFzcyI6Miwibm8tZW1wdHktcGF0dGVybiI6Miwibm8tZXgtYXNzaWduIjoyLCJuby1leHRyYS1ib29sZWFuLWNhc3QiOjIsIm5vLWV4dHJhLXNlbWkiOjIsIm5vLWZhbGx0aHJvdWdoIjoyLCJuby1mdW5jLWFzc2lnbiI6Miwibm8tZ2xvYmFsLWFzc2lnbiI6Miwibm8taW1wb3J0LWFzc2lnbiI6Miwibm8taW5uZXItZGVjbGFyYXRpb25zIjoyLCJuby1pbnZhbGlkLXJlZ2V4cCI6Miwibm8taXJyZWd1bGFyLXdoaXRlc3BhY2UiOjIsIm5vLW1pc2xlYWRpbmctY2hhcmFjdGVyLWNsYXNzIjoyLCJuby1taXhlZC1zcGFjZXMtYW5kLXRhYnMiOjIsIm5vLW5ldy1zeW1ib2wiOjIsIm5vLW9iai1jYWxscyI6Miwibm8tb2N0YWwiOjIsIm5vLXByb3RvdHlwZS1idWlsdGlucyI6Miwibm8tcmVkZWNsYXJlIjoyLCJuby1yZWdleC1zcGFjZXMiOjIsIm5vLXNlbGYtYXNzaWduIjoyLCJuby1zZXR0ZXItcmV0dXJuIjoyLCJuby1zaGFkb3ctcmVzdHJpY3RlZC1uYW1lcyI6Miwibm8tc3BhcnNlLWFycmF5cyI6Miwibm8tdGhpcy1iZWZvcmUtc3VwZXIiOjIsIm5vLXVuZGVmIjoyLCJuby11bmV4cGVjdGVkLW11bHRpbGluZSI6Miwibm8tdW5yZWFjaGFibGUiOjIsIm5vLXVuc2FmZS1maW5hbGx5IjoyLCJuby11bnNhZmUtbmVnYXRpb24iOjIsIm5vLXVudXNlZC1sYWJlbHMiOjIsIm5vLXVudXNlZC12YXJzIjoyLCJuby11c2VsZXNzLWNhdGNoIjoyLCJuby11c2VsZXNzLWVzY2FwZSI6Miwibm8td2l0aCI6MiwicmVxdWlyZS15aWVsZCI6MiwidXNlLWlzbmFuIjoyLCJ2YWxpZC10eXBlb2YiOjIsImNhbWVsY2FzZSI6Mn0sImVudiI6e319fQ==").
 
-Самый популярный линтер JS-кода сейчас — это [ESLint](https://eslint.org/docs/user-guide/configuring/). Его можно интегрировать с IDE или редактором, чтобы узнавать об ошибках мгновенно при наборе текста. Кроме этого ESLint умеет встраиваться в процесс проверки и тестирования кода так, что если в коде есть ошибки, новый релиз или сборка будут отменены, а некоторые ошибки линтер может даже починить самостоятельно.
+Самый популярный линтер JS-кода сейчас — это [ESLint](https://eslint.org/docs/user-guide/configuring/). Его можно интегрировать с IDE или редактором, чтобы узнавать об ошибках мгновенно при наборе текста. Кроме этого, ESLint умеет встраиваться в процесс проверки и тестирования кода так, что если в коде есть ошибки, новый релиз или сборка будут отменены, а некоторые ошибки линтер может даже починить самостоятельно.
 
 ### Человеческий фактор
 
@@ -259,12 +259,12 @@ class SomeClass {
 
 - ошибки по неосторожности в таком случае исключаются;
 - количество конфликтов в ревью на почве разногласий в форматировании уменьшается;
-- бас-фактор, хоть и опосредованно, снижается;
+- автобусный фактор, хоть и опосредованно, повышается;
 - код становится однообразнее, читать его становится проще.
 
 ## Недостатки единого стиля кода
 
-Недостатков у единого стиля мало и они достаточно субъективны, но они всё же есть.
+Недостатков у единого стиля мало, и они достаточно субъективны, но они всё же есть.
 
 ### Надо договориться о стиле 🤷‍♀️
 
@@ -278,8 +278,8 @@ class SomeClass {
 
 ### Приходится настраивать новые инструменты автоматизации
 
-Настраивать инструменты не всегда весело, но чаще всего это задача на один раз. Однако следует сперва обсудить новый инструмент с командой, чтобы стиль кода не стал сюрпризом.
+Настраивать инструменты не всегда весело, но чаще всего это задача на один раз. Однако стоит сначала обсудить новый инструмент с командой, чтобы стиль кода не стал сюрпризом.
 
 ## Заключение
 
-Единый стиль код позволяет ускорить процесс разработки и сделать его более приятным. Современное сообщество предлагает несколько инструментов для автоматизации проверки стиля. Недостатки у единого стиля есть, но их можно назвать субъективными и пренебречь ими.
+Единый стиль кода позволяет ускорить процесс разработки и сделать его более приятным. Современное сообщество предлагает несколько инструментов для автоматизации проверки стиля. Недостатки у единого стиля есть, но их можно назвать субъективными и пренебречь ими.

@@ -2,26 +2,57 @@
 <html lang="ru">
 <head>
   <title>Обводка — outline — Дока</title>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
     body {
-      margin: 50px;
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
     }
 
     .block {
       padding: 30px;
-      border: none;
       font-size: 2rem;
-      border: 1px solid black;
+      border: 1px solid white;
 
       outline: 5px solid green;
       outline-offset: 10px;
     }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .block {
+        padding: 20px;
+        font-size: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
-<div class="block">
-  Lorem ipsum dolor sit amet consectetur adipisicing elit. Error iure doloremque expedita unde aspernatur eligendi saepe magni, temporibus, atque, veniam incidunt excepturi molestias accusantium. Laudantium eveniet numquam omnis sapiente et!
-</div>
+  <div class="block">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Error iure doloremque expedita unde aspernatur eligendi saepe magni, temporibus, atque, veniam incidunt excepturi molestias accusantium. Laudantium eveniet numquam omnis sapiente et!
+  </div>
 </body>
 </html>

@@ -1,6 +1,10 @@
 ---
 title: "`cursor`"
 description: "Меняем привычный курсор-стрелку на более подходящий."
+baseline:
+  - group: cursor
+    features:
+      - css.properties.cursor
 authors:
   - solarrust
 contributors:
@@ -42,11 +46,11 @@ article {
 }
 ```
 
-Спойлер: может не работать в Google Chrome. Лучше смотреть в Firefox или Safari.
+Картинку-курсор до 128 на 128 пикселей понимают все современные браузеры, но лучше брать 32 на 32, как у котика.
 
 Если навести курсор на блок статьи, то увидите картинку котика вместо привычной стрелочки.
 
-<iframe title="Картинка в качестве курсора" src="demos/cat/" height="320"></iframe>
+<iframe title="Картинка в качестве курсора" src="demos/cat/" height="350"></iframe>
 
 ## Как пишется
 
@@ -80,7 +84,7 @@ article {
 
 Демо со всеми перечисленными курсорами:
 
-<iframe title="Все виды курсоров" src="demos/all/" height="500"></iframe>
+<iframe title="Все виды курсоров" src="demos/all/" height="560"></iframe>
 
 Внешне курсоры могут отличаться в разных операционных системах.
 

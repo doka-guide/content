@@ -119,9 +119,11 @@
   <script>
     const button = document.querySelector('.button')
 
-    button.addEventListener('click', (e) => {
-      e.target.classList.toggle('active')
-      e.target.setAttribute('aria-expanded', e.target.classList.contains('active') ? 'true' : 'false')
+    button.addEventListener('click', () => {
+      button.classList.toggle('active')
+      const isOpen = button.classList.contains('active')
+
+      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
     })
   </script>
 </body>
