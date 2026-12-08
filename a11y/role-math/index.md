@@ -16,7 +16,7 @@ tags:
 
 [Роль структуры документа](/a11y/aria-roles/#roli-struktury-dokumenta) из [WAI-ARIA](/a11y/aria-intro/#specifikaciya) для математических выражений.
 
-В HTML нет тега с такой ролью, а в [MathML](https://developer.mozilla.org/ru/docs/Web/MathML) она есть у [`<math>`](https://www.w3.org/TR/MathML/chapter2.html#interf.toplevel).
+В HTML нет тега с такой ролью, а в [MathML](/tools/mathml/) она есть у [`<math>`](https://www.w3.org/TR/MathML/chapter2.html#interf.toplevel).
 
 ## Как пишется
 

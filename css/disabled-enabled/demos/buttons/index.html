@@ -6,19 +6,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
-      font-family: "Roboto", sans-serif;
       box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
     }
 
     body {
       padding: 5%;
-      background-color: #ffd829;
-      color: #ffffff;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
       text-align: center;
     }
 
@@ -35,7 +39,7 @@
       border: 1px solid currentColor;
       font-family: inherit;
       font-size: 1.6rem;
-      color: #FF6650;
+      color: #2E9AFF;
       text-decoration: none;
       background-color: transparent;
       transition: border 0.3s, color 0.3s;
@@ -45,13 +49,13 @@
 
     .additional-btn:active,
     .additional-btn:hover {
-      color: #FF5050;
+      color: #FFFFFF;
       transition: none;
     }
 
     .additional-btn:disabled {
       cursor: default;
-      color: #A44234;
+      color: rgb(46 154 255 / 0.4);
     }
   </style>
 </head>

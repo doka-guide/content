@@ -14,6 +14,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     body {
       padding: 50px;
       background-color: #18191C;
@@ -36,14 +40,13 @@
       width: 60%;
       margin-right: 20px;
       padding: 20px;
-      background-color: rgb(255 134 48 / 50%);
+      background-color: rgb(255 134 48 / 0.5);
     }
 
     .in-float {
       margin: 0;
       padding: 20px;
-      background-color: rgb(255 255 255 / 50%);
-      color: #663613;
+      background-color: rgb(255 255 255 / 0.15);
     }
 
     .in-float + .in-float {
@@ -52,8 +55,8 @@
 
     .normal-flow-child {
       padding: 35px 20px;
-      background-color: #FFFFFF;
-      color: #663613;
+      background-color: #18191C;
+      color: #FFFFFF;
     }
 
     .normal-flow-child + .normal-flow-child {
@@ -64,7 +67,7 @@
       width: 60%;
     }
 
-    @media (max-width: 868px) {
+    @media (width <= 868px) {
       body {
         padding: 30px;
       }
@@ -75,7 +78,7 @@
       }
     }
 
-    @media (max-width: 579px) {
+    @media (width <= 579px) {
       .floated {
         font-size: 78%;
         width: 42%;
@@ -88,10 +91,18 @@
       }
     }
 
-    @media (max-width: 480px) {
-      body,
-      .normal-flow-child {
+    @media (width <= 480px) {
+      body {
         padding: 20px;
+        font-size: 14px;
+      }
+
+      .container {
+        padding: 10px;
+      }
+
+      .normal-flow-child {
+        padding: 15px;
       }
     }
   </style>

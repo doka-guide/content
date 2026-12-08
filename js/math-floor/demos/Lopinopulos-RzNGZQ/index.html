@@ -1,47 +1,129 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Округление — Math.floor()`, `Math.round()`, `Math.ceil()` и `Math.trunc()` — Дока</title>
+  <title>Округление — Math.floor(), Math.round(), Math.ceil() и Math.trunc() — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+    }
+
+    input {
+      width: 300px;
+      max-width: 100%;
+      border: 1px solid #FFFFFF;
+      border-radius: 6px;
+      padding: 10px 15px;
+      background-color: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 18px;
+    }
+
+    input:focus {
+      border-color: #FFD829;
+      outline: none;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
     button {
-      padding: 5px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 10px 20px;
+      background-color: #FFD829;
+      color: #000000;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s linear;
+    }
+
+    button:hover {
+      background-color: #FFFFFF;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    #result {
+      font-weight: 500;
+      color: #FFD829;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>
 <body>
-<input type="text" id="num" value="5.5">
-<br>
-<div style="margin-top: 10px;">
-  <button id="round">Стандартное округление</button>
-  <button id="floor">Округление вниз</button>
-  <button id="ceil">Округление вверх</button>
-</div>
+  <input type="text" id="num" value="5.5" aria-label="Число">
 
-<p>Результат округления: <span id="result"></span></p>
+  <div class="buttons">
+    <button id="round">Стандартное округление</button>
+    <button id="floor">Округление вниз</button>
+    <button id="ceil">Округление вверх</button>
+    <button id="trunc">Отбрасывание дробной части</button>
+  </div>
+
+  <p>Результат округления: <span id="result"></span></p>
+
   <script>
-    let input = document.getElementById('num');
-    let roundBtn = document.getElementById('round');
-    let floorBtn = document.getElementById('floor');
-    let ceilBtn = document.getElementById('ceil');
-    let truncBtn = document.getElementById('trunc');
-    let resultEl = document.getElementById('result');
+    const input = document.getElementById('num')
+    const roundBtn = document.getElementById('round')
+    const floorBtn = document.getElementById('floor')
+    const ceilBtn = document.getElementById('ceil')
+    const truncBtn = document.getElementById('trunc')
+    const resultEl = document.getElementById('result')
 
     roundBtn.addEventListener('click', function() {
-      resultEl.textContent = Math.round(input.value);
-    });
+      resultEl.textContent = Math.round(input.value)
+    })
 
     floorBtn.addEventListener('click', function() {
-      resultEl.textContent = Math.floor(input.value);
-    });
+      resultEl.textContent = Math.floor(input.value)
+    })
 
     ceilBtn.addEventListener('click', function() {
-      resultEl.textContent = Math.ceil(input.value);
-    });
+      resultEl.textContent = Math.ceil(input.value)
+    })
 
     truncBtn.addEventListener('click', function() {
-      resultEl.textContent = Math.trunc(input.value);
-    });
+      resultEl.textContent = Math.trunc(input.value)
+    })
   </script>
 </body>
 </html>

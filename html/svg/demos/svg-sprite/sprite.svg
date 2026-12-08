@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Домик -->
+  <symbol id="icon-home" viewBox="0 0 24 24">
+    <path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>
+  </symbol>
+
+  <!-- Звезда -->
+  <symbol id="icon-star" viewBox="0 0 24 24">
+    <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>
+  </symbol>
+
+  <!-- Сердце -->
+  <symbol id="icon-heart" viewBox="0 0 24 24">
+    <path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/>
+  </symbol>
+</svg>

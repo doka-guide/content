@@ -57,11 +57,15 @@ groups:
       - indeterminate
       - user-valid-invalid
       - any-link
+      - read-only
       - dir
       - blank
       - picture-in-picture
       - fullscreen
       - autofill
+      - past
+      - future
+      - current
   - name: 'Псевдоэлементы'
     items:
       - pseudoelements
