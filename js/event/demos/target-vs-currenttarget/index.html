@@ -6,24 +6,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
     body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background-color: #18191C;
+      color: #FFFFFF;
       font-family: "Roboto", sans-serif;
     }
 
     .button {
       appearance: none;
-      border: 2px solid #ccc;
-      margin: 0;
-      padding: 0;
+      border: 2px solid #282A2E;
       border-radius: 8px;
-      background: #fff;
+      background-color: transparent;
+      color: inherit;
       font: inherit;
+      cursor: pointer;
     }
 
     .button:hover {
-      border-color: #ffd829;
+      border-color: #FFD829;
     }
 
     .button-label {
@@ -31,12 +50,36 @@
       margin: 16px;
       padding: 16px 24px;
       border-radius: 4px;
-      background: #ccc;
+      background-color: #282A2E;
       font-size: 16px;
     }
 
     .button-label:hover {
-      background: #ffd829;
+      background-color: #FFD829;
+      color: #18191C;
+    }
+
+    .output {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .output pre {
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .output b {
+      margin-right: 8px;
+      color: #FFD829;
+      font-weight: 500;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>
@@ -49,16 +92,14 @@
     <pre><b>currentTarget:</b><span class="output-currentTarget"></span></pre>
   </div>
   <script>
-    (function () {
-      const targetElement = document.querySelector('.output-target')
-      const currentTargetElement = document.querySelector('.output-currentTarget')
-      const buttonElement = document.querySelector('.button')
+    const targetElement = document.querySelector('.output-target')
+    const currentTargetElement = document.querySelector('.output-currentTarget')
+    const buttonElement = document.querySelector('.button')
 
-      buttonElement.addEventListener('click', function (event) {
-        targetElement.textContent = event.target.outerHTML
-        currentTargetElement.textContent = event.currentTarget.outerHTML
-      })
-    })()
+    buttonElement.addEventListener('click', function (event) {
+      targetElement.textContent = event.target.outerHTML
+      currentTargetElement.textContent = event.currentTarget.outerHTML
+    })
   </script>
 </body>
 </html>

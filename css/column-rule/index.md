@@ -1,6 +1,10 @@
 ---
 title: "`column-rule`"
 description: "Можно задать декоративную линию между колонками, если текст свёрстан как в газете."
+baseline:
+  - group: multi-column
+    features:
+      - css.properties.column-rule
 authors:
   - xpleesid
 related:
@@ -49,4 +53,4 @@ p {
 }
 ```
 
-<iframe title="Варианты значений column-rule" src="demos/multiple-values/" height="520"></iframe>
+<iframe title="Варианты значений column-rule" src="demos/multiple-values/" height="640"></iframe>

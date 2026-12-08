@@ -1,6 +1,13 @@
 ---
 title: "Атрибут `multiple`"
 description: "Позволяет выбрать несколько значений или файлов."
+baseline:
+  - group: input-file-multiple
+    features:
+      - html.elements.input.multiple
+  - group: select
+    features:
+      - html.elements.select.multiple
 authors:
   - inventoris
 contributors:
@@ -55,7 +62,9 @@ tags:
   <option value="grish111a@doka.guide">Просто Гриша</option>
   <option value="brigadir@doka.guide">Бригадир</option>
   <option value="s0123tr1012dgs@doka.guide">Не знаю кто</option>
-  <option value="printerDanila01@doka.guide">Почта для принтера</option>
+  <option value="printerDanila01@doka.guide">
+    Почта для принтера
+  </option>
 </datalist>
 ```
 

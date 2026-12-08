@@ -6,24 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
-      font-family: "Roboto", sans-serif;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
     }
 
     body {
-      padding: 5%;
-      background-color: #282a2e;
-      color: #ffffff;
+      min-height: 100vh;
+      padding: 50px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
     }
 
     .title {
       margin-bottom: 15px;
       text-align: center;
-      color: #ffd829;
       font-size: 22px;
       font-weight: 500;
     }
@@ -39,8 +44,10 @@
       margin: 1%;
       padding: 20px;
       border: none;
-      background-color: #ffd829;
+      background-color: #2E9AFF;
+      color: #000000;
       text-transform: uppercase;
+      font-family: inherit;
       font-size: 18px;
     }
 
@@ -138,6 +145,21 @@
 
     .zoom-out {
       cursor: zoom-out;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .parent {
+        padding: 0;
+      }
+
+      .btn {
+        padding: 10px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>

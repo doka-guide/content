@@ -17,7 +17,7 @@ li::before {
 }
 ```
 
-<iframe title="Нестандартный маркер" src="../demos/list/" height="300"></iframe>
+<iframe title="Нестандартный маркер" src="../demos/list/" height="340"></iframe>
 
 🛠 Пример с пустым свойством `content`:
 

@@ -1,6 +1,10 @@
 ---
 title: "`.setProperty()`"
 description: "Как задать CSS-свойство, используя `setProperty()`."
+baseline:
+  - group: css-object-model
+    features:
+      - api.CSSStyleDeclaration.setProperty
 authors:
   - artem-chumak
 related:
@@ -70,7 +74,7 @@ const newRule = [...stylesheet.cssRules].find(
 
 // При наведении <div> окрашивается в новый цвет
 sq.addEventListener('mouseover', () => {
-  newRule.style.setProperty('background', 'tomato')
+  newRule.style.setProperty('background', '#FFD829')
 })
 
 // Когда курсор уходит с элемента,

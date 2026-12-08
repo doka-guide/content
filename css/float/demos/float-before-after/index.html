@@ -6,23 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
     .wrapper {
       display: flex;
+      flex-wrap: wrap;
       align-items: flex-start;
     }
 
     .block {
-      font-family: 'Roboto', sans-serif;
-      border: 2px solid grey;
-      width: 400px;
+      border: 2px solid #2E9AFF;
+      max-width: 400px;
       padding: 15px;
       margin: 10px;
     }
 
     .block__img {
       width: 200px;
+      max-width: 50%;
       height: 150px;
       object-fit: cover;
     }
@@ -42,6 +53,27 @@
       margin-top: 0;
       margin-bottom: 10px;
       font-size: 22px;
+      font-weight: 500;
+    }
+
+    @media (width <= 768px) {
+      .block {
+        margin: 5px 0;
+        padding: 10px;
+      }
+
+      .block__img {
+        width: 120px;
+        height: 90px;
+      }
+
+      .block__title {
+        font-size: 18px;
+      }
+
+      .block__text {
+        font-size: 14px;
+      }
     }
   </style>
 </head>

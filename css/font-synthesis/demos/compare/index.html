@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Синтез начертаний — font-synthesis — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Roboto для интерфейса, у PT Serif подключено только одно начертание: 400 без курсива -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=PT+Serif:wght@400&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .compare {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 6px;
+      background-color: #282A2E;
+      overflow: hidden;
+      --split: 50%;
+    }
+
+    .layer {
+      padding: 56px 32px 32px;
+      font-family: "PT Serif", serif;
+      font-size: 32px;
+      line-height: 1.4;
+      /* По центру, чтобы разделитель проходил через слова */
+      text-align: center;
+    }
+
+    /* Правый слой лежит поверх левого и обрезается слева */
+    .layer-none {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: #282A2E;
+      font-synthesis: none;
+      clip-path: inset(0 0 0 var(--split));
+    }
+
+    .layer p + p {
+      margin-top: 8px;
+    }
+
+    .caps {
+      font-variant: small-caps;
+    }
+
+    .label {
+      position: absolute;
+      top: 16px;
+      font-family: "Roboto", sans-serif;
+      font-size: 14px;
+      color: rgb(255 255 255 / 0.6);
+    }
+
+    .label code {
+      color: #2E9AFF;
+      font-family: inherit;
+    }
+
+    .label-auto {
+      left: 32px;
+    }
+
+    .label-none {
+      right: 32px;
+    }
+
+    .divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      margin-left: -1px;
+      background-color: #2E9AFF;
+      pointer-events: none;
+    }
+
+    .divider::after {
+      content: "↔";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 32px;
+      height: 32px;
+      margin-top: -16px;
+      margin-left: -16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: #2E9AFF;
+      color: #18191C;
+      font-size: 18px;
+    }
+
+    /* Невидимый ползунок на всю площадь: двигает разделитель мышью, пальцем и с клавиатуры */
+    .range {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    .range:focus-visible ~ .divider {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .layer {
+        padding: 48px 20px 24px;
+        font-size: 24px;
+      }
+
+      .label-auto {
+        left: 20px;
+      }
+
+      .label-none {
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="compare">
+    <div class="layer layer-auto">
+      <p><strong>Жирный текст</strong></p>
+      <p><em>Курсивный текст</em></p>
+      <p class="caps">Капитель</p>
+    </div>
+    <div class="layer layer-none" aria-hidden="true">
+      <p><strong>Жирный текст</strong></p>
+      <p><em>Курсивный текст</em></p>
+      <p class="caps">Капитель</p>
+    </div>
+    <span class="label label-auto">по умолчанию</span>
+    <span class="label label-none"><code>none</code></span>
+    <input class="range" type="range" min="0" max="100" value="50" aria-label="Граница между синтезом по умолчанию и none">
+    <div class="divider"></div>
+  </div>
+
+  <script>
+    const compare = document.querySelector('.compare')
+    const range = document.querySelector('.range')
+
+    range.addEventListener('input', () => {
+      compare.style.setProperty('--split', `${range.value}%`)
+    })
+  </script>
+</body>
+</html>
