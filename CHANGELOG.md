@@ -4,6 +4,7 @@
 
 ## Декабрь 2026
 
+- 8 декабря, [Что такое вспомогательные технологии](https://doka.guide/a11y/assistive-technologies/), Кирилл Белоусов
 - 6 декабря, [`:current`](https://doka.guide/css/current/), DrakesWeb
 - 6 декабря, [`:future`](https://doka.guide/css/future/), DrakesWeb
 - 6 декабря, [`:past`](https://doka.guide/css/past/), DrakesWeb
