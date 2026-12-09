@@ -4,6 +4,7 @@
 
 ## Декабрь 2026
 
+- 9 декабря, [Горизонтальный скролл с тенями](https://doka.guide/recipes/horizontal-scroll-with-shadow/), Алекс Рассудихин, Алёна Батицкая
 - 9 декабря, [`ruby-align`](https://doka.guide/css/ruby-align/), DrakesWeb
 - 9 декабря, [`ruby-merge`](https://doka.guide/css/ruby-merge/), DrakesWeb
 - 9 декабря, [`ruby-overhang`](https://doka.guide/css/ruby-overhang/), DrakesWeb
