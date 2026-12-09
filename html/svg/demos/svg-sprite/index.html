@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>SVG-спрайт — &lt;svg&gt; — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+    }
+
+    .caption {
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Иконка берёт цвет из CSS: у фигур в спрайте нет fill */
+    .icon {
+      flex-shrink: 0;
+      fill: #FFFFFF;
+      transition: fill 0.2s ease-in-out;
+    }
+
+    .button:hover .icon,
+    .button:focus-visible .icon {
+      fill: #FF8630;
+    }
+
+    .button:focus-visible {
+      outline: 2px solid #FF8630;
+      outline-offset: 2px;
+    }
+
+    /* Одна и та же звезда в трёх размерах и цветах */
+    .sizes {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .star-small {
+      fill: #FFFFFF;
+    }
+
+    .star-medium {
+      fill: #F498AD;
+    }
+
+    .star-large {
+      fill: #FF8630;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+        gap: 16px;
+        font-size: 14px;
+      }
+
+      .buttons {
+        gap: 8px;
+      }
+
+      .button {
+        padding: 6px 12px;
+      }
+
+      .star-large {
+        width: 48px;
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <p class="caption">Все иконки — из одного файла sprite.svg</p>
+
+  <div class="buttons">
+    <button class="button" type="button">
+      <svg class="icon" width="24" height="24" aria-hidden="true">
+        <use href="sprite.svg#icon-home"></use>
+      </svg>
+      Главная
+    </button>
+    <button class="button" type="button">
+      <svg class="icon" width="24" height="24" aria-hidden="true">
+        <use href="sprite.svg#icon-star"></use>
+      </svg>
+      В избранное
+    </button>
+    <button class="button" type="button">
+      <svg class="icon" width="24" height="24" aria-hidden="true">
+        <use href="sprite.svg#icon-heart"></use>
+      </svg>
+      Нравится
+    </button>
+  </div>
+
+  <div class="sizes">
+    <svg class="star-small" width="24" height="24" aria-hidden="true">
+      <use href="sprite.svg#icon-star"></use>
+    </svg>
+    <svg class="star-medium" width="40" height="40" aria-hidden="true">
+      <use href="sprite.svg#icon-star"></use>
+    </svg>
+    <svg class="star-large" width="64" height="64" aria-hidden="true">
+      <use href="sprite.svg#icon-star"></use>
+    </svg>
+  </div>
+</body>
+</html>

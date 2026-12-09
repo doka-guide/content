@@ -43,7 +43,7 @@
 
     .container {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 30px;
       width: 80%;
       max-width: 800px;
@@ -105,6 +105,30 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+
+    @media (width <= 768px) {
+      h1 {
+        margin-bottom: 20px;
+        font-size: 22px;
+      }
+
+      .container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 10px;
+        width: 100%;
+      }
+
+      .box {
+        width: 80px;
+        height: 80px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .label {
+        font-size: 12px;
+      }
     }
   </style>
 </head>

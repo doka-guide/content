@@ -1,51 +1,102 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Вставка данных — for — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 15px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .button {
+      padding: 8px 16px;
+      border: 2px solid #282A2E;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      border-color: #FFD829;
+    }
+
     table {
+      min-width: 200px;
       border-collapse: collapse;
     }
 
-    table, th, td {
-      border: 1px solid black;
+    th, td {
+      padding: 2px 12px;
+      border: 1px solid #282A2E;
+      line-height: 1.2;
+    }
+
+    thead td {
+      color: #FFD829;
+      font-weight: 500;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>
 <body>
-Вставка 10 строк в таблицу через цикл
-<br>
-<button onclick="slowInsert()">Вставка строк через цикл</button>
-<br>
-<br>
+  <p>Вставка 10 строк в таблицу через цикл</p>
+  <button class="button" type="button" onclick="slowInsert()">Вставка строк через цикл</button>
   <table>
-  <thead>
-    <tr>
-      <td>ID</td>
-      <td>Value</td>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>0</td>
-      <td>example</td>
-    </tr>
-  </tbody>
-</table>
+    <thead>
+      <tr>
+        <td>ID</td>
+        <td>Value</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>0</td>
+        <td>example</td>
+      </tr>
+    </tbody>
+  </table>
   <script>
     function slowInsert() {
-      let tbody = document.querySelector('tbody');
-      let startTime = new Date().getTime();
-      for (let i =0;i<10;i++){
-        let row = document.createElement('tr');
-        let id = document.createElement('td');
-        id.innerText = i;
-        let val = document.createElement('td');
-        val.innerText = 'Value #'+i;
-        row.appendChild(id);
-        row.appendChild(val);
-        tbody.appendChild(row);
+      let tbody = document.querySelector('tbody')
+      for (let i = 0; i < 10; i++) {
+        let row = document.createElement('tr')
+        let id = document.createElement('td')
+        id.innerText = i
+        let val = document.createElement('td')
+        val.innerText = 'Value #' + i
+        row.appendChild(id)
+        row.appendChild(val)
+        tbody.appendChild(row)
       }
     }
   </script>

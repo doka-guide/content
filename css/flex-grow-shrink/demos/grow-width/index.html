@@ -19,7 +19,7 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 10px 50px 100px;
+      padding: 30px 50px;
       background-color: #18191c;
       color: #ffffff;
       font-family: "Roboto", sans-serif;
@@ -51,6 +51,26 @@
 
     .container-item-common p {
       width: 600px;
+    }
+
+    /* На узком экране ширины абзацев меньше, но в той же пропорции 1 : 2 */
+    @media (width <= 768px) {
+      body {
+        padding: 10px 20px;
+        font-size: 11px;
+      }
+
+      .container > div {
+        padding: 8px;
+      }
+
+      .container-item-grown p {
+        width: 90px;
+      }
+
+      .container-item-common p {
+        width: 180px;
+      }
     }
   </style>
 </head>

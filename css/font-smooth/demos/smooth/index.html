@@ -6,26 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=Roboto:wght@400;500&display=swap">
   <style>
-    html, body {
-      height: 100%;
-    }
-
-    body {
-      background-color: #FFFFFF;
-    }
-
-    body {
+    *, *::before, *::after {
       margin: 0;
-      font-size: 24px;
-      font-family: Italianno, serif;
-      display: grid;
-      place-items: center;
+      padding: 0;
+      box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    /* Тонкий рукописный шрифт: на нём разница в сглаживании заметнее */
     p {
-      margin: 0;
+      font-family: "Italianno", serif;
+      font-size: 24px;
     }
 
     .none {
@@ -41,6 +49,12 @@
     .subpixel {
       -webkit-font-smoothing: subpixel-antialiased;
       -moz-osx-font-smoothing: subpixel-antialiased;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>

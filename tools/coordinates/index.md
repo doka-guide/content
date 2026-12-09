@@ -34,7 +34,7 @@ document.addEventListener('click', event => {
   console.log('Позиция y относительно экрана', event.clientY)
 }, false)
 
-// { x: ..., y: ..., top: ..., left: ..., right: ..., bottom: ... }
+// { x: …, y: …, top: …, left: …, right: …, bottom: … }
 const rect = element.getBoundingClientRect()
 ```
 
@@ -75,8 +75,14 @@ const rect = element.getBoundingClientRect()
 ```js
 const rect = element.getBoundingClientRect()
 
-console.log('Смещение X относительно документа:', rect.x + pageXOffset)
-console.log('Смещение Y относительно документа:', rect.y + pageYOffset)
+console.log(
+  'Смещение X относительно документа:',
+  rect.x + pageXOffset
+)
+console.log(
+  'Смещение Y относительно документа:',
+  rect.y + pageYOffset
+)
 ```
 
 💡 Позиционирование относительно документа так же можно понять, если посмотреть как располагается элемент с [`position: absolute`](/css/position/#absolute). При прокрутке окна этот элемент будет смещаться вместе с ним.

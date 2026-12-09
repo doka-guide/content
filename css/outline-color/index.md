@@ -1,6 +1,10 @@
 ---
 title: "`outline-color`"
 description: "Отдельное свойство для управления цветом обводки элемента."
+baseline:
+  - group: outlines
+    features:
+      - css.properties.outline-color
 authors:
   - timbilalov
 related:
@@ -42,7 +46,7 @@ div {
 
 В отличие от `border-color`, нельзя прописать сразу несколько значений. Цвет обводки у элемента единый по всем четырём сторонам.
 
-<iframe title="Различные значения цвета обводки" src="demos/values/" height="200"></iframe>
+<iframe title="Различные значения цвета обводки" src="demos/values/" height="280"></iframe>
 
 ## Взаимодействие с `:focus-visible`
 
@@ -50,7 +54,7 @@ div {
 
 Мы можем задать своё значение `outline-color` для интерактивных элементов на странице. Например, когда стандартный цвет обводки выбивается из общей стилистики сайта.
 
-<iframe title="Стили для псевдокласса :focus-visible" src="demos/focus-visible/" height="240"></iframe>
+<iframe title="Стили для псевдокласса :focus-visible" src="demos/focus-visible/" height="400"></iframe>
 
 ## Анимация
 

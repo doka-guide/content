@@ -32,7 +32,7 @@ div {
 ```css
 @font-face {
   font-family: 'Roboto Mono';
-  src: url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
+  src: url('fonts/roboto-mono.woff2') format('woff2');
 }
 ```
 
@@ -46,7 +46,7 @@ div {
 
 ```css
 div {
-  mask-image: image(url('mask.png'), red, radial-gradient(rgba(0, 0, 0, 1.0), transparent));
+  background-image: image-set(url('cat.png') 1x, url('cat@2x.png') 2x);
 }
 ```
 
@@ -55,7 +55,6 @@ div {
 
   - [`background`](/css/background/);
   - [`background-image`](/css/background-image/);
-  - [`border`](/css/border/);
   - [`border-image`](/css/border-image/);
   - `border-image-source`;
   - [`content`](/css/content/);
@@ -67,7 +66,7 @@ div {
   - `mask-image`;
   - `offset-path`;
   - `src` как часть [`@font-face`](/css/font-face/);
-  - `@counter-style`;
+  - `@counter-style`.
 
 </details>
 
@@ -77,7 +76,7 @@ div {
 
 ## Как пишется
 
-На вход функция принимает строку — ссылку на файл. Она может быть абсолютной, относительной или являться data URI.
+На вход функция принимает строку — ссылку на файл. Она может быть абсолютной, относительной или в формате data URI.
 
 Если в тексте самой ссылки нет кавычек, скобок и пробелов, то можно не заключать ссылку в кавычки.
 

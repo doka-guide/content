@@ -1,60 +1,166 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Логическое И — Логические операторы — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .fields {
+      display: grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select, input {
+      padding: 6px 10px;
+      border: 2px solid #282A2E;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+    }
+
+    select:focus, input:focus {
+      border-color: #FFD829;
+      outline: none;
+    }
+
+    input {
+      width: 100px;
+    }
+
+    .conditions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .conditions span {
+      padding: 8px 15px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .conditions .connector {
+      padding: 0;
+      font-size: 24px;
+    }
+
+    /* Стрелка и результат не разъезжаются по разным строкам */
+    .conditions .outcome {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+    }
+
+    /* Условие выполнено */
+    .valid {
+      background-color: #FFD829;
+      color: #18191C;
+    }
+
+    .valid::before {
+      content: "✓ ";
+    }
+
+    /* Условие не выполнено */
+    .invalid {
+      background-color: #F498AD;
+      color: #18191C;
+    }
+
+    .invalid::before {
+      content: "✗ ";
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div>
-  <label for="isRegistered">Пользователь:</label>
-  <select id="isRegistered" name="isRegistered">
-    <option value="0">Гость</option>
-    <option value="1">Зарегистрированный</option>
-  </select>
-  <br>
-  <label for="orders">Кол-во заказов:</label>
-  <input type="number" id="orders" value="3">
-</div>
-<p>
-  <span id="condition-reg">Пользователь зарегистрирован</span>
-  <span class="connector" style="top: 5px;"> И</span>
-  <span id="condition-orders">заказов больше 1</span>
-  <span class="connector" style="top: 4px;"> → </span>
-  <span id="result"></span>
-</p>
+  <div class="fields">
+    <label for="isRegistered">Пользователь:</label>
+    <select id="isRegistered" name="isRegistered">
+      <option value="0">Гость</option>
+      <option value="1">Зарегистрированный</option>
+    </select>
+    <label for="orders">Кол-во заказов:</label>
+    <input type="number" id="orders" value="3">
+  </div>
+  <p class="conditions">
+    <span id="condition-reg">Пользователь зарегистрирован</span>
+    <span class="connector">И</span>
+    <span id="condition-orders">заказов больше 1</span>
+    <span class="outcome">
+      <span class="connector">→</span>
+      <span id="result"></span>
+    </span>
+  </p>
   <script>
-    let isRegisteredSelect = document.getElementById('isRegistered');
-    let ordersInput = document.getElementById('orders');
-    let conditionRegSpan = document.getElementById('condition-reg');
-    let conditionOrdersSpan = document.getElementById('condition-orders');
-    let resultSpan = document.getElementById('result');
+    let isRegisteredSelect = document.getElementById('isRegistered')
+    let ordersInput = document.getElementById('orders')
+    let conditionRegSpan = document.getElementById('condition-reg')
+    let conditionOrdersSpan = document.getElementById('condition-orders')
+    let resultSpan = document.getElementById('result')
 
     function checkCondition() {
-      let isRegistered = isRegisteredSelect.value === '1';
-      let orders = Number(ordersInput.value);
+      let isRegistered = isRegisteredSelect.value === '1'
+      let orders = Number(ordersInput.value)
 
-      updateClasses(conditionRegSpan, isRegistered);
-      updateClasses(conditionOrdersSpan, orders > 1);
+      updateClasses(conditionRegSpan, isRegistered)
+      updateClasses(conditionOrdersSpan, orders > 1)
 
       if (isRegistered && orders > 1) {
-        resultSpan.textContent = 'Показать цены!';
-        updateClasses(resultSpan, true);
+        resultSpan.textContent = 'Показать цены!'
+        updateClasses(resultSpan, true)
       } else {
         resultSpan.textContent = 'Скрыть цены!'
-        updateClasses(resultSpan, false);
+        updateClasses(resultSpan, false)
       }
-
     }
 
     function updateClasses(el, isValid) {
-      el.className = isValid ? 'valid' : 'invalid';
+      el.className = isValid ? 'valid' : 'invalid'
     }
 
-    checkCondition();
+    checkCondition()
 
-    isRegisteredSelect.addEventListener('change', checkCondition);
-    ordersInput.addEventListener('keyup', checkCondition);
-    ordersInput.addEventListener('change', checkCondition);
+    isRegisteredSelect.addEventListener('change', checkCondition)
+    ordersInput.addEventListener('keyup', checkCondition)
+    ordersInput.addEventListener('change', checkCondition)
   </script>
 </body>
 </html>

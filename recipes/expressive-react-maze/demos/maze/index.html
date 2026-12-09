@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Собачка и мячик — Выразительный React — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .game {
+      --parrot: 20px;
+      width: 100%;
+      max-width: 402px;
+    }
+
+    .fetch {
+      margin-bottom: 8px;
+      padding: 8px 24px;
+      border: none;
+      border-radius: 6px;
+      background-color: #C56FFF;
+      color: #000000;
+      font: inherit;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .fetch:hover {
+      background-color: #D99BFF;
+    }
+
+    .fetch:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .hint {
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: rgb(255 255 255 / 0.6);
+    }
+
+    /* Прямоугольник с собачкой, лабиринтом и мячиком */
+    .field {
+      width: calc(var(--parrot) * 20 + 2px);
+      border: 1px solid #C56FFF;
+    }
+
+    /* Собачка и мячик занимают по одной клетке */
+    .dog,
+    .ball {
+      width: var(--parrot);
+      height: var(--parrot);
+      font-size: calc(var(--parrot) * 0.9);
+      line-height: var(--parrot);
+      text-align: center;
+    }
+
+    .maze {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: var(--parrot);
+      border: none;
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+    .row:hover {
+      background-color: #282A2E;
+    }
+
+    .row:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: -2px;
+    }
+
+    .wall {
+      position: relative;
+      height: 2px;
+      background-color: #FFFFFF;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <button class="fetch" type="button">Апорт!</button>
+    <p class="hint">Нажмите на строку, чтобы поставить или убрать стенку</p>
+    <div class="field">
+      <div class="dog">🐶</div>
+      <div class="maze"></div>
+      <div class="ball">🎾</div>
+    </div>
+  </div>
+
+  <script>
+    const fieldSize = 20
+    const maxWallLength = 19
+    const minWallLength = 1
+
+    const game = document.querySelector('.game')
+    const maze = document.querySelector('.maze')
+    const dog = document.querySelector('.dog')
+    const fetchButton = document.querySelector('.fetch')
+
+    // Размер попугая подстраивается под ширину экрана
+    let pixelsInParrot = 20
+    const parrotsToPixels = (parrots) => parrots * pixelsInParrot
+
+    const randomInt = (minVal, maxVal) =>
+      Math.floor(Math.random() * (maxVal - minVal + 1)) + minVal
+
+    const generateNewWall = () => {
+      const width = randomInt(minWallLength, maxWallLength)
+      const alignLeft = Math.random() > 0.5
+
+      return {
+        left: alignLeft ? 0 : fieldSize - width,
+        width,
+      }
+    }
+
+    const generatePathAroundWalls = (walls, start, end) => {
+      const path = [start]
+      let x = start.x
+
+      walls.forEach((wall, row) => {
+        if (wall.width === 0) {
+          return
+        }
+
+        const y = start.y + row + 0.5
+        const gapX = wall.left === 0 ? wall.width : 0
+
+        path.push({ x, y }, { x: gapX, y })
+        x = gapX
+      })
+
+      path.push({ x, y: end.y }, end)
+      return path
+    }
+
+    const generateKeyframes = (path) =>
+      path.map(({ x, y }) => {
+        const dx = parrotsToPixels(x)
+        const dy = parrotsToPixels(y)
+
+        return { transform: `translate(${dx}px, ${dy}px)` }
+      })
+
+    // Для наглядности стенки стоят в каждой второй строке
+    let walls = Array.from({ length: fieldSize }, (_, i) =>
+      i % 2 === 1 ? generateNewWall() : { left: 0, width: 0 },
+    )
+
+    const rows = Array.from({ length: fieldSize }, (_, i) => {
+      const row = document.createElement('button')
+      row.type = 'button'
+      row.className = 'row'
+      row.setAttribute('aria-label', `Стенка в строке ${i + 1}`)
+      row.append(document.createElement('span'))
+      row.firstChild.className = 'wall'
+      row.addEventListener('click', () => toggleWall(i))
+      maze.append(row)
+      return row
+    })
+
+    const render = () => {
+      rows.forEach((row, i) => {
+        const wall = walls[i]
+        row.setAttribute('aria-pressed', wall.width > 0)
+        row.firstChild.style.width = `${parrotsToPixels(wall.width)}px`
+        row.firstChild.style.left = `${parrotsToPixels(wall.left)}px`
+      })
+    }
+
+    const toggleWall = (mazeRow) => {
+      walls = walls.map((wall, i) => {
+        if (i !== mazeRow) {
+          return wall
+        }
+
+        return wall.width === 0 ? generateNewWall() : { left: 0, width: 0 }
+      })
+      render()
+    }
+
+    const getBall = () => {
+      const start = { x: 0, y: 0 }
+      const end = { x: 0, y: fieldSize + 1 }
+
+      const path = generatePathAroundWalls(walls, start, end)
+      dog.animate(generateKeyframes(path), {
+        duration: 3000,
+        easing: 'linear',
+        fill: 'forwards',
+      })
+    }
+
+    // Пересчитывает попугая под ширину контейнера
+    const resize = () => {
+      const available = Math.floor((game.clientWidth - 2) / fieldSize)
+      pixelsInParrot = Math.min(20, available)
+      game.style.setProperty('--parrot', `${pixelsInParrot}px`)
+      dog.getAnimations().forEach((animation) => animation.cancel())
+      render()
+    }
+
+    fetchButton.addEventListener('click', getBall)
+    window.addEventListener('resize', resize)
+    resize()
+  </script>
+</body>
+</html>

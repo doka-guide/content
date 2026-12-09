@@ -15,7 +15,7 @@ tags:
 
 ## Кратко
 
-Микросервис — это отдельное приложение, как правило, очень небольшое, которое поддерживает ограниченную функциональность. С помощью программного интерфейса ([API](/tools/api/)) такое приложение встраивается практически в любой продукт и может работать в составе разных продуктов одновременно. Микросервисы часто противопоставляют монолитам, крупным приложениям, которые полностью реализуют большой набор функций. Особенностью монолитов является глубокое зацепление разных частей приложения и, как следствие, худшие характеристики масштабируемости в сравнении с микросервисами.
+Микросервис — это отдельное приложение, как правило, очень небольшое, которое поддерживает ограниченную функциональность. С помощью программного интерфейса ([API](/tools/api/)) такое приложение встраивается практически в любой продукт и может работать в составе разных продуктов одновременно. Микросервисы часто противопоставляют монолитам, крупным приложениям, которые полностью реализуют большой набор функций. Особенность монолитов — глубокое зацепление разных частей приложения и, как следствие, худшие характеристики масштабируемости в сравнении с микросервисами.
 
 Например, приложение, которое рассылает письма по списку адресов электронной почты, или приложение, которое проводит аутентификацию пользователей, или приложение, которое отслеживает активность пользователей в сервисе, — отличные кандидаты, чтобы стать микросервисами. Можно повторять разработку похожего набора функций для нового продукта, а можно реализовать и отладить микросервис или несколько микросервисов, которые будут работать корректно для любого приложения.
 
@@ -38,11 +38,11 @@ tags:
 Плюсы микросервисов:
 
 - Можно использовать тот стек технологий, который больше всего подходит для решения поставленной задачи.
-- Проще и дешевле разрабатывать набор микросервисов, в сравнении с разработкой большого приложения.
+- Проще и дешевле разрабатывать набор микросервисов в сравнении с разработкой большого приложения.
 - Поддерживать микросервисы намного проще и дешевле, чем поддерживать большое приложение.
 - Не приходится каждый раз отлаживать работу для новых продуктов.
 - Легко масштабировать приложение, построенное как совокупность микросервисов.
-- Есть возможность использовать разные подходы к тестированию и доработки каждого микросервиса.
+- Есть возможность использовать разные подходы к тестированию и доработке каждого микросервиса.
 
 Минусы микросервисов:
 
@@ -53,14 +53,14 @@ tags:
 - Сложно поддерживать и тестировать большое количество микросервисов.
 - Разрабатывать большое количество микросервисов иногда дороже разработки монолита.
 
-Чтобы посмотреть на минусы через призму оптимизма, прочитайте истории от гигантов рынка — все они используют микросервисы: «[Adopting Microservices at Netflix: Lessons for Architectural Design](https://www.nginx.com/blog/microservices-at-netflix-architectural-best-practices/)», «[Amazon Architecture](http://highscalability.com/amazon-architecture)», «[Service-Oriented Architecture: Scaling the Uber Engineering Codebase As We Grow](https://eng.uber.com/service-oriented-architecture/)», [«Building Products at SoundCloud—Part II: Breaking the Monolith](https://developers.soundcloud.com/blog/building-products-at-soundcloud-part-2-breaking-the-monolith)».
+Чтобы посмотреть на минусы через призму оптимизма, прочитайте истории от гигантов рынка — все они используют микросервисы: «[Adopting Microservices at Netflix: Lessons for Architectural Design](https://www.f5.com/company/blog/nginx/microservices-at-netflix-architectural-best-practices)», «[Amazon Architecture](http://highscalability.com/amazon-architecture)», «[Service-Oriented Architecture: Scaling the Uber Engineering Codebase As We Grow](https://www.uber.com/blog/service-oriented-architecture/)», «[Building Products at SoundCloud—Part II: Breaking the Monolith](https://developers.soundcloud.com/blog/building-products-at-soundcloud-part-2-breaking-the-monolith)».
 
 Чтобы автоматизировать часть задач и избежать проблем, связанных с недостатками использования микросервисов, используют современные инструменты CI/CD. Наиболее популярные решения:
 
-- Для разработки: [GitLab CI](https://docs.gitlab.com/ee/ci/), [TeamCity](https://www.jetbrains.com/teamcity/), [Jenkins](https://www.jenkins.io), [Github Actions](https://github.com/features/actions), [Circle CI](https://circleci.com/), [Docker](https://www.docker.com).
-- Для оркестрации: [Nomad](https://www.hashicorp.com/products/nomad), [Apache Mesos](https://mesos.apache.org), [Kubernetes](https://kubernetes.io), [Docker Swarm](https://docs.docker.com/engine/swarm/).
+- Для разработки: [GitLab CI](https://docs.gitlab.com/ci/), [TeamCity](https://www.jetbrains.com/teamcity/), [Jenkins](https://www.jenkins.io), [GitHub Actions](https://github.com/features/actions), [CircleCI](https://circleci.com/), [Docker](https://www.docker.com).
+- Для оркестрации: [Nomad](https://www.hashicorp.com/products/nomad), [Kubernetes](https://kubernetes.io), [Docker Swarm](https://docs.docker.com/engine/swarm/).
 - Для обнаружения активных сервисов: [Consul](https://www.consul.io), [Eureka](https://cloud.spring.io/spring-cloud-netflix/reference/html/), [Apache Zookeeper](https://zookeeper.apache.org).
-- Для мониторинга: [Zabbix](https://www.zabbix.com), [ELK](https://www.elastic.co/what-is/elk-stack), [TICK](https://www.tickspot.com), [Prometheus](https://prometheus.io), [Grafana](https://grafana.com), [Graphite](https://graphiteapp.org).
+- Для мониторинга: [Zabbix](https://www.zabbix.com), [ELK](https://www.elastic.co/what-is/elk-stack), [TICK](https://www.influxdata.com/time-series-platform/), [Prometheus](https://prometheus.io), [Grafana](https://grafana.com), [Graphite](https://graphiteapp.org).
 - Для организации очередей: [RabbitMQ](https://www.rabbitmq.com), [Apache Kafka](https://kafka.apache.org), [ActiveMQ](https://activemq.apache.org).
 
 <aside>
@@ -73,7 +73,7 @@ tags:
 
 **Нужно держать высокую нагрузку**. Проблемы пикового трафика легко решаются с помощью микросервисов, существуют готовые решения и облачные сервисы, которые обеспечивают автомасштабирование приложения. Сервисы добавляют ресурсы нагруженным микросервисам или создают копии.
 
-**Выросла команда разработки**. Команда уже больше 10-15 человек и постоянно растёт, новичков становится сложнее погружать во все тонкости разработки. Микросервисы могут упростить командную работу и привести к единому набору стандартов разработки.
+**Выросла команда разработки**. Команда уже больше 10–15 человек и постоянно растёт, новичков становится сложнее погружать во все тонкости разработки. Микросервисы могут упростить командную работу и привести к единому набору стандартов разработки.
 
 **В приложении появилось много модулей**. Модулей уже несколько десятков, они достаточно автономны, перевод их в микросервисы позволит легче масштабировать приложение в будущем или переиспользовать при разработке новых продуктов.
 
@@ -87,11 +87,11 @@ tags:
 
 ## Как начать
 
-Написать свой микросервис не сложно. Общение микросервиса с внешним миром часто реализуется через протокол HTTP или RPC. Работа любого микросервиса сосредоточена вокруг одной доменной области. Например, нужно авторизовать пользователя или обработать оплату заказа в интернет-магазине.
+Написать свой микросервис несложно. Общение микросервиса с внешним миром часто реализуется через протокол HTTP или RPC. Работа любого микросервиса сосредоточена вокруг одной доменной области. Например, нужно авторизовать пользователя или обработать оплату заказа в интернет-магазине.
 
-Напишем свой микросервис по оптимизации степени сжатия, формата и размера картинок. Пользователь будет закачивать картинку, микросервис будет обрабатывать её с помощью библиотеки, которая работает под капотом известного сервиса [Squoosh](https://squoosh.app/), и встраивать обработанную картинку на сайт.
+Напишем свой микросервис по оптимизации степени сжатия, формата и размера картинок. Пользователь будет закачивать картинку, микросервис будет обрабатывать её с помощью библиотеки, которая работает под капотом известного сервиса [Squoosh](https://squoosh.app/), и встраивать обработанную картинку на сайт. Учтите, что эту библиотеку больше не развивают, и официально она поддерживает только Node.js до 16-й версии.
 
-Создадим проект, установим необходимые библиотеки [libSquoosh](https://github.com/GoogleChromeLabs/squoosh/tree/dev/libsquoosh) и [busboy](https://github.com/mscdex/busboy) и создадим два файла _image.js_ и _micro.js_:
+Создадим проект, установим необходимые библиотеки [libSquoosh](https://www.npmjs.com/package/@squoosh/lib) и [busboy](https://github.com/mscdex/busboy) и создадим два файла _image.js_ и _micro.js_:
 
 ```bash
 npm init -y
@@ -141,7 +141,7 @@ export async function saveImage(unprocessedImagePath, processedImagePath, preOpt
 import http from 'http'
 import path from 'path'
 import fs from 'fs'
-import Busboy from 'busboy'
+import busboy from 'busboy'
 
 import { saveImage } from './image.js'
 
@@ -156,28 +156,34 @@ const encodeOptions = {
   mozjpeg: {}
 }
 
+async function processFile(fieldName, file, fileName) {
+  console.log(`Для загрузки файла ${fileName} используется поле ${fieldName}`)
+  const fName = fileName.split('.')[0]
+  const saveTempTo = path.join(process.cwd(), path.basename(fileName))
+  const saveResultTo = path.join(process.cwd(), path.basename(`${fName}.jpg`))
+  await new Promise((resolve, reject) => {
+    const stream = file.pipe(fs.createWriteStream(saveTempTo))
+    stream.on('finish', resolve)
+    stream.on('error', reject)
+  })
+  await saveImage(saveTempTo, saveResultTo, preprocessOptions, encodeOptions)
+}
+
 http.createServer(function(req, res) {
   if (req.method === 'POST') {
-    const busboy = new Busboy({ headers: req.headers })
+    const bb = busboy({ headers: req.headers })
+    const tasks = []
 
-    busboy.on('file', async function(fieldName, file, fileName) {
-      console.log(`Для загрузки файла ${fileName} используется поле ${fieldName}`)
-      const fName = fileName.split('.')[0]
-      const saveTempTo = path.join(process.cwd(), path.basename(fileName))
-      const saveResultTo = path.join(process.cwd(), path.basename(`${fName}.jpg`))
-      await new Promise((resolve, reject) => {
-        const stream = file.pipe(fs.createWriteStream(saveTempTo))
-        stream.on('finish', resolve)
-        stream.on('error', reject)
-      })
-      await saveImage(saveTempTo, saveResultTo, preprocessOptions, encodeOptions)
+    bb.on('file', function(fieldName, file, { filename: fileName }) {
+      tasks.push(processFile(fieldName, file, fileName))
     })
 
-    busboy.on('finish', function() {
+    bb.on('close', async function() {
+      await Promise.all(tasks)
       res.end('Картинка обработана!')
     })
 
-    return req.pipe(busboy)
+    return req.pipe(bb)
   } else if (req.method === 'GET') {
     const imageFileName = req.url.replace(/^\//, '')
     const data = fs.readFileSync(imageFileName)
@@ -210,4 +216,4 @@ curl -v -F upload=@path/to/image.png http://localhost:8000/
 
 Результат можно посмотреть в браузере, введя адрес _http://localhost:8000/image.jpg_, поскольку картинка сохраняется в ту же директорию, где находится микросервис. Имя файла картинки сохраняется, меняется только расширение на _.jpg_.
 
-Применение набора подобных микросервисов может положительно сказаться на масштабируемости всего приложения или сервиса. Поддерживать и развивать микросервисы проще, можно применять разные архитектурные решения и наиболее подходящий стек технологий, для оптимального решения.
+Применение набора подобных микросервисов может положительно сказаться на масштабируемости всего приложения или сервиса. Поддерживать и развивать микросервисы проще, можно применять разные архитектурные решения и наиболее подходящий стек технологий для оптимального решения.

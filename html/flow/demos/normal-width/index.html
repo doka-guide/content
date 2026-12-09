@@ -15,6 +15,7 @@
     }
 
     html {
+      color-scheme: dark;
       height: 100%;
     }
 
@@ -40,15 +41,15 @@
       width: 40%;
       margin: 0;
       padding: 35px 20px;
-      background-color: #FFFFFF;
-      color: #663613;
+      background-color: #18191C;
+      color: #FFFFFF;
     }
 
     .normal-flow-child + .normal-flow-child {
       margin-top: 2px;
     }
 
-    @media (max-width: 868px) {
+    @media (width <= 868px) {
       body {
         padding: 30px;
       }
@@ -63,10 +64,18 @@
       }
     }
 
-    @media (max-width: 480px) {
-      body,
-      .normal-flow-child {
+    @media (width <= 480px) {
+      body {
         padding: 20px;
+        font-size: 14px;
+      }
+
+      .normal-flow {
+        padding: 10px;
+      }
+
+      .normal-flow-child {
+        padding: 15px;
       }
     }
   </style>

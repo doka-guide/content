@@ -21,7 +21,7 @@ tags:
 
 <aside>
 
-⚠️ Функция `shape()` пока имеет ограниченную поддержку браузерами. Проверяйте актуальную поддержку на [Can I use](https://caniuse.com/wf-shape-function). Демки в этой статье используют [`@supports`](/css/supports/) для проверки поддержки.
+⚠️ Функция `shape()` работает во всех современных браузерах с февраля 2026 года: в Chrome с версии 135, в Safari с 18.4, в Firefox с 148. В более старых браузерах её нет, поэтому демки в этой статье проверяют поддержку через [`@supports`](/css/supports/).
 
 </aside>
 
@@ -53,7 +53,7 @@ tags:
 
 Координаты можно указывать в любых CSS-единицах: `px`, `%`, `em`, `rem`, `vw` и других.
 
-<iframe title="Все команды shape()" src="demos/commands-overview/" height="600"></iframe>
+<iframe title="Все команды shape()" src="demos/commands-overview/" height="620"></iframe>
 
 ### Команда `line`
 
@@ -112,7 +112,7 @@ tags:
 }
 ```
 
-<iframe title="Команда curve" src="demos/curve/" height="550"></iframe>
+<iframe title="Команда curve" src="demos/curve/" height="630"></iframe>
 
 ### Команда `arc`
 
@@ -145,7 +145,7 @@ tags:
 }
 ```
 
-<iframe title="Команда arc" src="demos/arc/" height="500"></iframe>
+<iframe title="Команда arc" src="demos/arc/" height="530"></iframe>
 
 ### Команда `smooth`
 
@@ -191,7 +191,7 @@ tags:
 }
 ```
 
-<iframe title="Относительные координаты" src="demos/relative/" height="320"></iframe>
+<iframe title="Относительные координаты" src="demos/relative/" height="340"></iframe>
 
 ## Как понять
 
@@ -275,7 +275,7 @@ tags:
 }
 ```
 
-<iframe title="Звезда" src="demos/star/" height="350"></iframe>
+<iframe title="Звезда" src="demos/star/" height="380"></iframe>
 
 ### Сердце
 
@@ -311,7 +311,7 @@ tags:
 }
 ```
 
-<iframe title="Волна" src="demos/wave/" height="650"></iframe>
+<iframe title="Волна" src="demos/wave/" height="680"></iframe>
 
 ## Подсказки
 
