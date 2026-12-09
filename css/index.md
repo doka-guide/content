@@ -240,6 +240,10 @@ groups:
       - word-spacing
       - word-wrap
       - writing-mode
+      - ruby-align
+      - ruby-position
+      - ruby-merge
+      - ruby-overhang
       - tab-size
   - name: 'Вариативные шрифты'
     items:
