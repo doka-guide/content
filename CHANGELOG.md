@@ -4,6 +4,10 @@
 
 ## Декабрь 2026
 
+- 9 декабря, [`ruby-align`](https://doka.guide/css/ruby-align/), DrakesWeb
+- 9 декабря, [`ruby-merge`](https://doka.guide/css/ruby-merge/), DrakesWeb
+- 9 декабря, [`ruby-overhang`](https://doka.guide/css/ruby-overhang/), DrakesWeb
+- 9 декабря, [`ruby-position`](https://doka.guide/css/ruby-position/), DrakesWeb
 - 9 декабря, [Web Application Firewall](https://doka.guide/tools/waf/), Disi
 - 8 декабря, [Препроцессоры и шаблонизаторы HTML](https://doka.guide/tools/html-preprocessors/), DrakesWeb
 - 8 декабря, [`scroll-timeline`](https://doka.guide/css/scroll-timeline/), DrakesWeb
