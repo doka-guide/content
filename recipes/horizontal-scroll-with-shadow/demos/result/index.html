@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Горизонтальный скролл с тенями — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+    }
+
+    .feed {
+      position: relative;
+      max-width: 600px;
+      overflow: hidden;
+    }
+
+    .feed__list {
+      display: flex;
+      gap: 25px;
+      padding-block-end: 25px;
+      overflow-x: scroll;
+      scroll-behavior: smooth;
+      scrollbar-color: #C56FFF transparent;
+      scrollbar-width: thin;
+    }
+
+    .feed__list::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .feed__list::-webkit-scrollbar-track {
+      background: #5F377D;
+      border-radius: 4px;
+    }
+
+    .feed__list::-webkit-scrollbar-thumb {
+      background: #C56FFF;
+      border-radius: 4px;
+    }
+
+    .feed__list::-webkit-scrollbar-thumb:hover {
+      background: #FFFFFF;
+    }
+
+    .feed__list div {
+      min-width: 200px;
+      height: 200px;
+      flex-shrink: 0;
+      background-color: #C56FFF;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .feed__shadow {
+      position: absolute;
+      top: 0;
+      width: 50px;
+      /* Тень по высоте карточек, полоса прокрутки остаётся открытой */
+      height: 200px;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .feed__shadow--left {
+      left: 0;
+      background: linear-gradient(to right, rgb(0 0 0 / 0.5), transparent);
+    }
+
+    .feed__shadow--right {
+      right: 0;
+      background: linear-gradient(to left, rgb(0 0 0 / 0.5), transparent);
+    }
+
+    .feed__shadow--hidden {
+      opacity: 0;
+    }
+
+    .feed__list div:nth-of-type(1) {
+      background-image: url(../images/dosvg.svg);
+    }
+
+    .feed__list div:nth-of-type(2) {
+      background-image: url(../images/dosvg-heart.svg);
+    }
+
+    .feed__list div:nth-of-type(3) {
+      background-image: url(../images/dosvg-look.svg);
+    }
+
+    .feed__list div:nth-of-type(4) {
+      background-image: url(../images/dosvg-paw.svg);
+    }
+
+    .feed__list div:nth-of-type(5) {
+      background-image: url(../images/dosvg-sleep.svg);
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="feed">
+    <div class="feed__list">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <div class="feed__shadow feed__shadow--left"></div>
+    <div class="feed__shadow feed__shadow--right"></div>
+  </div>
+
+  <script>
+    const container = document.querySelector('.feed__list')
+    const shadowLeft = document.querySelector('.feed__shadow--left')
+    const shadowRight = document.querySelector('.feed__shadow--right')
+
+    function updateShadows() {
+      const scrollLeft = container.scrollLeft
+      const maxScrollLeft = container.scrollWidth - container.clientWidth
+
+      // Запас в 10px: у края тень уже не нужна
+      shadowLeft.classList.toggle('feed__shadow--hidden', scrollLeft <= 10)
+      shadowRight.classList.toggle('feed__shadow--hidden', scrollLeft >= maxScrollLeft - 10)
+    }
+
+    container.addEventListener('scroll', updateShadows)
+    window.addEventListener('resize', updateShadows)
+
+    // Проверяем положение сразу после загрузки
+    updateShadows()
+  </script>
+</body>
+</html>
