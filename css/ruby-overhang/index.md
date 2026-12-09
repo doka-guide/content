@@ -53,7 +53,7 @@ tags:
 
 </aside>
 
-<iframe title="Пример работы ruby-overhang" src="demos/basic/" height="180"></iframe>
+<iframe title="Пример работы ruby-overhang" src="demos/basic/" height="220"></iframe>
 
 Во втором абзаце аннотация не заходит на соседние знаки, поэтому браузер раздвигает строку.
 

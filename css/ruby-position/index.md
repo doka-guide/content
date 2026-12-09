@@ -57,7 +57,7 @@ ruby {
 }
 ```
 
-<iframe title="Аннотация под базовым текстом с ruby-position: under" src="demos/basic/" height="200"></iframe>
+<iframe title="Аннотация под базовым текстом с ruby-position: under" src="demos/basic/" height="270"></iframe>
 
 ## Как пишется
 
@@ -88,7 +88,7 @@ ruby {
 
 В интерактивной демке выберите значение для каждой группы иероглифов.
 
-<iframe title="Интерактивная демка по ruby-position" src="demos/practice/" height="260"></iframe>
+<iframe title="Интерактивная демка по ruby-position" src="demos/practice/" height="300"></iframe>
 
 ## Подсказки
 

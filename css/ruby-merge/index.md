@@ -44,7 +44,7 @@ ruby {
 }
 ```
 
-<iframe title="Объединение аннотаций с помощью ruby-merge: merge" src="demos/basic/" height="150"></iframe>
+<iframe title="Объединение аннотаций с помощью ruby-merge: merge" src="demos/basic/" height="180"></iframe>
 
 С поддержкой свойства браузер склеит `む` и `じょう` в одну аннотацию `むじょう` над обоими иероглифами.
 

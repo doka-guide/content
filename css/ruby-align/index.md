@@ -51,7 +51,7 @@ ruby {
 }
 ```
 
-<iframe title="Выравнивание аннотаций ruby-align" src="demos/basic/" height="200"></iframe>
+<iframe title="Выравнивание аннотаций ruby-align" src="demos/basic/" height="270"></iframe>
 
 Аннотации здесь шире иероглифов, поэтому `center` ставит по центру базовый текст, а не аннотацию.
 
@@ -76,7 +76,7 @@ ruby {
 
 При `space-between` и `space-around` иероглифы и кану браузер раздвигает между любыми знаками. Аннотацию на латинице или кириллице он раздвигает только по пробелам между словами, а одно слово ставит по центру. Это видно в демке: переключите значения у каждой группы иероглифов.
 
-<iframe title="Интерактивная демка по ruby-align" src="demos/practice/" height="250"></iframe>
+<iframe title="Интерактивная демка по ruby-align" src="demos/practice/" height="300"></iframe>
 
 ## Подсказки
 
