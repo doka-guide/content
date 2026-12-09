@@ -103,15 +103,15 @@
   <div class="container">
     <button class="button" aria-expanded="false" aria-controls="list">Меню</button>
 
-    <ul class="menu" id="list" aria-hidden="true">
+    <ul class="menu" id="list" inert>
       <li class="menu-item">
-        <a href="#" class="menu-link" tabindex="-1">Винни-Пух</a>
+        <a href="#" class="menu-link">Винни-Пух</a>
       </li>
       <li class="menu-item">
-        <a href="#" class="menu-link" tabindex="-1">Тигра</a>
+        <a href="#" class="menu-link">Тигра</a>
       </li>
       <li class="menu-item">
-        <a href="#" class="menu-link" tabindex="-1">Пятачок</a>
+        <a href="#" class="menu-link">Пятачок</a>
       </li>
     </ul>
   </div>
@@ -119,20 +119,13 @@
   <script>
     const button = document.querySelector('.button')
     const menu = document.querySelector('.menu')
-    const menuLinks = document.querySelectorAll('.menu-link')
 
-    button.addEventListener('click', (e) => {
+    button.addEventListener('click', () => {
       button.classList.toggle('active')
+      const isOpen = button.classList.contains('active')
 
-      if (button.classList.contains('active')) {
-        button.setAttribute('aria-expanded', 'true')
-        menu.setAttribute('aria-hidden', 'false')
-        menuLinks.forEach(link => link.setAttribute('tabindex', '0'))
-      } else {
-        button.setAttribute('aria-expanded', 'false')
-        menu.setAttribute('aria-hidden', 'true')
-        menuLinks.forEach(link => link.setAttribute('tabindex', '-1'))
-      }
+      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+      menu.inert = !isOpen
     })
   </script>
 </body>

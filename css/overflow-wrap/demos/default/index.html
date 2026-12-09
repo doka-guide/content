@@ -10,7 +10,7 @@
   <style>
     body {
       margin: 0;
-      padding: 5%;
+      padding: 30px;
       background-color: #18191c;
       color: #ffffff;
       font-size: 24px;
@@ -18,10 +18,22 @@
     }
 
     p {
+      margin: 0;
       max-width: 180px;
       padding: 5px;
       outline: 1px solid #1a5ad7;
       overflow-wrap: normal;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+        font-size: 16px;
+      }
+
+      p {
+        max-width: 120px;
+      }
     }
   </style>
 </head>

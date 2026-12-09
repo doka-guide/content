@@ -1,6 +1,10 @@
 ---
 title: "`overflow-wrap`"
 description: "Говорим браузеру, как поступать со словами, которые не поместились в контейнер."
+baseline:
+  - group: overflow-wrap
+    features:
+      - css.properties.overflow-wrap
 authors:
   - solarrust
 editors:
@@ -35,7 +39,7 @@ p {
 }
 ```
 
-<iframe title="Очень длинное слово" src="demos/default/" height="100"></iframe>
+<iframe title="Очень длинное слово" src="demos/default/" height="270"></iframe>
 
 ## Как пишется
 

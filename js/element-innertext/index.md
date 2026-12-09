@@ -1,6 +1,10 @@
 ---
 title: "`.innerText`"
 description: "Читаем весь текст во вложенных элементах или записываем свой."
+baseline:
+  - group: dom
+    features:
+      - api.HTMLElement.innerText
 authors:
   - windrushfarer
 related:
@@ -39,7 +43,7 @@ console.log(button)
 // <button type="submit" id="submit">Done</button>
 ```
 
-<iframe title="Как работает свойство" src="demos/index/" height="800"></iframe>
+<iframe title="Как работает свойство" src="demos/index/" height="930"></iframe>
 
 ## Как понять
 

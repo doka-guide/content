@@ -1,6 +1,10 @@
 ---
 title: "`.length`"
 description: "Свойство возвращает количество символов в строке."
+baseline:
+  - group: strings
+    features:
+      - javascript.builtins.String.length
 authors:
   - nlopin
 related:
@@ -20,7 +24,8 @@ tags:
 ## Пример
 
 ```js
-const phrase = 'Съешь ещё этих мягких французских булок, да выпей же чаю'
+const phrase =
+  'Съешь ещё этих мягких французских булок, да выпей же чаю'
 console.log(phrase.length)
 // 56
 

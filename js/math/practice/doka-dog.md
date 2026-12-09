@@ -6,8 +6,8 @@
 
 Для таких случаев и нужен парсинг. Он бывает двух видов — [`parseFloat()`](/js/parsefloat/) и [`parseInt()`](/js/parseint/). В зависимости от используемой функции будет или целочисленный результат, или дробное число. Если парсинг не удался, то результатом будет [`NaN`](/js/number/#specialnye-znacheniya).
 
-<iframe title="Math в работе parseInt, parseFloat" src="../demos/vindi-r-YMewgy/" height="80"></iframe>
+<iframe title="Math в работе parseInt, parseFloat" src="../demos/vindi-r-YMewgy/" height="320"></iframe>
 
 🛠 Константы и математические функции чаще всего используются в рисовании или расчётах.
 
-<iframe title="Math в работе функции" src="../demos/vindi-r-OGQNgz/" height="200"></iframe>
+<iframe title="Math в работе функции" src="../demos/vindi-r-OGQNgz/" height="380"></iframe>

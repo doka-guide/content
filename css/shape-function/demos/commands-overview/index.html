@@ -4,6 +4,9 @@
   <title>Команды shape() — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -27,9 +30,9 @@
 
     .title {
       color: #ffffff;
-      font-family: system-ui, sans-serif;
+      font-family: "Roboto", sans-serif;
       font-size: clamp(20px, 5vw, 28px);
-      font-weight: bold;
+      font-weight: 500;
       margin-bottom: 30px;
       text-align: center;
     }
@@ -42,13 +45,13 @@
       width: 100%;
     }
 
-    @media (min-width: 400px) {
+    @media (width >= 400px) {
       .commands-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (min-width: 768px) {
+    @media (width >= 768px) {
       .commands-grid {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -68,7 +71,7 @@
     .command-name {
       font-family: monospace;
       font-size: clamp(14px, 3vw, 16px);
-      font-weight: bold;
+      font-weight: 500;
       text-align: center;
     }
 
@@ -88,7 +91,7 @@
     }
 
     .command-description {
-      font-family: system-ui, sans-serif;
+      font-family: "Roboto", sans-serif;
       font-size: clamp(14px, 2.5vw, 16px);
       color: #888;
       text-align: center;
@@ -103,6 +106,30 @@
     .smooth .command-name { color: #f5576c; }
     .from .command-name { color: #ffd200; }
     .by .command-name { color: #00c9ff; }
+    @media (width <= 480px) {
+      .title {
+        margin-bottom: 16px;
+      }
+
+      .commands-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .command-card {
+        min-height: 0;
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .command-visual {
+        min-height: 0;
+      }
+
+      .command-visual svg {
+        max-width: 64px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -202,7 +229,7 @@
         <svg viewBox="0 0 120 80">
           <circle cx="60" cy="40" r="12" fill="none" stroke="#ffd200" stroke-width="3"/>
           <circle cx="60" cy="40" r="4" fill="#ffd200"/>
-          <text x="60" y="65" text-anchor="middle" fill="#ffd200" font-family="system-ui" font-size="11" font-weight="bold">START</text>
+          <text x="60" y="65" text-anchor="middle" fill="#ffd200" font-family="Roboto, sans-serif" font-size="11" font-weight="500">START</text>
         </svg>
       </div>
       <div class="command-description">Начальная точка</div>

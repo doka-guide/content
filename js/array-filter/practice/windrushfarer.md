@@ -11,8 +11,8 @@ const result = nums.filter(num => num >= 5).map(...).reduce(...)
 ```js
 const num = 3
 
-const elements = [0, "", "one", "two", num === 3 && "three", null].filter(
-  Boolean
-)
+const elements = [
+  0, "", "one", "two", num === 3 && "three", null
+].filter(Boolean)
 ```
 Результат — `['one', 'two', 'three']`.

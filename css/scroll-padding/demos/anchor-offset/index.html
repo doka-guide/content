@@ -6,31 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
     html {
+      color-scheme: dark;
       scroll-padding-top: 100px;
     }
 
     body {
       margin: 0;
+      padding: 0 30px;
       font-size: 22px;
       line-height: 1.4;
-      font-family: Roboto, sans-serif;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
     }
 
-    code {
-      display: block;
-      white-space: pre-wrap;
-      font-family: Roboto Mono, monospace;
+    a {
+      color: #2E9AFF;
     }
 
     .anchor, .rest {
       margin-top: 100vh;
     }
 
-    @media (max-width: 375px) {
+    @media (width <= 375px) {
       body {
         font-size: 16px;
       }

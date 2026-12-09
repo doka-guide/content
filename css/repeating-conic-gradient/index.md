@@ -66,8 +66,8 @@ body {
   background-image:
     repeating-conic-gradient(
       from 45deg,
-      #000 0% 25%,
-      #eee 0% 50%
+      #18191C 0% 25%,
+      #2E9AFF 0% 50%
     );
 }
 ```

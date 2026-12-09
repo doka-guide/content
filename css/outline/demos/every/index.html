@@ -3,30 +3,44 @@
 <head>
   <title>Разные виды обводок — outline — Дока</title>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
     body {
-      margin: 25px;
+      min-height: 100vh;
+      padding: 50px;
       display: flex;
+      align-items: center;
+      align-content: center;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
+      gap: 50px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
     }
 
     .block {
       width: 20%;
-      margin: 25px;
       padding: 10px;
-      font-family: monospace;
       font-size: 2rem;
-      border: 1px solid #49a16c;
+      border: 1px solid rgb(255 255 255 / 0.5);
       text-align: center;
 
-      outline: 10px solid #1a5ad7;
+      outline: 10px solid #2E9AFF;
       outline-offset: 5px;
-    }
-
-    .block + .block {
-      margin-top: 50px;
     }
 
     .none { outline-style: none }
@@ -38,6 +52,17 @@
     .ridge { outline-style: ridge }
     .inset { outline-style: inset }
     .outset { outline-style: outset }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .block {
+        width: calc(50% - 25px);
+        font-size: 1.25rem;
+      }
+    }
   </style>
 </head>
 <body>
