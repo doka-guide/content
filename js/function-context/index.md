@@ -1,8 +1,9 @@
 ---
-title: "`this`: контекст выполнения функций"
-description: "Про контекст и `this` часто спрашивают на собеседованиях. Ответим подробно и разберёмся в нюансах."
+title: "В поисках `this`"
+description: "Чтобы узнать, чему равен `this`, проверьте, какая функция и как вызывается"
 authors:
   - bespoyasov
+  - gvozdenkov
 editors:
   - tachisis
 contributors:
@@ -27,453 +28,312 @@ tags:
 
 ## Кратко
 
-Грубо говоря, `this` — это ссылка на некий объект, к свойствам которого можно получить доступ внутри вызова функции. Этот `this` — и есть _контекст выполнения_.
-
-Но чтобы лучше понять, что такое `this` и контекст выполнения в JavaScript, нам потребуется зайти издалека.
-
-Сперва вспомним, как мы в принципе можем выполнить какую-то инструкцию в коде.
-
-Выполнить что-то в JS можно 4 способами:
-
-- вызвав функцию;
-- вызвав метод объекта;
-- использовав функцию-конструктор;
-- непрямым вызовом функции.
-
-## Функция
-
-Первый и самый простой способ выполнить что-то — вызвать функцию.
-
-```js
-function hello(whom) {
-  console.log(`Hello, ${whom}!`)
-}
-
-hello('World')
-// Hello, World!
-```
-
-Чтобы выполнить функцию, мы используем выражение `hello` и скобки с аргументами.
-
-Когда мы вызываем _функцию_, значением `this` может быть лишь _глобальный объект_ или [`undefined`](/js/undefined/) при использовании [`'use strict'`](/js/use-strict/).
-
-### Глобальный объект
-
-_Глобальный объект_ — это, так скажем, корневой объект в программе.
-
-Если мы запускаем JS-код в браузере, то глобальным объектом будет `window`. Если мы запускаем код в Node-окружении, то `global`.
-
-### Строгий режим
-
-Можно сказать, что [_строгий режим_](/js/use-strict/) — неказистый способ борьбы с легаси.
-
-Включается строгий режим с помощью директивы `'use strict'` в начале блока, который должен выполняться в строгом режиме:
-
-```js
-function nonStrict() {
-  // Будет выполняться в нестрогом режиме
-}
-
-function strict() {
-  'use strict'
-  // Будет выполняться в строгом режиме
-}
-```
-
-Также можно настроить строгий режим для всего файла, если указать `'use strict'` в начале.
-
-### Значение `this`
-
-Вернёмся к `this`. В нестрогом режиме при выполнении в браузере `this` при вызове функции будет равен `window`:
-
-```js
-function whatsThis() {
-  console.log(this === window)
-}
-
-whatsThis()
-// true
-```
-
-То же — если функция объявлена внутри функции:
-
-```js
-function whatsThis() {
-  function whatInside() {
-    console.log(this === window)
-  }
-
-  whatInside()
-}
-
-whatsThis()
-// true
-```
-
-И то же — если функция будет анонимной и, например, вызвана немедленно:
-
-```js
-;(function () {
-  console.log(this === window)
-})()
-// true
-```
-
-В приведённом выше примере вы можете заметить `;` перед анонимной функцией. Дело в том, что существующий механизм автоподстановки точек с запятой (ASI) срабатывает лишь в [определённых случаях](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#automatic_semicolon_insertion), в то время как строка, начинающаяся с `(`, не входит в перечень этих случаев. Поэтому опытные разработчики зачастую добавляют `;` в тех случаях, когда их код может быть скопирован и добавлен в существующий.
-
-В строгом режиме — значение будет равно `undefined`:
+`this` — ключевое слово. Его значение зависит от того, какая это функция и как её вызвали:
 
 ```js
 'use strict'
 
-function whatsThis() {
-  console.log(this === undefined)
+function whoAmI() {
+  console.log(this)
 }
 
-whatsThis()
-// true
+const user = { name: 'User', whoAmI }
+
+user.whoAmI() // объект user
+whoAmI() // undefined
 ```
 
-## Метод объекта
+Можно думать о `this` как о скрытом параметре обычной функции: его значение задаётся в момент вызова. У стрелочных функций своего `this` нет, они берут его из окружения, где их создали.
 
-Если функция хранится в объекте — это _метод этого объекта_.
+## Алгоритм нахождения `this`
+
+<aside>
+
+☝️ Все примеры ниже — для [строгого режима](/js/use-strict/). В нестрогом режиме значение `this` местами будет отличаться. В модулях строгий режим включён автоматически.
+
+</aside>
+
+### `this` в глобальном окружении
+
+Самый простой случай — `this` вне функции, на верхнем уровне кода:
 
 ```js
-const user = {
-  name: 'Alex',
-  greet() {
-    console.log('Hello, my name is Alex')
+'use strict'
+
+console.log('This is:', this)
+```
+
+![Блок-схема: если код запущен как модуль, this равен undefined. Если нет, а среда выполнения не меняет this, он равен глобальному объекту, в браузере это window. Если меняет, this равен значению от среды, в Node.js это module.exports](images/global-this.png)
+
+В этом случае алгоритм нахождения `this` такой. Код запускается в режиме `script` или `module`?
+
+- если `module`, то `this` равен `undefined`;
+- если `script`, `this` ссылается на глобальный объект, но среда выполнения может это изменить:
+  - в браузере `this` ссылается на глобальный объект `window`;
+  - в Node.js модуль CommonJS выполняется внутри функции-обёртки, поэтому `this` ссылается на `module.exports`. Пока модуль ничего не экспортировал, это пустой объект `{}`.
+
+<aside>
+
+☝️ На практике этот случай почти не встречается, но о нём спрашивают на собеседованиях.
+
+</aside>
+
+### `this` в стрелочных функциях
+
+Если `this` внутри [стрелочной функции](/js/arrow-function/), смотрим, где эта функция определена. Поднимаемся в это окружение и начинаем алгоритм заново:
+
+![Блок-схема: если this вне функции, это глобальное окружение. Если внутри обычной функции, идём по алгоритму для обычных функций. Если внутри стрелочной, переходим в окружение, где она определена, и начинаем заново](images/arrow-this.png)
+
+```js
+'use strict'
+
+function logThis() {
+  var arrowFunc = () => console.log('this is:', this)
+  arrowFunc()
+}
+
+logThis() // this is: ?
+```
+
+Здесь `this` внутри стрелочной функции `arrowFunc`. Она определена внутри `logThis`, а это обычная функция. Значит, ищем `this` для `logThis`.
+
+### `this` в обычной функции
+
+Теперь нас интересует, как вызывается [обычная](/js/function/) функция `logThis`. Проверяем по порядку:
+
+1. Вызов с оператором `new`.
+1. Привязку через `bind()`.
+1. Вызов через `call()` или `apply()`.
+1. Вызов через точку.
+
+Первое совпадение и определяет `this`. Если ничего не совпало, `this` равен `undefined`.
+
+#### `this` и `new`
+
+Если функцию вызывают с оператором `new`, `this` ссылается на новый объект. Его прототип — `logThis.prototype`, поэтому консоль покажет `logThis {}`. Это верно и для функции, которую вернул `bind()`: `new` важнее привязки.
+
+```js
+'use strict'
+
+function logThis() {
+  var arrowFunc = () => console.log('this is:', this)
+  arrowFunc()
+}
+
+new logThis() // this is: logThis {}
+
+// И даже так, без скобочек.
+// `new` всё равно вызывает функцию
+new logThis // this is: logThis {}
+
+logThis() // this is: ?
+```
+
+#### `this` и `bind()`
+
+Метод [`bind(thisArg, ...args)`](/js/bind-call-apply/#bind) не вызывает функцию, а возвращает новую. У новой функции:
+
+- `this` закреплён за значением `thisArg`;
+- первые аргументы заранее равны `...args`;
+- `call()`, `apply()` и повторный `bind()` уже не меняют `this`. Изменить его может только `new`.
+
+```js
+'use strict'
+
+function logThis() {
+  var arrowFunc = () => console.log('this is:', this)
+  arrowFunc()
+}
+
+var thisArgUser = { name: 'User' }
+var thisArgAdmin = { name: 'Admin' }
+
+var logBind = logThis.bind(thisArgUser)
+logBind() // this is: { name: 'User' }
+
+// this уже закреплён первым bind, задать его другим нельзя
+logBind.call(thisArgAdmin) // this is: { name: 'User' }
+logBind.apply(thisArgAdmin) // this is: { name: 'User' }
+
+var secondLogBind = logBind.bind(thisArgAdmin)
+secondLogBind() // this is: { name: 'User' }
+```
+
+`bind()` запоминает ссылку на объект, а не его копию. Если поменять поля объекта, `this` увидит изменения. Если связать переменную с новым значением, `this` не изменится. Подробнее о ссылках — в статье [«Хранение по ссылке и по значению»](/js/ref-type-vs-value-type/).
+
+```js
+'use strict'
+
+function logThis() {
+  var arrowFunc = () => console.log('this is:', this)
+  arrowFunc()
+}
+
+var thisArgUser = { name: 'User' }
+
+var logBind = logThis.bind(thisArgUser)
+logBind() // this is: { name: 'User' }
+
+// Поменяли поле объекта, на который ссылается this
+thisArgUser.name = 'SuperUser'
+logBind() // this is: { name: 'SuperUser' }
+
+// Связали переменную с новым значением.
+// this по-прежнему ссылается на старый объект
+thisArgUser = 42
+logBind() // this is: { name: 'SuperUser' }
+```
+
+Ещё один хитрый пример на понимание `bind()` и `new`:
+
+```js
+function Point(x, y) {
+  this.x = x
+  this.y = y
+  console.log(this)
+}
+
+const superThis = { z: 3 }
+const YAxisPoint = Point.bind(superThis, 1)
+
+const a = new YAxisPoint(2) // Point { x: 1, y: 2 }
+```
+
+Идём по алгоритму:
+
+1. `this` внутри функции? Да, внутри `Point`.
+1. Это обычная функция? Да, не стрелочная.
+1. Функция вызывается с `new`? Да: `YAxisPoint` — это `Point` после `bind()`, и её вызывают с `new`.
+1. Значит, `this` ссылается на новый объект с прототипом `Point.prototype`. Привязка к `superThis` не действует, а аргумент `1` из `bind()` сохраняется: функция `Point` вызывается как `Point(1, 2)`. Присвоения `this.x` и `this.y` дают объект `Point { x: 1, y: 2 }`.
+
+#### `this` и `call()`, `apply()`
+
+Если функцию вызывают через [`call(thisArg, ...args)`](/js/bind-call-apply/#call) или [`apply(thisArg, argsArray)`](/js/bind-call-apply/#apply), `this` ссылается на значение `thisArg`.
+
+```js
+'use strict'
+
+function logThis() {
+  var arrowFunc = () => console.log('this is:', this)
+  arrowFunc()
+}
+
+var thisArg = { name: 'User' }
+logThis.call(thisArg) // this is: { name: 'User' }
+logThis.apply(thisArg) // this is: { name: 'User' }
+
+thisArg = 42
+logThis.call(thisArg) // this is: 42
+logThis.apply(thisArg) // this is: 42
+
+logThis() // this is: ?
+```
+
+Если функция вызывается без `call()` или `apply()`, идём дальше по алгоритму.
+
+#### `this` при вызове через точку
+
+Если функцию вызывают как метод, через точку, `this` ссылается на объект слева от точки. В `obj.logThis()` это `obj`. С квадратными скобками так же: в `obj['logThis']()` `this` тоже равен `obj`.
+
+Иначе `this` равен `undefined`.
+
+```js
+'use strict'
+
+function logThis() {
+  var arrowFunc = () => console.log('this is:', this)
+  arrowFunc()
+}
+
+var obj = {
+  name: 'User',
+  logThis,
+}
+
+obj.logThis()
+// this is: { name: 'User', logThis: [Function: logThis] }
+
+logThis() // this is: ?
+```
+
+Чтобы лучше прочувствовать разницу, вот немного другой пример:
+
+```js
+'use strict'
+
+function logThis() {
+  var arrowFunc = () => console.log('this is:', this)
+  arrowFunc()
+}
+
+var obj = {
+  name: 'User',
+  logThis,
+}
+
+// Сохранили функцию в переменную `log`, но не вызвали её
+var log = obj.logThis
+log() // this is: undefined
+
+// Ура, наконец-то!
+logThis() // this is: undefined
+```
+
+Функцию нужно именно **вызвать** через точку. Строка `var log = obj.logThis` только сохраняет функцию в переменную. Потом `log()` вызывает её без точки, без `call()`, `apply()`, `bind()` и `new`. Поэтому `this` равен `undefined`.
+
+Теперь `this` почти всегда легко найти. Осталось одно исключение — внешние API.
+
+## Внешние API
+
+Внешнее API может как угодно менять `this` в функции, которая передана в него как [колбэк](/js/async-in-js/#kolbeki). Но:
+
+1. Только если это обычная (не стрелочная) функция.
+1. `this` не установлен принудительно через `bind()`.
+
+Чтобы точно узнать, чему равен `this` в случае вызова внешнего API, нужно посмотреть документацию этого API.
+
+Пара популярных примеров внешнего API:
+
+### `addEventListener()`
+
+Метод описан в стандарте DOM. Он вызывает обработчик с `this`, равным элементу, на котором висит [слушатель события](/js/element-addeventlistener/).
+
+```js
+'use strict'
+
+function handleClick() {
+  console.log('this is:', this)
+}
+
+// this будет ссылаться на body — элемент,
+// на котором висит слушатель
+document.body.addEventListener('click', handleClick)
+
+// this будет { value: 42 },
+// потому что мы явно задали его через bind
+document.body.addEventListener(
+  'click',
+  handleClick.bind({ value: 42 })
+)
+```
+
+### `setTimeout()`
+
+Поведение [`setTimeout()`](/js/settimeout/) зависит от среды. В браузере это API из стандарта HTML, в Node.js — своё API ноды.
+
+```js
+'use strict'
+
+var obj = {
+  name: 'User',
+  logThis() {
+    console.log('this is:', this)
   },
 }
 
-user.greet()
-// Hello, my name is Alex
+setTimeout(obj.logThis, 1000)
 ```
 
-`user.greet()` — это метод объекта `user`.
+В браузере `this` будет ссылаться на глобальный объект `window`. Так задаёт стандарт HTML, строгий режим и модули на это не влияют. В Node.js `this` будет ссылаться на объект `Timeout` ноды.
 
-В этом случае значение `this` — этот объект.
-
-```js
-const user = {
-  name: 'Alex',
-  greet() {
-    console.log(`Hello, my name is ${this.name}`)
-  },
-}
-
-user.greet()
-// Hello, my name is Alex
-```
-
-Обратите внимание, что `this` определяется в момент вызова функции. Если записать метод объекта в переменную и вызвать её, значение `this` изменится.
-
-```js
-const user = {
-  name: 'Alex',
-  greet() {
-    console.log(`Hello, my name is ${this.name}`)
-  },
-}
-
-const greet = user.greet
-greet()
-// Hello, my name is
-```
-
-При вызове через точку `user.greet()` значение `this` равняется объекту до точки (`user`). Без этого объекта `this` равняется глобальному объекту (в обычном режиме). В [строгом режиме](/js/use-strict/) `this` будет undefined, и при попытке обратиться к его свойству возникнет ошибка «Cannot read properties of undefined».
-
-Чтобы такого не происходило, следует использовать [`bind()`](/js/bind-call-apply/#bind), о котором мы поговорим чуть позже.
-
-## Вызов конструктора
-
-_Конструктор_ — это функция, которую мы используем, чтобы создавать однотипные объекты. Такие функции похожи на печатный станок, который создаёт детали LEGO. Однотипные объекты — детальки, а конструктор — станок. Он как бы конструирует эти объекты, отсюда название.
-
-По соглашениям конструкторы вызывают с помощью ключевого слова `new`, а также называют с большой буквы, причём обычно не глаголом, а существительным. Существительное — это та сущность, которую создаёт конструктор.
-
-Например, если конструктор будет создавать объекты пользователей, мы можем назвать его `User`, а использовать вот так:
-
-```js
-function User() {
-  this.name = 'Alex'
-}
-
-const firstUser = new User()
-firstUser.name === 'Alex'
-// true
-```
-
-При вызове _конструктора_ `this` равен свежесозданному объекту.
-
-В примере с `User` значением `this` будет объект, который конструктор создаёт:
-
-```js
-function User() {
-  console.log(this instanceof User)
-  // true
-  this.name = 'Alex'
-}
-
-const firstUser = new User()
-firstUser instanceof User
-// true
-```
-
-На самом деле, многое происходит «за кулисами»:
-
-- При вызове сперва создаётся новый пустой объект, и он присваивается `this`.
-- Выполняется код функции. (Обычно он модифицирует `this`, добавляет туда новые свойства.)
-- Возвращается значение `this`.
-
-Если расписать все неявные шаги, то:
-
-```js
-function User() {
-  // Происходит неявно:
-  // this = {};
-
-  this.name = 'Alex'
-
-  // Происходит неявно:
-  // return this;
-}
-```
-
-То же происходит и в ES6-классах, узнать о них больше можно в [статье про объектно-ориентированное программирование](/tools/oop/).
-
-```js
-class User {
-  constructor() {
-    this.name = 'Alex'
-  }
-
-  greet() {
-    /*...*/
-  }
-}
-
-const firstUser = new User()
-```
-
-#### Как не забыть о `new`
-
-При работе с _функциями-конструкторами_ легко забыть о `new` и вызвать их неправильно:
-
-```js
-const firstUser = new User() // ✅
-const secondUser = User() // ❌
-```
-
-Хотя на первый взгляд разницы нет, и работает будто бы правильно. Но на деле разница есть:
-
-```js
-console.log(firstUser)
-// User { name: 'Alex' }
-
-console.log(secondUser)
-// undefined
-```
-
-Чтобы не попадаться в такую ловушку, в конструкторе можно прописать проверку на то, что новый объект создан:
-
-```js
-function User() {
-  if (!(this instanceof User)) {
-    throw Error('Error: Incorrect invocation!')
-  }
-
-  this.name = 'Alex'
-}
-
-// или
-
-function User() {
-  if (!new.target) {
-    throw Error('Error: Incorrect invocation!')
-  }
-
-  this.name = 'Alex'
-}
-
-const secondUser = User()
-// Error: Incorrect invocation!
-```
-
-## Непрямой вызов
-
-_Непрямым вызовом_ называют вызов функций через [`call()`](/js/bind-call-apply/#call) или [`apply()`](/js/bind-call-apply/#apply).
-
-Оба первым аргументом принимают `this`. То есть они позволяют настроить контекст снаружи, к тому же — явно.
-
-```js
-function greet() {
-  console.log(`Hello, ${this.name}`)
-}
-
-const user1 = { name: 'Alex' }
-const user2 = { name: 'Ivan' }
-
-greet.call(user1)
-// Hello, Alex
-greet.call(user2)
-// Hello, Ivan
-
-greet.apply(user1)
-// Hello, Alex
-greet.apply(user2)
-// Hello, Ivan
-```
-
-В обоих случаях в первом вызове `this` === `user1`, во втором — `user2`.
-
-Разница между [`call()`](/js/bind-call-apply/#call) и [`apply()`](/js/bind-call-apply/#apply) — в том, как они принимают аргументы для самой функции после `this`.
-
-[`call()`](/js/bind-call-apply/#call) принимает аргументы списком через запятую, [`apply()`](/js/bind-call-apply/#apply) же — принимает массив аргументов. В остальном они идентичны:
-
-```js
-function greet(greetWord, emoticon) {
-  console.log(`${greetWord} ${this.name} ${emoticon}`)
-}
-
-const user1 = { name: 'Alex' }
-const user2 = { name: 'Ivan' }
-
-greet.call(user1, 'Hello,', ':-)')
-// Hello, Alex :-)
-greet.call(user2, 'Good morning,', ':-D')
-// Good morning, Ivan :-D
-greet.apply(user1, ['Hello,', ':-)'])
-// Hello, Alex :-)
-greet.apply(user2, ['Good morning,', ':-D'])
-// Good morning, Ivan :-D
-```
-
-### Связывание функций
-
-Особняком стоит [`bind()`](/js/bind-call-apply/#bind). Это метод, который позволяет связывать контекст выполнения с функцией, чтобы заранее и точно определить, какое именно значение будет у `this`.
-
-```js
-function greet() {
-  console.log(`Hello, ${this.name}`)
-}
-
-const user1 = { name: 'Alex' }
-
-const greetAlex = greet.bind(user1)
-greetAlex()
-// Hello, Alex
-```
-
-Обратите внимание, что [`bind()`](/js/bind-call-apply/#bind), в отличие от [`call()`](/js/bind-call-apply/#call) и [`apply()`](/js/bind-call-apply/#apply), не вызывает функцию сразу. Вместо этого он возвращает другую функцию — связанную с указанным контекстом навсегда. Контекст у этой функции изменить невозможно.
-
-```js
-function getAge() {
-  console.log(this.age)
-}
-
-const howOldAmI = getAge.bind({age: 20}).bind({age: 30})
-
-howOldAmI()
-//20
-```
-
-## Стрелочные функции
-
-У _стрелочных функций_ собственного контекста выполнения нет. Они связываются с ближайшим по иерархии контекстом, в котором они определены, и его нельзя переопределить.
-
-Это удобно, когда нам нужно передать в стрелочную функцию, например, родительский контекст без использования [`bind()`](/js/bind-call-apply/#bind).
-
-```js
-function greetWaitAndAgain() {
-  console.log(`Hello, ${this.name}!`)
-  setTimeout(() => {
-    console.log(`Hello again, ${this.name}!`)
-  })
-}
-
-const user = { name: 'Alex' }
-
-user.greetWaitAndAgain = greetWaitAndAgain;
-user.greetWaitAndAgain()
-
-// Hello, Alex!
-// Hello again, Alex!
-```
-
-При использовании обычной функции внутри контекст бы потерялся, и чтобы добиться того же результата, нам бы пришлось использовать [`call()`](/js/bind-call-apply/#call), [`apply()`](/js/bind-call-apply/#apply) или [`bind()`](/js/bind-call-apply/#bind).
-
-## Потеря контекста
-
-Потеря контекста происходит, когда функция забывает, к какому объекту она была привязана, и `this` внутри неё начинает указывать на что-то другое (обычно на глобальный объект или `undefined`).
-
-### setTimeout и setInterval
-
-При вызове функции через [setTimeout](/js/settimeout/) и [setInterval](/js/setinterval/) она теряет контекст. Обе функции принимают функцию-колбэк и вызывают её не как метод объекта, а как обычную функцию.
-
-Упрощённо обе функции работают так:
-
-```js
-function setTimeout(callback, delay) {
-  // ожидание delay миллисекунд, потом вызываем переданную функцию
-  callback()
-}
-```
-
-Обратите внимание на `callback()` — это вызов без точки, без объекта слева. Именно это и вызывает потерю контекста. JavaScript видит вызов `callback()` и решает: раз нет объекта слева, значит `this` внутри `callback()` будет глобальным объектом или `undefined` (в строгом режиме).
-
-Предотвратить потерю контекста можно с помощью использования стрелочной функции или [`bind()`](/js/bind-call-apply/#bind):
-
-```js
-const user = {
-  name: 'Анна',
-  show() {
-    console.log(`Привет, я ${this.name}`)
-  }
-}
-
-// ❌ Потеря контекста
-setTimeout(user.show, 1000)
-// "Привет, я undefined"
-
-// ✅ Исправление
-setTimeout(() => user.show(), 1000)
-// "Привет, я Анна"
-setTimeout(user.show.bind(user), 1000)
-// "Привет, я Анна"
-```
-
-### addEventListener
-
-При добавлении функции как обработчика событий через [addEventListener](/js/element-addeventlistener/) она меняет контекст выполнения.
-
-[addEventListener](/js/element-addeventlistener/) намеренно вызывает ваш колбэк с `this` целевого html-элемента. Это сделано для удобства, чтобы внутри обработчика можно было легко обратиться к самому элементу через `this`:
-
-```js
-// Упрощённая логика addEventListener
-function addEventListener(type, callback) {
-  // при наступлении события специально привязывает this к элементу
-  callback.call(element)
-}
-```
-
-Предотвратить изменение контекста можно с помощью использования стрелочной функции или [`bind()`](/js/bind-call-apply/#bind):
-
-```js
-const handler = {
-  message: 'Клик!',
-  log() {
-    console.log(this.message)
-  }
-}
-
-window.addEventListener('click', handler.log)
-
-// ❌ this = window, а не handler
-// при клике выведет undefined (у window нет свойства message)
-
-// ✅ Исправление
-window.addEventListener('click', () => handler.log())
-// "Клик!"
-window.addEventListener('click', handler.log.bind(handler))
-// "Клик!"
-```
+Совет для собеседования: если спросили про `this` во внешнем API, скажите, что API задаёт `this` как хочет. Исключения — стрелочные функции и `this`, закреплённый через `bind()`. Точное значение ищут в документации API.
