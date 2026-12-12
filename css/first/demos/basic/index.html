@@ -104,52 +104,49 @@
       color: #666;
     }
 
-    @page {
-        width: 100%;
-    }
-
     @media (max-width: 768px) {
       body {
-        padding: 30px;
+        padding: 15px;
       }
 
-      .container {
-        width: 100%;
-        padding: 55px 30px;
+      .pages {
+        margin-top: 0;
       }
     }
 
     /* Стили для печати */
     @page :first {
-      margin-left: 50%;
-      margin-top: 50%;
+      margin-left: 8cm;
+      margin-top: 10cm;
     }
 
     @media print {
       body {
+        display: block;
+        min-height: auto;
         background: white;
         color: black;
         padding: 0;
       }
 
-      .container {
-        background: white;
-        padding: 20px;
-      }
-
       .pages {
+        display: block;
+        margin-top: 0;
         background: white;
-        border: 1px solid #ccc;
       }
 
       .page {
-        page-break-after: always;
+        break-after: page;
         border: 1px solid #ccc;
         background: white;
       }
 
-      .page:last-child {
-        page-break-after: auto;
+      .page:last-of-type {
+        break-after: auto;
+      }
+
+      button {
+        display: none;
       }
     }
 
@@ -164,17 +161,17 @@
     <div class="pages">
       <div class="page">
         <h2>Первая страница</h2>
-        <p>Это первая страница документа. При печати она будет иметь особые отступы: левый отступ 50% и верхний отступ 50%.</p>
+        <p>Это первая страница документа. При печати у неё будут особые поля: 8 сантиметров слева и 10 сантиметров сверху.</p>
       </div>
 
       <div class="page">
         <h2>Вторая страница</h2>
-        <p>Это вторая страница. Она будет напечатана с обычными отступами, так как псевдокласс :first применяется только к первой странице.</p>
+        <p>Это вторая страница. Она будет напечатана с обычными полями, так как псевдокласс :first применяется только к первой странице.</p>
       </div>
 
       <div class="page">
         <h2>Третья страница</h2>
-        <p>И третья страница также будет напечатана с обычными отступами.</p>
+        <p>И третья страница также будет напечатана с обычными полями.</p>
       </div>
       <button onclick="window.print()">Напечатать страничку</button>
     </div>
