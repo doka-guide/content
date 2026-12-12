@@ -6,22 +6,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
     body {
-      background: white;
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 10px 20px;
+      background-color: #FFD829;
+      color: #000000;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s linear;
+    }
+
+    button:hover {
+      background-color: #FFFFFF;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      background-color: #282A2E;
+      color: rgb(255 255 255 / 0.5);
+      cursor: not-allowed;
+    }
+
+    code {
+      color: #FFD829;
+      font-size: 16px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
     }
   </style>
 </head>
 <body>
-    <h1>Запусти отложенную на полсекунды функцию</h1>
+  <h1>Запусти отложенную на полсекунды функцию</h1>
+  <div class="buttons">
     <button id="regular">Обычный запуск</button>
     <button id="highload">Сделать много работы перед запуском</button>
-    <p id="result">
-      <code>
-      setTimeout(function() { ... }, 500)
-      </code>
-    </p>
+  </div>
+  <p id="result">
+    <code>setTimeout(function() { ... }, 500)</code>
+  </p>
+
   <script>
     const regularLaunchButton = document.getElementById('regular')
     const highloadLaunchButton = document.getElementById('highload')
@@ -33,7 +110,6 @@
     }
 
     function timeout(workFn) {
-      console.log('exec')
       setButtonsDisabled(true)
       resultElement.innerText = 'ждём...'
       setTimeout(() => {
@@ -54,7 +130,9 @@
 
     highloadLaunchButton.addEventListener('click', () => {
       timeout(() => {
-        for(let i=0; i<1000000000; i++) {}
+        // Занимаем поток на секунду
+        const end = Date.now() + 1000
+        while (Date.now() < end) {}
       })
     })
   </script>

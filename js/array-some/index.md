@@ -1,6 +1,10 @@
 ---
 title: "`.some()`"
 description: "Проверит, есть ли в массиве хоть один элемент, подходящий под условие."
+baseline:
+  - group: array-iteration-methods
+    features:
+      - javascript.builtins.Array.some
 authors:
   - windrushfarer
 contributors:
@@ -43,7 +47,7 @@ console.log(noEvenNumber)
 
 Интерактивный пример:
 
-<iframe title="Используем some для проверки массива" src="demos/index/" height="930"></iframe>
+<iframe title="Используем some для проверки массива" src="demos/index/" height="970"></iframe>
 
 ## Как пишется
 

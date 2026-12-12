@@ -2,19 +2,25 @@
 
 ```js
 /** @type {number} */
-let age;
+let age
 
 /**
- * @param {string}  name
+ * @param {string} name
  */
-function sayMyName(name) {...}
+function sayMyName(name) {
+  console.log(`Привет, ${name}`)
+}
 
 /**
  * @returns {Date}
  */
-function getCurrentDate() {...}
+function getCurrentDate() {
+  return new Date()
+}
 ```
 
-Это, конечно, не полноценная проверка типов, а только документация и удобное автодополнение в IDE:
+Без дополнительных настроек это только документация и удобное автодополнение в IDE:
 
-![Пример автодополнения из среды разработки VSCode](../images/vscode-autocomplete.png)
+![Пример автодополнения из среды разработки VS Code](../images/vscode-autocomplete.png)
+
+Но если добавить в начало файла комментарий `// @ts-check`, TypeScript проверит в этом файле и типы. Чтобы проверять все JS-файлы проекта, включите опцию `checkJs` в _tsconfig.json_.

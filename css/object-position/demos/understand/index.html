@@ -5,10 +5,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    /* Четыре картинки в ряд, на узком экране — по две */
+    .images {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      align-items: start;
+      gap: 20px;
+    }
+
     img {
       display: block;
-      width: 240px;
-      margin-bottom: 20px;
+      width: 200px;
     }
 
     img:nth-child(1) {
@@ -16,25 +44,45 @@
     }
 
     img:nth-child(2) {
-      height: 240px;
+      height: 200px;
     }
 
     img:nth-child(3) {
-      height: 240px;
+      height: 200px;
       object-fit: cover;
     }
 
     img:nth-child(4) {
-      height: 240px;
+      height: 200px;
       object-fit: cover;
       object-position: left top;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .images {
+        grid-template-columns: repeat(2, auto);
+      }
+
+      img {
+        width: 125px;
+      }
+
+      img:nth-child(n + 2) {
+        height: 125px;
+      }
     }
   </style>
 </head>
 <body>
-  <img src="images/dog.png" alt="Собака">
-  <img src="images/dog.png" alt="Сжатая собака">
-  <img src="images/dog.png" alt="Половина собаки">
-  <img src="images/dog.png" alt="Собака">
+  <div class="images">
+    <img src="images/dog.png" alt="Собака">
+    <img src="images/dog.png" alt="Сжатая собака">
+    <img src="images/dog.png" alt="Половина собаки">
+    <img src="images/dog.png" alt="Собака">
+  </div>
 </body>
 </html>

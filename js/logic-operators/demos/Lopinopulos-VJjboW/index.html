@@ -1,93 +1,170 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
   <title>Логическое ИЛИ — Логические операторы — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    * {
-      font-family: sans-serif;
-      margin-bottom: 10px;
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    span {
-      padding: 8px 15px;
-      border-radius: 5px;
-      color: white;
-      white-space: nowrap;
-      position:relative;
+    html {
+      color-scheme: dark;
     }
 
-    .connector {
-      font-size: 30px;
-      color: black;
-      display:inline-block;
-      position: relative;
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      text-align: center;
     }
 
-    .valid {
-      background-color: #669900;
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
     }
 
-    .invalid {
-      background-color: #CC0033;
+    h4 {
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .button {
+      padding: 8px 16px;
+      border: 2px solid #282A2E;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      border-color: #FFD829;
     }
 
     #guest {
-      font-size:30px;
-      margin: 0;
+      min-height: 1.2em;
+      font-size: 30px;
+    }
+
+    .conditions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .conditions span {
+      padding: 8px 15px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .conditions .connector {
+      padding: 0;
+      font-size: 24px;
+    }
+
+    /* Стрелка и результат не разъезжаются по разным строкам */
+    .conditions .outcome {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0;
+    }
+
+    /* Условие выполнено */
+    .valid {
+      background-color: #FFD829;
+      color: #18191C;
+    }
+
+    .valid::before {
+      content: "✓ ";
+    }
+
+    /* Условие не выполнено */
+    .invalid {
+      background-color: #F498AD;
+      color: #18191C;
+    }
+
+    .invalid::before {
+      content: "✗ ";
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
     }
   </style>
 </head>
 <body>
-<h1>Симулятор секьюрити</h1>
-<h4>Пускать только с билетами или приглашённых. Приглашённые: 🐷, 🦁, 🐶, 🦊</h4>
-<button id="generate">Сгенерировать гостя</button>
-<p id="guest">
-</p>
-<p>
-  <span id="condition-ticket">Есть билет</span>
-  <span class="connector" style="top: 5px;"> ИЛИ </span>
-  <span id="condition-invited">в списке гостей</span>
-  <span class="connector" style="top: 4px;"> → </span>
-  <span id="result"></span>
-</p>
+  <h1>Симулятор секьюрити</h1>
+  <h4>Пускать только с билетами или приглашённых. Приглашённые: 🐷, 🦁, 🐶, 🦊</h4>
+  <button id="generate" class="button" type="button">Сгенерировать гостя</button>
+  <p id="guest"></p>
+  <p class="conditions">
+    <span id="condition-ticket">Есть билет</span>
+    <span class="connector">ИЛИ</span>
+    <span id="condition-invited">в списке гостей</span>
+    <span class="outcome">
+      <span class="connector">→</span>
+      <span id="result"></span>
+    </span>
+  </p>
   <script>
-    let possibleGuests = ['🐷', '🦁', '🐶', '🦊', '🐮', '👻', '💀', '🤡', '🤖'];
-    let invited = ['🐷', '🦁', '🐶', '🦊'];
-    let generateButton = document.getElementById('generate');
-    let guestDescription = document.getElementById('guest');
-    let conditionTicketSpan = document.getElementById('condition-ticket');
-    let conditionInvitedSpan = document.getElementById('condition-invited');
-    let resultSpan = document.getElementById('result');
+    let possibleGuests = ['🐷', '🦁', '🐶', '🦊', '🐮', '👻', '💀', '🤡', '🤖']
+    let invited = ['🐷', '🦁', '🐶', '🦊']
+    let generateButton = document.getElementById('generate')
+    let guestDescription = document.getElementById('guest')
+    let conditionTicketSpan = document.getElementById('condition-ticket')
+    let conditionInvitedSpan = document.getElementById('condition-invited')
+    let resultSpan = document.getElementById('result')
 
     function generateAndCheck() {
-      let guestIndex = Math.floor(Math.random() * possibleGuests.length);
-      let guest = possibleGuests[guestIndex];
-      let isInvited = invited.includes(guest);
-      let hasTicket = Math.round(Math.random());
+      let guestIndex = Math.floor(Math.random() * possibleGuests.length)
+      let guest = possibleGuests[guestIndex]
+      let isInvited = invited.includes(guest)
+      let hasTicket = Math.round(Math.random())
 
       guestDescription.textContent = guest + (hasTicket ? ' + 🎫' : '')
 
-      updateClasses(conditionInvitedSpan, isInvited);
-      updateClasses(conditionTicketSpan, hasTicket);
+      updateClasses(conditionInvitedSpan, isInvited)
+      updateClasses(conditionTicketSpan, hasTicket)
 
       if (isInvited || hasTicket) {
-        resultSpan.textContent = 'Впустить';
-        updateClasses(resultSpan, true);
+        resultSpan.textContent = 'Впустить'
+        updateClasses(resultSpan, true)
       } else {
         resultSpan.textContent = 'Выгнать'
-        updateClasses(resultSpan, false);
+        updateClasses(resultSpan, false)
       }
-
     }
 
     function updateClasses(el, isValid) {
-      el.className = isValid ? 'valid' : 'invalid';
+      el.className = isValid ? 'valid' : 'invalid'
     }
 
-    generateAndCheck();
+    generateAndCheck()
 
-    generateButton.addEventListener('click', generateAndCheck);
+    generateButton.addEventListener('click', generateAndCheck)
   </script>
 </body>
 </html>

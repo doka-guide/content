@@ -1,17 +1,29 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <title>Адаптивный container c дополнительным содержимым — Колонка с контентом по центру экрана — Дока</title>
+  <title>Адаптивный container с дополнительным содержимым — Колонка с контентом по центру экрана — Дока</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
   <style>
-    body {
-      background-color: #FFFFFF;
-      font-family: 'Roboto', sans-serif;
+    *, *::before, *::after {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      /* Фон отличается от страницы вокруг, чтобы были видны края фрейма */
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      line-height: 1.4;
     }
 
     section {
@@ -19,6 +31,8 @@
     }
 
     h1 {
+      font-size: 28px;
+      font-weight: 500;
       text-align: center;
     }
 
@@ -26,17 +40,19 @@
       width: clamp(290px, 85%, 390px);
       margin-left: auto;
       margin-right: auto;
-      background-color: #C56FFF;
-      padding-bottom: 20px;
+      padding-block: 20px;
+      /* Цветом выделена основная колонка */
+      background-color: rgb(46 154 255 / 0.3);
     }
 
     .wrapper {
       width: clamp(200px, 90%, 320px);
+      margin-top: 20px;
       margin-left: auto;
       margin-right: auto;
-      background-color: #593273;
-      color: #FFFFFF;
-      margin-top: 20px;
+      padding: 10px;
+      background-color: #2E9AFF;
+      color: #18191C;
     }
   </style>
 </head>

@@ -15,6 +15,10 @@
       box-sizing: border-box;
     }
 
+    html {
+      color-scheme: dark;
+    }
+
     body {
       background-color: #000000;
       background-image: url("images/sweater.png");
@@ -137,6 +141,18 @@
 
     .footer {
       padding: 70px 0 30px;
+    }
+
+    @media (width <= 768px) {
+      .container {
+        width: 100%;
+        min-width: 0;
+        padding: 0 20px;
+      }
+
+      h1 {
+        font-size: 50px;
+      }
     }
   </style>
 </head>

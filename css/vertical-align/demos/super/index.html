@@ -22,7 +22,7 @@
       display: grid;
       place-items: center;
       min-block-size: 100%;
-      padding: 5%;
+      padding: 20px 5%;
       overflow: hidden;
       background-color: #2e9aff;
       color: #000000;
@@ -39,6 +39,12 @@
     .emoji {
       font-size: 20px;
       vertical-align: super;
+    }
+
+    @media (width <= 768px) {
+      p.align {
+        font-size: 22px;
+      }
     }
   </style>
 </head>
