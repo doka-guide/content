@@ -58,6 +58,7 @@ groups:
       - user-valid-invalid
       - any-link
       - read-only
+      - scope-pseudo-class
       - dir
       - blank
       - picture-in-picture
