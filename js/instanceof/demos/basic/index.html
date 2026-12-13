@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Интерактивная демка оператора instanceof — Оператор instanceof — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --js: #FFD829;
+      --extra: #41E847;
+      --bg: #18191C;
+      --surface: #282A2E;
+      --surface-hover: #32343A;
+      --text: #FFFFFF;
+      --text-secondary: rgb(255 255 255 / 0.65);
+      --border: rgb(255 255 255 / 0.25);
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Roboto", sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-weight: 500;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    h1 code {
+      font-family: "Roboto Mono", monospace;
+      font-size: 26px;
+      background-color: var(--js);
+      padding: 2px 14px;
+      border-radius: 6px;
+      color: #000000;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    /* Плитки — кнопки, чтобы до них можно было дойти с клавиатуры */
+    .grid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 6px;
+      background-color: var(--surface);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: "Roboto Mono", monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s, transform 0.15s, border-color 0.15s;
+      gap: 4px;
+      text-align: center;
+      border: 2px solid transparent;
+    }
+
+    .grid-item:hover {
+      background-color: var(--surface-hover);
+      transform: scale(1.03);
+    }
+
+    .grid-item.active {
+      border-color: var(--js);
+    }
+
+    .grid-value {
+      color: var(--js);
+      font-size: 11px;
+      word-break: break-all;
+      line-height: 1.2;
+    }
+
+    /* true — зелёный, false — с рамкой, ошибка — серая рамка */
+    .grid-badge,
+    .result-badge {
+      background-color: var(--extra);
+      color: #000000;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .grid-badge {
+      padding: 0 10px;
+      font-size: 11px;
+    }
+
+    .grid-badge.false,
+    .result-badge.false {
+      background-color: transparent;
+      border-color: var(--js);
+      color: var(--text);
+    }
+
+    .result-badge.error {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .interactive {
+      background-color: var(--surface);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .row input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Roboto Mono", monospace;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .row input:focus {
+      border-color: var(--js);
+      outline: none;
+    }
+
+    .row input::placeholder {
+      color: var(--text-secondary);
+      font-family: "Roboto", sans-serif;
+      font-size: 13px;
+    }
+
+    .btn {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 4px;
+      background-color: var(--js);
+      color: #000000;
+      font-family: "Roboto", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: var(--text);
+    }
+
+    .grid-item:focus-visible,
+    .btn:focus-visible,
+    .quick button:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .quick {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .quick button {
+      padding: 2px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-family: "Roboto Mono", monospace;
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+    }
+
+    .quick button:hover {
+      border-color: var(--js);
+      color: var(--text);
+      background-color: rgb(255 216 41 / 0.2);
+    }
+
+    .quick button.active {
+      border-color: var(--js);
+      background-color: rgb(255 216 41 / 0.13);
+      color: var(--text);
+    }
+
+    .result {
+      padding: 10px 14px;
+      border-radius: 4px;
+      background-color: var(--bg);
+      font-family: "Roboto Mono", monospace;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-height: 40px;
+    }
+
+    .result-label {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .result-expression {
+      color: var(--js);
+      word-break: break-all;
+      font-size: 13px;
+    }
+
+    .result-arrow {
+      color: var(--text-secondary);
+    }
+
+    .result-badge {
+      padding: 1px 12px;
+      font-size: 13px;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-left: 3px solid var(--js);
+      background-color: var(--surface);
+      border-radius: 0 4px 4px 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .note code {
+      font-family: "Roboto Mono", monospace;
+      font-size: 11px;
+    }
+
+    .note strong {
+      color: var(--js);
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      h1 {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      h1 code {
+        font-size: 20px;
+        padding: 2px 10px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+
+      .grid-item {
+        flex-direction: row;
+        justify-content: center;
+        padding: 6px 4px;
+        font-size: 10px;
+        gap: 6px;
+      }
+
+      .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .btn {
+        flex-basis: 100%;
+      }
+
+      .grid-value {
+        font-size: 10px;
+      }
+
+      .grid-badge {
+        font-size: 9px;
+        padding: 0 8px;
+      }
+
+      .interactive {
+        padding: 10px;
+      }
+
+      .quick {
+        margin-bottom: 8px;
+      }
+
+      .row input {
+        font-size: 13px;
+        padding: 8px 10px;
+      }
+
+      .btn {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .quick button {
+        font-size: 10px;
+        padding: 2px 8px;
+      }
+
+      .result {
+        font-size: 12px;
+        padding: 8px 10px;
+        gap: 6px;
+        min-height: 34px;
+      }
+
+      .result-expression {
+        font-size: 12px;
+      }
+
+      /* Слово instanceof уже есть в выражении */
+      .result-label {
+        display: none;
+      }
+
+      .result-badge {
+        font-size: 11px;
+        padding: 0 10px;
+      }
+
+      /* На телефоне подсказку убираем: она повторяет текст статьи */
+      .note {
+        display: none;
+      }
+
+      .note code {
+        font-size: 10px;
+      }
+    }
+  </style></head>
+<body>
+  <div class="container">
+    <h1><code>instanceof</code></h1>
+
+    <div class="grid" id="grid">
+      <button class="grid-item" type="button" data-object="[]" data-constructor="Array">
+        <span class="grid-value">[]</span>
+        <span class="grid-badge true">Array → true</span>
+      </button>
+      <button class="grid-item" type="button" data-object="[]" data-constructor="Object">
+        <span class="grid-value">[]</span>
+        <span class="grid-badge true">Object → true</span>
+      </button>
+      <button class="grid-item" type="button" data-object="new Date()" data-constructor="Date">
+        <span class="grid-value">Date</span>
+        <span class="grid-badge true">Date → true</span>
+      </button>
+      <button class="grid-item" type="button" data-object="new Date()" data-constructor="Array">
+        <span class="grid-value">Date</span>
+        <span class="grid-badge false">Array → false</span>
+      </button>
+      <button class="grid-item" type="button" data-object="{}" data-constructor="Object">
+        <span class="grid-value">{ }</span>
+        <span class="grid-badge true">Object → true</span>
+      </button>
+      <button class="grid-item" type="button" data-object="{}" data-constructor="Array">
+        <span class="grid-value">{ }</span>
+        <span class="grid-badge false">Array → false</span>
+      </button>
+      <button class="grid-item" type="button" data-object="function() {}" data-constructor="Function">
+        <span class="grid-value">fn()</span>
+        <span class="grid-badge true">Function → true</span>
+      </button>
+      <button class="grid-item" type="button" data-object="42" data-constructor="Number">
+        <span class="grid-value">42</span>
+        <span class="grid-badge false">Number → false</span>
+      </button>
+    </div>
+
+    <div class="interactive">
+      <div class="row">
+        <input type="text" id="objectInput" aria-label="Объект" placeholder="Объект: [1, 2, 3]" value="['123']">
+        <input type="text" id="constructorInput" aria-label="Конструктор" placeholder="Конструктор: Array" value="Array">
+        <button class="btn" id="checkBtn" type="button">Проверить</button>
+      </div>
+
+      <div class="quick" id="quick">
+        <button type="button" data-object="['123']" data-constructor="String">['123'] instanceof String</button>
+        <button type="button" data-object="class Dog {}" data-constructor="Object">Class instanceof Object</button>
+        <button type="button" data-object="null" data-constructor="Object">null instanceof Object</button>
+        <button type="button" data-object="new Number(42)" data-constructor="Number">new Number(42) instanceof Number</button>
+        <button type="button" data-object="Object.create(null)" data-constructor="Object">Object.create(null) instanceof Object</button>
+        <button type="button" data-object="{}" data-constructor="() => {}">{} instanceof (() => {})</button>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <span class="result-label">instanceof</span>
+        <span class="result-expression" id="displayObject">['123'] instanceof Array</span>
+        <span class="result-arrow">→</span>
+        <span class="result-badge true" id="displayType">true</span>
+      </div>
+    </div>
+
+    <div class="note">
+      💡 <strong>instanceof</strong> работает с объектами. Для примитивов (числа, строки, boolean) он возвращает <strong>false</strong>.
+    </div>
+  </div>
+
+  <script>
+    const objectInput = document.getElementById('objectInput')
+    const constructorInput = document.getElementById('constructorInput')
+    const checkBtn = document.getElementById('checkBtn')
+    const displayObject = document.getElementById('displayObject')
+    const displayType = document.getElementById('displayType')
+    const gridItems = document.querySelectorAll('.grid-item')
+    const quickBtns = document.querySelectorAll('#quick button')
+
+    // Считаем настоящим instanceof: ошибки вроде TypeError показываем как есть
+    function evaluate(objectRaw, constructorRaw) {
+      try {
+        const result = new Function(`return (${objectRaw}) instanceof (${constructorRaw})`)()
+        return { label: String(result), cls: String(result) }
+      } catch (error) {
+        return { label: error.name, cls: 'error' }
+      }
+    }
+
+    function check() {
+      const objectRaw = objectInput.value.trim()
+      const constructorRaw = constructorInput.value.trim()
+
+      if (!objectRaw || !constructorRaw) {
+        displayObject.textContent = '—'
+        displayType.textContent = '—'
+        displayType.className = 'result-badge error'
+        return
+      }
+
+      const { label, cls } = evaluate(objectRaw, constructorRaw)
+
+      displayObject.textContent = `${objectRaw} instanceof ${constructorRaw}`
+      displayType.textContent = label
+      displayType.className = `result-badge ${cls}`
+    }
+
+    function activate(el) {
+      gridItems.forEach(e => e.classList.remove('active'))
+      quickBtns.forEach(e => e.classList.remove('active'))
+      if (el) el.classList.add('active')
+    }
+
+    ;[...gridItems, ...quickBtns].forEach(item => {
+      item.addEventListener('click', () => {
+        objectInput.value = item.dataset.object
+        constructorInput.value = item.dataset.constructor
+        activate(item)
+        check()
+      })
+    })
+
+    checkBtn.addEventListener('click', () => {
+      activate(null)
+      check()
+    })
+
+    ;[objectInput, constructorInput].forEach(field => {
+      field.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          activate(null)
+          check()
+        }
+      })
+    })
+
+    check()
+  </script>
+</body>
+</html>
