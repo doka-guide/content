@@ -16,17 +16,22 @@
 
     :root {
       --js: #FFD829;
+      --extra: #41E847;
       --bg: #18191C;
       --surface: #282A2E;
       --surface-hover: #32343A;
       --text: #FFFFFF;
-      --text-secondary: #AAAAAA;
-      --border: #444444;
+      --text-secondary: rgb(255 255 255 / 0.65);
+      --border: rgb(255 255 255 / 0.25);
+    }
+
+    html {
+      color-scheme: dark;
     }
 
     body {
       min-height: 100vh;
-      padding: 30px;
+      padding: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -53,7 +58,7 @@
       background-color: var(--js);
       padding: 2px 14px;
       border-radius: 6px;
-      color: #000;
+      color: #000000;
     }
 
     .grid {
@@ -63,6 +68,7 @@
       margin-bottom: 16px;
     }
 
+    /* Плитки — кнопки, чтобы до них можно было дойти с клавиатуры */
     .grid-item {
       display: flex;
       flex-direction: column;
@@ -70,10 +76,11 @@
       padding: 8px 6px;
       background-color: var(--surface);
       border-radius: 6px;
+      color: var(--text);
       font-family: "Roboto Mono", monospace;
       font-size: 12px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background-color 0.15s, transform 0.15s, border-color 0.15s;
       gap: 4px;
       text-align: center;
       border: 2px solid transparent;
@@ -95,20 +102,41 @@
       line-height: 1.2;
     }
 
-    .grid-badge {
+    /* Примитивы — жёлтые, функции — зелёные, объекты — с рамкой */
+    .grid-badge,
+    .result-badge {
       background-color: var(--js);
-      color: #000;
-      padding: 1px 10px;
+      color: #000000;
+      border: 1px solid transparent;
       border-radius: 4px;
       font-weight: 500;
-      font-size: 11px;
       white-space: nowrap;
     }
 
-    .grid-badge.null { background-color: #F498AD; }
-    .grid-badge.object { background-color: #FF8630; }
-    .grid-badge.function { background-color: #41E847; }
-    .grid-badge.undefined { background-color: #C56FFF; }
+    .grid-badge {
+      padding: 0 10px;
+      font-size: 11px;
+    }
+
+    .grid-badge.function,
+    .result-badge.function {
+      background-color: var(--extra);
+    }
+
+    .grid-badge.object,
+    .grid-badge.null,
+    .result-badge.object,
+    .result-badge.null {
+      background-color: transparent;
+      border-color: var(--js);
+      color: var(--text);
+    }
+
+    .result-badge.error {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
 
     .interactive {
       background-color: var(--surface);
@@ -119,13 +147,12 @@
     .row {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 8px;
     }
 
     .row input {
       flex: 1;
-      min-width: 160px;
+      min-width: 0;
       padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -142,7 +169,7 @@
     }
 
     .row input::placeholder {
-      color: #666;
+      color: var(--text-secondary);
       font-family: "Roboto", sans-serif;
       font-size: 13px;
     }
@@ -152,7 +179,7 @@
       border: none;
       border-radius: 4px;
       background-color: var(--js);
-      color: #000;
+      color: #000000;
       font-family: "Roboto", sans-serif;
       font-size: 14px;
       font-weight: 500;
@@ -163,6 +190,13 @@
 
     .btn:hover {
       background-color: var(--text);
+    }
+
+    .grid-item:focus-visible,
+    .btn:focus-visible,
+    .quick button:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
     }
 
     .quick {
@@ -176,23 +210,23 @@
       padding: 2px 10px;
       border: 1px solid var(--border);
       border-radius: 4px;
-      background: transparent;
+      background-color: transparent;
       color: var(--text-secondary);
       font-family: "Roboto Mono", monospace;
       font-size: 11px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: border-color 0.15s, color 0.15s, background-color 0.15s;
     }
 
     .quick button:hover {
       border-color: var(--js);
       color: var(--text);
-      background-color: #FFD82933;
+      background-color: rgb(255 216 41 / 0.2);
     }
 
     .quick button.active {
       border-color: var(--js);
-      background-color: #FFD82922;
+      background-color: rgb(255 216 41 / 0.13);
       color: var(--text);
     }
 
@@ -210,8 +244,7 @@
     }
 
     .result-label {
-      color: #888;
-      font-family: "Roboto", sans-serif;
+      color: var(--text-secondary);
       font-size: 13px;
     }
 
@@ -222,22 +255,13 @@
     }
 
     .result-arrow {
-      color: #666;
+      color: var(--text-secondary);
     }
 
     .result-badge {
-      background-color: var(--js);
-      color: #000;
-      padding: 2px 12px;
-      border-radius: 4px;
-      font-weight: 500;
+      padding: 1px 12px;
       font-size: 13px;
     }
-
-    .result-badge.null { background-color: #F498AD; }
-    .result-badge.object { background-color: #FF8630; }
-    .result-badge.function { background-color: #41E847; }
-    .result-badge.undefined { background-color: #C56FFF; }
 
     .note {
       margin-top: 12px;
@@ -252,35 +276,95 @@
 
     .note code {
       font-family: "Roboto Mono", monospace;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     .note strong {
       color: var(--js);
     }
 
-    @media (max-width: 640px) {
-      body { padding: 16px; }
-      h1 { font-size: 18px; margin-bottom: 14px; }
-      h1 code { font-size: 20px; padding: 2px 10px; }
-      .grid { grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 12px; }
-      .grid-item { padding: 6px 4px; font-size: 10px; }
-      .grid-value { font-size: 10px; }
-      .grid-badge { font-size: 9px; padding: 1px 8px; }
-      .interactive { padding: 12px; }
-      .row { flex-direction: column; gap: 6px; }
-      .row input { min-width: unset; width: 100%; font-size: 13px; padding: 8px 10px; }
-      .btn { width: 100%; padding: 8px; font-size: 13px; }
-      .quick button { font-size: 10px; padding: 2px 8px; }
-      .result { font-size: 12px; padding: 8px 10px; gap: 6px; min-height: 34px; }
-      .result-value { font-size: 12px; }
-      .result-badge { font-size: 11px; padding: 1px 10px; }
-      .note { font-size: 11px; padding: 6px 10px; margin-top: 8px; }
-      .note code { font-size: 11px; }
-    }
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
 
-    @media (max-width: 400px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
+      h1 {
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+
+      h1 code {
+        font-size: 20px;
+        padding: 2px 10px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+        margin-bottom: 12px;
+      }
+
+      .grid-item {
+        flex-direction: row;
+        justify-content: center;
+        padding: 6px 4px;
+        font-size: 10px;
+        gap: 6px;
+      }
+
+      .grid-value {
+        font-size: 10px;
+      }
+
+      .grid-badge {
+        font-size: 9px;
+        padding: 0 8px;
+      }
+
+      .interactive {
+        padding: 12px;
+      }
+
+      .row input {
+        font-size: 13px;
+        padding: 8px 10px;
+      }
+
+      .btn {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .quick button {
+        font-size: 10px;
+        padding: 2px 8px;
+      }
+
+      .result {
+        font-size: 12px;
+        padding: 8px 10px;
+        gap: 6px;
+        min-height: 34px;
+      }
+
+      .result-value {
+        font-size: 12px;
+      }
+
+      .result-badge {
+        font-size: 11px;
+        padding: 0 10px;
+      }
+
+      .note {
+        font-size: 11px;
+        padding: 6px 10px;
+        margin-top: 8px;
+      }
+
+      .note code {
+        font-size: 10px;
+      }
     }
   </style>
 </head>
@@ -289,77 +373,77 @@
     <h1><code>typeof</code></h1>
 
     <div class="grid" id="grid">
-      <div class="grid-item" data-value="42">
+      <button class="grid-item" type="button" data-value="42">
         <span class="grid-value">42</span>
         <span class="grid-badge">number</span>
-      </div>
-      <div class="grid-item" data-value='"Дока"'>
-        <span class="grid-value">"Дока"</span>
+      </button>
+      <button class="grid-item" type="button" data-value="'Дока'">
+        <span class="grid-value">'Дока'</span>
         <span class="grid-badge">string</span>
-      </div>
-      <div class="grid-item" data-value="true">
+      </button>
+      <button class="grid-item" type="button" data-value="true">
         <span class="grid-value">true</span>
         <span class="grid-badge">boolean</span>
-      </div>
-      <div class="grid-item" data-value="undefined">
+      </button>
+      <button class="grid-item" type="button" data-value="undefined">
         <span class="grid-value">undefined</span>
-        <span class="grid-badge undefined">undefined</span>
-      </div>
-      <div class="grid-item" data-value="null">
+        <span class="grid-badge">undefined</span>
+      </button>
+      <button class="grid-item" type="button" data-value="null">
         <span class="grid-value">null</span>
         <span class="grid-badge null">object ⚠️</span>
-      </div>
-      <div class="grid-item" data-value="{}">
+      </button>
+      <button class="grid-item" type="button" data-value="{}">
         <span class="grid-value">{ }</span>
         <span class="grid-badge object">object</span>
-      </div>
-      <div class="grid-item" data-value="[]">
+      </button>
+      <button class="grid-item" type="button" data-value="[]">
         <span class="grid-value">[ ]</span>
         <span class="grid-badge object">object</span>
-      </div>
-      <div class="grid-item" data-value="function() {}">
+      </button>
+      <button class="grid-item" type="button" data-value="function() {}">
         <span class="grid-value">fn() {}</span>
         <span class="grid-badge function">function</span>
-      </div>
-      <div class="grid-item" data-value="Symbol()">
+      </button>
+      <button class="grid-item" type="button" data-value="Symbol()">
         <span class="grid-value">Symbol()</span>
         <span class="grid-badge">symbol</span>
-      </div>
-      <div class="grid-item" data-value="1n">
+      </button>
+      <button class="grid-item" type="button" data-value="1n">
         <span class="grid-value">1n</span>
         <span class="grid-badge">bigint</span>
-      </div>
+      </button>
     </div>
 
     <div class="interactive">
       <div class="row">
-        <input type="text" id="input" placeholder='Например: new Set([1,2,3])' value="new Set([1, 2, 3])">
-        <button class="btn" id="checkBtn">Проверить</button>
+        <input type="text" id="input" aria-label="Выражение" placeholder="Например: new Set([1, 2, 3])" value="new Set([1, 2, 3])">
+        <button class="btn" id="checkBtn" type="button">Проверить</button>
       </div>
 
       <div class="quick" id="quick">
-        <button data-value="new Set([1, 2, 3])">Set</button>
-        <button data-value="new Map([[1, 'one']])">Map</button>
-        <button data-value="Symbol('id')">Symbol</button>
-        <button data-value="/regex/gi">RegExp</button>
-        <button data-value="new Date()">Date</button>
-        <button data-value="null">null</button>
-        <button data-value="[1, 2, 3]">Array</button>
-        <button data-value="{ name: 'Дока' }">Object</button>
-        <button data-value="class Dog {}">Class</button>
-        <button data-value="function* gen() {}">Generator</button>
+        <button type="button" data-value="new Set([1, 2, 3])">Set</button>
+        <button type="button" data-value="new Map([[1, 'one']])">Map</button>
+        <button type="button" data-value="/regex/gi">RegExp</button>
+        <button type="button" data-value="new Date()">Date</button>
+        <button type="button" data-value="class Dog {}">Class</button>
+        <button type="button" data-value="function* gen() {}">Generator</button>
+        <button type="button" data-value="NaN">NaN</button>
+        <button type="button" data-value="new String('a')">new String</button>
+        <button type="button" data-value="notDeclared">notDeclared</button>
+        <button type="button" data-value="document.all">document.all</button>
       </div>
 
-      <div class="result">
+      <div class="result" aria-live="polite">
         <span class="result-label">typeof</span>
         <span class="result-value" id="displayValue">new Set([1, 2, 3])</span>
         <span class="result-arrow">→</span>
-        <span class="result-badge" id="displayType">object</span>
+        <span class="result-badge object" id="displayType">object</span>
       </div>
     </div>
 
     <div class="note">
-      ⚠️ <strong>null</strong> → <code>"object"</code> — баг JavaScript. <strong>Set, Map, Date, RegExp</strong> → тоже <code>"object"</code>
+      ⚠️ <strong>null</strong> → <code>'object'</code> — ошибка из первой версии JavaScript. <strong>Set, Map, Date, RegExp</strong> → тоже <code>'object'</code>
     </div>
   </div>
 
@@ -371,96 +455,64 @@
     const gridItems = document.querySelectorAll('.grid-item')
     const quickBtns = document.querySelectorAll('#quick button')
 
-    function safeEval(expr) {
-      const blocked = ['import', 'require', 'fetch', 'eval', 'Function', 'window', 'document', 'global', 'process', 'constructor']
-      if (blocked.some(w => expr.includes(w))) return null
-      try { return new Function(`"use strict"; return (${expr})`)() } catch { return null }
-    }
-
-    function parse(raw) {
-      const s = raw.trim()
-      if (s === 'undefined') return undefined
-      if (s === 'null') return null
-      if (s === 'true') return true
-      if (s === 'false') return false
-
-      const evaled = safeEval(s)
-      if (evaled !== null) return evaled
-
-      try { return JSON.parse(s) } catch { return s }
-    }
-
-    function format(raw, val) {
-      if (typeof val === 'string' && !raw.startsWith('"') && !raw.startsWith("'") && !raw.startsWith('`')) return `"${raw}"`
-      if (val instanceof Set) return `Set(${val.size})`
-      if (val instanceof Map) return `Map(${val.size})`
-      if (val instanceof Date && !isNaN(val)) return val.toLocaleString()
-      if (val instanceof RegExp) return val.toString()
-      if (typeof val === 'function') {
-        const name = val.name || ''
-        return name ? `${name}()` : 'function'
+    // Считаем настоящим typeof: так необъявленное имя даст 'undefined', как в статье
+    function evaluate(expr) {
+      try {
+        const type = new Function(`return typeof (${expr})`)()
+        const isNull = type === 'object' && new Function(`return (${expr})`)() === null
+        return { type, isNull, isError: false }
+      } catch (error) {
+        return { type: error.name, isNull: false, isError: true }
       }
-      if (typeof val === 'object' && val !== null) {
-        const ctor = val.constructor?.name
-        if (ctor && ctor !== 'Object' && ctor !== 'Array') return ctor
-      }
-      return raw
     }
 
     function check(rawValue) {
-      const raw = rawValue ?? input.value.trim()
+      const raw = (rawValue ?? input.value).trim()
       if (!raw) {
         displayValue.textContent = '—'
         displayType.textContent = '—'
-        displayType.className = 'result-badge'
+        displayType.className = 'result-badge error'
         return
       }
 
-      const val = parse(raw)
-      const type = typeof val
-      const label = type === 'object' && val === null ? 'object ⚠️' : type
-      const cls = type === 'object' && val === null ? 'null' : type
+      const { type, isNull, isError } = evaluate(raw)
+      const cls = isError ? 'error' : isNull ? 'null' : type
 
-      displayValue.textContent = format(raw, val)
-      displayType.textContent = label
+      displayValue.textContent = raw
+      displayType.textContent = isNull ? 'object ⚠️' : type
       displayType.className = `result-badge ${cls}`
     }
 
-    function activate(el, selector) {
-      document.querySelectorAll(selector).forEach(e => e.classList.remove('active'))
+    function activate(el) {
+      gridItems.forEach(e => e.classList.remove('active'))
+      quickBtns.forEach(e => e.classList.remove('active'))
       if (el) el.classList.add('active')
     }
 
     gridItems.forEach(item => {
       item.addEventListener('click', () => {
-        const v = item.dataset.value
-        input.value = v
-        activate(item, '.grid-item')
-        quickBtns.forEach(b => b.classList.remove('active'))
-        check(v)
+        input.value = item.dataset.value
+        activate(item)
+        check()
       })
     })
 
     quickBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const v = btn.dataset.value
-        input.value = v
-        activate(btn, '#quick button')
-        gridItems.forEach(e => e.classList.remove('active'))
-        check(v)
+        input.value = btn.dataset.value
+        activate(btn)
+        check()
       })
     })
 
     checkBtn.addEventListener('click', () => {
-      gridItems.forEach(e => e.classList.remove('active'))
-      quickBtns.forEach(e => e.classList.remove('active'))
+      activate(null)
       check()
     })
 
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
-        gridItems.forEach(e => e.classList.remove('active'))
-        quickBtns.forEach(e => e.classList.remove('active'))
+        activate(null)
         check()
       }
     })

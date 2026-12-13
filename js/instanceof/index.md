@@ -1,8 +1,13 @@
 ---
 title: "Оператор `instanceof`"
-description: "Оператор instanceof проверяет, принадлежит ли объект определённому классу. Как проверить тип объекта и отличить массив от объекта, дату от промиса"
+description: "Проверяет, есть ли прототип класса в цепочке прототипов объекта. Как отличить один тип объекта от другого и где instanceof ошибается"
+baseline:
+  - group: javascript
+    features:
+      - javascript.operators.instanceof
 authors:
   - drakesbot12
+  - solarrust
 keywords:
   - instanceof
   - оператор instanceof
@@ -20,21 +25,23 @@ tags:
 
 ## Кратко
 
-Оператор `instanceof` проверяет, принадлежит ли объект определённому классу или конструктору. Он возвращает `true`, если объект был создан с помощью этого конструктора или наследуется от него.
+Оператор `instanceof` проверяет, относится ли объект к классу или функции-конструктору. Он возвращает `true`, если `prototype` конструктора есть в цепочке прототипов объекта. Обычно это значит, что объект создан этим конструктором или его наследником.
 
 ## Пример
 
-<iframe title="Интерактивная демка оператора instanceof" src="demos/basic/" height="500"></iframe>
+Нажмите на пару или введите объект и конструктор. Демка покажет, что вернёт `instanceof`:
+
+<iframe title="Демо instanceof" src="demos/basic/" height="540"></iframe>
 
 ## Как пишется
 
-`instanceof` — это бинарный оператор. Он проверяет цепочку прототипов объекта и ищет в ней свойство `prototype` указанного конструктора:
+`instanceof` — бинарный оператор: слева объект, справа класс или функция-конструктор.
 
 ```js
 объект instanceof Конструктор
 ```
 
-JavaScript поднимается по цепочке прототипов объекта и проверяет, встречается ли там `Конструктор.prototype`. Если встречается — возвращает `true`, если дошёл до конца цепочки и не нашёл — `false`.
+Оператор берёт `Конструктор.prototype` и ищет его в цепочке прототипов объекта. Нашёл — возвращает `true`. Дошёл до конца цепочки и не нашёл — возвращает `false`.
 
 ```js
 class Animal {}
@@ -42,83 +49,42 @@ class Dog extends Animal {}
 
 const rex = new Dog()
 
-rex instanceof Dog     // true — в цепочке есть Dog.prototype
-rex instanceof Animal  // true — в цепочке есть Animal.prototype
-rex instanceof Object  // true — в цепочке есть Object.prototype
+rex instanceof Dog    // true
+rex instanceof Animal // true
+rex instanceof Object // true
+```
+
+В цепочке у `rex` три прототипа: `Dog.prototype`, `Animal.prototype` и `Object.prototype`. Поэтому все три проверки вернут `true`.
+
+Справа нужна функция с объектом в свойстве `prototype`. У [стрелочной функции](/js/arrow-function/) такого свойства нет, а обычный объект — не функция. В обоих случаях будет ошибка:
+
+```js
+const arrow = () => {}
+
+rex instanceof arrow // TypeError
+rex instanceof {}    // TypeError
 ```
 
 ## Как понять
 
 ### Для чего нужен
 
-`instanceof` помогает определить, с каким именно объектом мы работаем. Это особенно полезно, когда нужно отличить один тип объекта от другого:
+`instanceof` помогает отличить один тип объекта от другого. Например, по-разному обработать разные [ошибки](/js/errors/):
 
 ```js
-function process(value) {
-  if (value instanceof Array) {
-    // Обрабатываем массив
-    return value.map(item => item * 2)
+try {
+  null.name
+} catch (error) {
+  if (error instanceof TypeError) {
+    console.log('Ошибка типа')
+  } else if (error instanceof RangeError) {
+    console.log('Выход за пределы')
+  } else {
+    console.log('Другая ошибка')
   }
-
-  if (value instanceof Date) {
-    // Обрабатываем дату
-    return value.toLocaleString()
-  }
-
-  if (value instanceof Promise) {
-    // Обрабатываем промис
-    return value.then(data => data)
-  }
-
-  return value
 }
+// Ошибка типа
 ```
-
-### Примитивы и объекты
-
-`instanceof` работает только с объектами. Для примитивов он всегда возвращает `false`:
-
-```js
-42 instanceof Number       // false
-"строка" instanceof String // false
-true instanceof Boolean    // false
-
-// Но если создать через конструктор — true
-new Number(42) instanceof Number   // true
-new String("строка") instanceof String // true
-```
-
-### Наследование
-
-`instanceof` учитывает наследование — если класс наследует от другого класса, проверка вернёт `true` для обоих:
-
-```js
-class Vehicle {}
-class Car extends Vehicle {}
-
-const tesla = new Car()
-
-tesla instanceof Car      // true
-tesla instanceof Vehicle  // true
-tesla instanceof Object   // true
-```
-
-### Массивы
-
-Массивы — это объекты, поэтому `instanceof Array` работает, но и `instanceof Object` тоже вернёт `true`:
-
-```js
-[1, 2, 3] instanceof Array   // true
-[1, 2, 3] instanceof Object  // true
-```
-
-Чтобы точно проверить массив, лучше использовать `Array.isArray()`:
-
-```js
-Array.isArray([1, 2, 3]) // true
-```
-
-### Функции-конструкторы
 
 `instanceof` работает и со старыми функциями-конструкторами:
 
@@ -127,33 +93,96 @@ function Person(name) {
   this.name = name
 }
 
-const alice = new Person("Алиса")
-alice instanceof Person   // true
-alice instanceof Object   // true
+const alice = new Person('Алиса')
+alice instanceof Person // true
+alice instanceof Object // true
 ```
 
-### Ошибки
+### Цепочка, а не конструктор
 
-`instanceof` отлично работает с ошибками:
+`instanceof` не знает, каким конструктором создали объект. Он смотрит только на цепочку прототипов в момент проверки:
 
 ```js
-try {
-  // что-то ломается
-} catch (error) {
-  if (error instanceof TypeError) {
-    console.log("Ошибка типа!")
-  } else if (error instanceof RangeError) {
-    console.log("Выход за пределы!")
-  } else {
-    console.log("Другая ошибка")
+function Cat() {}
+
+const tom = Object.create(Cat.prototype)
+tom instanceof Cat // true
+
+const kitty = new Cat()
+Cat.prototype = {}
+kitty instanceof Cat // false
+```
+
+Объект `tom` создан без вызова `Cat`, но в его цепочке есть `Cat.prototype`. А в цепочке `kitty` остался старый прототип, который заменили после создания объекта.
+
+У объекта из `Object.create(null)` цепочка прототипов пустая: в ней нет даже `Object.prototype`:
+
+```js
+const dict = Object.create(null)
+dict instanceof Object // false
+```
+
+### Примитивы
+
+Если слева примитив, `instanceof` сразу возвращает `false` и в цепочку прототипов не заглядывает:
+
+```js
+42 instanceof Number       // false
+'строка' instanceof String // false
+true instanceof Boolean    // false
+```
+
+`true` вернётся, только если создать объект-обёртку через `new`. Такие обёртки ведут себя не как примитивы, поэтому в коде их не используют. Тип примитива проверяйте через [`typeof`](/js/typeof/):
+
+```js
+new Number(42) instanceof Number // true
+typeof new Number(42)            // 'object'
+typeof 42                        // 'number'
+```
+
+### Массивы из других окон
+
+Массивы — объекты, поэтому для массива `true` вернут и `instanceof Array`, и `instanceof Object`:
+
+```js
+[1, 2, 3] instanceof Array  // true
+[1, 2, 3] instanceof Object // true
+```
+
+Но у каждого окна свои глобальные объекты. В [`<iframe>`](/html/iframe/) свой `Array` и свой `Array.prototype`. Массив из фрейма не пройдёт проверку `instanceof Array` на основной странице. Пример сработает, только если фрейм открыт с того же домена, что и страница:
+
+```js
+const frame = document.querySelector('iframe')
+const FrameArray = frame.contentWindow.Array
+const numbers = FrameArray.of(1, 2, 3)
+
+numbers instanceof Array   // false
+Array.isArray(numbers)     // true
+```
+
+Поэтому массивы надёжнее проверять через [`Array.isArray()`](/js/array-isarray/). С ошибками то же самое: ошибка из фрейма не пройдёт проверку `instanceof Error`.
+
+### `Symbol.hasInstance`
+
+Класс может сам решать, что считать своим экземпляром. Для этого у него задают статический метод с [символом](/js/symbol/) `Symbol.hasInstance`. `instanceof` вызовет этот метод, а цепочку прототипов проверять не станет:
+
+```js
+class Even {
+  static [Symbol.hasInstance](value) {
+    return value % 2 === 0
   }
 }
+
+2 instanceof Even // true
+3 instanceof Even // false
 ```
+
+Так `instanceof` может вернуть `true` даже для примитива. В обычном коде это встречается редко.
 
 ## Подсказки
 
-💡 `instanceof` проверяет **наследование**, а не просто конструктор. Если объект был создан с помощью `Object.create()` с другим прототипом — поведение может отличаться.
 💡 Для примитивов используйте `typeof`, для объектов — `instanceof`.
-💡 `instanceof` может сломаться, если объект был передан между разными фреймами или iframe — там свои глобальные объекты и цепочки прототипов.
-💡 В современном коде вместо `instanceof` для проверки конкретных типов часто используют проверку наличия методов: `if (value?.then)` для промисов или `if (Array.isArray(value))` для массивов.
-💡 `instanceof` работает с любыми функциями, у которых есть свойство `prototype`.
+
+💡 Отрицание пишите со скобками: `!(user instanceof Admin)`. Без скобок сначала выполнится `!user` и даст `true` или `false`. Слева окажется примитив, и `instanceof` всегда вернёт `false`.
+
+💡 [Промисы](/js/promise/) из разных библиотек и фреймов не пройдут проверку `instanceof Promise`. Чтобы принять любой промис, проверьте метод `then`: `typeof value?.then === 'function'`.
