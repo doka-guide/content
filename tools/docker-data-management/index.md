@@ -304,7 +304,22 @@ volumes:
   myapp:
 ```
 
-Команда `docker compose up` не только поднимет контейнер `frontend`, но и создаст том `myapp`. Если том создан заранее, вне Compose, например командой `docker volume create`, укажите это элементом `external`. Тогда Compose не будет создавать том, а подключит существующий:
+Команда `docker compose up` не только поднимет контейнер `frontend`, но и создаст именованный том. По умолчанию Docker Compose добавит к имени тома префикс с именем проекта. Обычно это имя папки с файлом _compose.yaml_. Например, в папке `myproject` том будет называться `myproject_myapp`.
+
+Чтобы том назывался `myapp` без префикса, задайте ключ `name`:
+
+```yaml
+services:
+  frontend:
+    image: node:lts
+    volumes:
+      - myapp:/home/node/app
+volumes:
+  myapp:
+    name: myapp
+```
+
+Том можно создать и заранее, вне Compose, например командой `docker volume create myapp`. Такой том Compose тоже подключит по ключу `name`, но выдаст предупреждение, что том создан не им. Чтобы предупреждения не было, укажите ключ `external`. Тогда Compose не будет создавать том, а подключит существующий:
 
 ```yaml
 services:
@@ -316,6 +331,8 @@ volumes:
   myapp:
     external: true
 ```
+
+Compose ищет такой том по имени `myapp`, без префикса. Если тома нет, `docker compose up` завершится ошибкой.
 
 Подробнее о формате конфигурации — в статье о Docker Compose.
 
