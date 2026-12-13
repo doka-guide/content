@@ -1,6 +1,10 @@
 ---
 title: "`.classList`"
 description: "Динамически читаем, добавляем и удаляем классы у элементов."
+baseline:
+  - group: dom
+    features:
+      - api.Element.classList
 authors:
   - windrushfarer
 contributors:
@@ -34,7 +38,7 @@ button.classList.contains('active')
 // Вернёт false, так как такого класса у элемента нет
 ```
 
-<iframe title="Как работает .classList" src="demos/Windrushfarer-BaLREeZ/" height="380"></iframe>
+<iframe title="Как работает .classList" src="demos/Windrushfarer-BaLREeZ/" height="400"></iframe>
 
 ## Как понять
 

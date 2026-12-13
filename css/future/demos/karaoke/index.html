@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Караоке-субтитры — :past и :future — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 6px;
+    }
+
+    video::cue {
+      background-color: transparent;
+      font-family: "Roboto", sans-serif;
+      font-size: 24px;
+    }
+
+    /* Слова, которые уже прозвучали */
+    video::cue(:past) {
+      color: #FFD829;
+    }
+
+    /* Слова, до которых ещё не дошли */
+    video::cue(:future) {
+      color: rgb(255 255 255 / 0.4);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 24px;
+      font-size: 16px;
+    }
+
+    .past {
+      color: #FFD829;
+    }
+
+    .future {
+      color: rgb(255 255 255 / 0.4);
+    }
+
+    .note {
+      max-width: 420px;
+      font-size: 14px;
+      text-align: center;
+      color: #F498AD;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      video::cue {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <video src="video.mp4" autoplay muted loop playsinline controls>
+    <track kind="subtitles" srclang="ru" label="Русский" src="subtitles.vtt" default>
+  </video>
+
+  <p class="legend">
+    <span class="past">:past — уже прозвучало</span>
+    <span class="future">:future — ещё впереди</span>
+  </p>
+
+  <p class="note" hidden>Ваш браузер не поддерживает :past и :future в субтитрах, поэтому все слова одного цвета</p>
+
+  <script>
+    if (!CSS.supports('selector(::cue(:past))')) {
+      document.querySelector('.note').hidden = false
+    }
+  </script>
+</body>
+</html>

@@ -40,7 +40,8 @@ tags:
 
 ```css
 .selector {
-  transition-timing-function: ease; /* Используется по умолчанию */
+  /* Используется по умолчанию */
+  transition-timing-function: ease;
   transition-timing-function: ease-in;
   transition-timing-function: ease-out;
   transition-timing-function: ease-in-out;

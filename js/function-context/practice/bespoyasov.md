@@ -54,20 +54,21 @@ const secondUser = User()
 
 🛠 Авто-байнд для методов класса.
 
-В ES6 появились классы, но они не работают в старых браузерах. Обычно разработчики [транспилируют](https://ru.wikipedia.org/wiki/Транспайлер) код — то есть переводят его с помощью разных инструментов в ES5.
-
-Может случиться так, что при транспиляции, если она настроена неправильно, методы класса не будут распознавать `this`, как экземпляр класса.
+Метод класса теряет контекст, если вызвать его отдельно от объекта: передать как колбэк или обработчик события. Код классов выполняется в строгом режиме, поэтому `this` внутри такого метода — `undefined`.
 
 ```js
 class User {
-  name: 'Alex'
+  name = 'Alex'
   greet() {
     console.log(`Hello ${this.name}`)
   }
 }
 
-// this.name может быть undefined;
-// this может быть undefined
+const user = new User()
+const greet = user.greet
+
+greet()
+// TypeError: Cannot read properties of undefined (reading 'name')
 ```
 
 Чтобы от этого защититься, можно использовать стрелочные функции, чтобы создать [поля классов](https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Classes/Class_fields).

@@ -1,6 +1,10 @@
 ---
 title: "`.reduce()`"
 description: "Швейцарский нож для работы с массивами. Заменяет все остальные методы (не повторяйте дома)."
+baseline:
+  - group: array-iteration-methods
+    features:
+      - javascript.builtins.Array.reduce
 authors:
   - windrushfarer
 contributors:
@@ -55,7 +59,7 @@ const usernamesById = users.reduce(function (result, user) {
 
 Интерактивный пример:
 
-<iframe title="Группировка элементов массива при помощи reduce" src="demos/index/" height="920"></iframe>
+<iframe title="Группировка элементов массива при помощи reduce" src="demos/index/" height="980"></iframe>
 
 ## Как пишется
 
@@ -76,7 +80,8 @@ function findAverage(acc, item, index, arr) {
   const sum = acc + item
 
   // Если мы на последнем элементе
-  // вычисляем среднее арифметическое делением на кол-во элементов:
+  // вычисляем среднее арифметическое делением
+  // на кол-во элементов:
   if (index === arr.length - 1) {
     return sum / arr.length
   }

@@ -392,7 +392,8 @@ CSS-анимации по умолчанию проигрываются лине
 
 ```css
 .child-two {
-  animation: circle-to-square 2s infinite alternate-reverse ease-in 1s;
+  animation:
+    circle-to-square 2s infinite alternate-reverse ease-in 1s;
 }
 ```
 

@@ -60,15 +60,15 @@
   content: counter(benefits);
   position: absolute;
   font-size: 190px;
-  font-weight: bold;
+  font-weight: 500;
   left: 0;
   top: -0.35em;
-  opacity: 0.5;
-  color: #1A5AD7;
+  opacity: 0.8;
+  color: #FF8630;
 }
 ```
 
-<iframe title="Наследование цвета" src="../demos/ordered-list/" height="400"></iframe>
+<iframe title="Наследование цвета" src="../demos/ordered-list/" height="600"></iframe>
 
 ### Стилизуя псевдоэлемент `::marker`
 

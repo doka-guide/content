@@ -11,7 +11,7 @@
 
 ```css
 button {
-  color: #0d47a1;
+  color: #2E9AFF;
 }
 
 svg {

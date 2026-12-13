@@ -1,6 +1,10 @@
 ---
 title: "`repeating-radial-gradient()`"
 description: "Создаёт градиент из повторяющихся круговых или эллиптических узоров."
+baseline:
+  - group: gradients
+    features:
+      - css.types.gradient.repeating-radial-gradient
 authors:
   - inventoris
 related:
@@ -32,7 +36,7 @@ tags:
 }
 ```
 
-<iframe title="Базовый пример" src="demos/basic/" height="500"></iframe>
+<iframe title="Базовый пример" src="demos/basic/" height="540"></iframe>
 
 ## Как пишется
 
@@ -53,7 +57,7 @@ tags:
 }
 ```
 
-<iframe title="Пример аргументов" src="demos/example-of-arguments/" height="500"></iframe>
+<iframe title="Пример аргументов" src="demos/example-of-arguments/" height="540"></iframe>
 
 Функция `repeating-radial-gradient()` имеет несколько особенностей. Если не указать форму градиента в начале (`circle` или `ellipse`), то он будет иметь вид эллипса по умолчанию.
 
@@ -70,4 +74,4 @@ tags:
 }
 ```
 
-<iframe title="Пример без указания размеров" src="demos/without-sizes/" height="500"></iframe>
+<iframe title="Пример без указания размеров" src="demos/without-sizes/" height="540"></iframe>

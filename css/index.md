@@ -57,11 +57,17 @@ groups:
       - indeterminate
       - user-valid-invalid
       - any-link
+      - read-only
+      - scope-pseudo-class
+      - first
       - dir
       - blank
       - picture-in-picture
       - fullscreen
       - autofill
+      - past
+      - future
+      - current
   - name: 'Псевдоэлементы'
     items:
       - pseudoelements
@@ -236,6 +242,10 @@ groups:
       - word-spacing
       - word-wrap
       - writing-mode
+      - ruby-align
+      - ruby-position
+      - ruby-merge
+      - ruby-overhang
       - tab-size
   - name: 'Вариативные шрифты'
     items:

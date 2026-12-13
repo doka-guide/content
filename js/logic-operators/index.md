@@ -1,6 +1,12 @@
 ---
 title: "Логические операторы"
 description: "Объединяем несколько простых условий в одно сложное."
+baseline:
+  - group: javascript
+    features:
+      - javascript.operators.logical_and
+      - javascript.operators.logical_or
+      - javascript.operators.logical_not
 authors:
   - nlopin
 contributors:
@@ -49,7 +55,7 @@ if (isRegistered === true && orders > 1) {
 }
 ```
 
-<iframe title="Логическое И" src="demos/Lopinopulos-wLGJgz/" height="150"></iframe>
+<iframe title="Логическое И" src="demos/Lopinopulos-wLGJgz/" height="320"></iframe>
 
 Обычно для того, чтобы понять, как работают логические операторы, рисуют таблицу истинности. В ячейках — итоговое значение операции при соответствующих операндах:
 
@@ -74,7 +80,7 @@ if (isRegistered === true && orders > 1) {
 if (hasTicket || isInvited) { ... }
 ```
 
-<iframe title="Логическое ИЛИ" src="demos/Lopinopulos-VJjboW/" height="300"></iframe>
+<iframe title="Логическое ИЛИ" src="demos/Lopinopulos-VJjboW/" height="450"></iframe>
 
 <div class="article__table article__table_all-third">
 

@@ -10,7 +10,7 @@
   border: 1px solid currentColor;
   font-family: inherit;
   font-size: 1.6rem;
-  color: #FF6650;
+  color: #2E9AFF;
   text-decoration: none;
   background-color: transparent;
   transition: border 0.3s, color 0.3s;
@@ -24,7 +24,7 @@
 ```css
 .additional-btn:active,
 .additional-btn:hover {
-  color: #FF5050;
+  color: #FFFFFF;
   transition: none;
 }
 ```
@@ -34,8 +34,8 @@
 ```css
 .additional-btn:disabled {
   cursor: default;
-  color: #A44234;
+  color: rgb(46 154 255 / 0.4);
 }
 ```
 
-<iframe title="Стилизация состояний кнопок" src="../demos/buttons/" height="320"></iframe>
+<iframe title="Стилизация состояний кнопок" src="../demos/buttons/" height="350"></iframe>

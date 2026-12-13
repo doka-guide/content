@@ -1,10 +1,10 @@
 ---
 pinned:
-  - css/layer
-  - tools/structure-data-in-js
-  - html/semantics
-  - js/web-workers
-  - tools/algorithm-complexity
+  - js/using
+  - html/dialog
+  - css/linear-gradient
+  - css/container
+  - html/datalist
 ready:
   - a11y/live-region
   - a11y/screenreaders
@@ -23,6 +23,9 @@ ready:
   - html/doctype
   - html/div
   - html/head
+  - html/footer
+  - html/tables
+  - html/select
   - css/transform-function
   - css/keyframes
   - css/position
@@ -38,8 +41,9 @@ ready:
   - css/display
   - css/grid-guide
   - css/scrollbar-gutter
+  - css/web-colors
+  - css/animation
   - js/var-let
-  - js/boolean
   - js/function
   - js/function-context
   - js/infinite-scroll
@@ -47,104 +51,100 @@ ready:
   - js/deal-with-forms
   - js/execution-order
   - js/closures
-  - js/geolocation-api
-  - js/array-entries
-  - js/array-reduce-right
+  - js/events
+  - js/promise
   - tools/cors
   - tools/oop
   - tools/clean-architecture
-  - tools/agile
   - tools/markdown
-  - tools/network
-  - tools/bundlers
-  - tools/gitlab-ci-cd
-  - tools/cli
-  - tools/static-types
-  - tools/docker
   - tools/webpack
-  - tools/ci-cd
   - tools/how-the-browser-creates-pages
-  - tools/how-to-test-and-why
+  - tools/json
+  - tools/web-security
   - recipes/snow
-  - recipes/lets-encrypt-nginx
-  - recipes/progress
-  - recipes/character-counter
   - recipes/center
-  - recipes/ajax-form
   - recipes/popup
   - recipes/git-rebase-onto
+  - recipes/checkbox-radio-style
+  - html/a
+  - html/details
+  - css/stacking-context
+  - css/list-style-type
+  - css/transition
+  - js/window-open
+  - js/array-foreach
 active:
-  - css/layer
-  - tools/structure-data-in-js
-  - html/semantics
-  - js/web-workers
-  - tools/algorithm-complexity
-  - a11y/aria-hidden
-  - css/pseudoelements
-  - recipes/git-rebase-onto
-  - html/flow
-  - tools/webpack
-  - recipes/character-counter
-  - recipes/progress
-  - js/execution-order
-  - html/nav
-  - recipes/lets-encrypt-nginx
-  - css/scrollbar-gutter
-  - html/section
-  - html/input
-  - js/infinite-scroll
-  - recipes/center
+  - js/using
+  - html/dialog
+  - css/linear-gradient
+  - css/container
+  - html/datalist
+  - js/function
   - tools/how-the-browser-creates-pages
+  - tools/cors
+  - css/box-shadow
+  - js/array-foreach
+  - css/display
+  - recipes/git-rebase-onto
+  - a11y/css-impact-on-a11y
   - css/keyframes
-  - tools/agile
-  - html/article
-  - js/boolean
-  - tools/cli
-  - js/async-in-js
-  - js/array-entries
+  - js/window-open
+  - html/div
+  - recipes/popup
+  - css/animation
+  - tools/oop
+  - js/infinite-scroll
+  - css/web-colors
+  - html/img
+  - recipes/center
+  - css/media
+  - a11y/aria-intro
+  - tools/markdown
+  - a11y/aria-hidden
+  - css/specificity
+  - js/events
+  - css/custom-properties
+  - css/scrollbar-gutter
+  - js/var-let
+  - css/grid-guide
+  - html/flow
+  - html/section
+  - tools/clean-architecture
+  - js/closures
+  - css/transform-function
+  - js/function-context
+  - a11y/screenreaders
+  - css/stacking-context
+  - js/execution-order
+  - css/box-sizing
   - css/flexbox-guide
-  - tools/bundlers
+  - recipes/snow
+  - html/video
+  - html/doctype
+  - html/article
+  - html/tables
+  - js/deal-with-forms
+  - css/pseudoelements
+  - tools/web-security
+  - html/footer
+  - js/promise
+  - css/position
+  - tools/json
+  - css/box-model
+  - js/async-in-js
+  - css/list-style-type
+  - html/a
+  - html/select
+  - a11y/content-hidden
+  - recipes/checkbox-radio-style
+  - css/transition
+  - html/form
+  - html/nav
+  - html/details
+  - tools/webpack
+  - html/input
   - a11y/live-region
   - css/attr
-  - css/box-sizing
-  - js/closures
-  - js/var-let
-  - tools/how-to-test-and-why
-  - css/media
-  - tools/static-types
-  - html/form
-  - js/geolocation-api
-  - css/transform-function
-  - tools/cors
-  - tools/ci-cd
-  - css/custom-properties
-  - css/box-model
-  - tools/docker
-  - a11y/screenreaders
-  - html/video
-  - js/function-context
-  - tools/clean-architecture
-  - a11y/aria-intro
-  - css/position
-  - tools/gitlab-ci-cd
-  - a11y/content-hidden
-  - recipes/snow
-  - tools/network
-  - a11y/css-impact-on-a11y
-  - html/doctype
-  - tools/markdown
   - html/head
-  - css/specificity
-  - css/box-shadow
-  - recipes/ajax-form
-  - css/grid-guide
-  - css/display
-  - js/array-reduce-right
-  - html/img
-  - tools/oop
-  - html/div
-  - js/function
-  - recipes/popup
-  - js/deal-with-forms
 ---
 

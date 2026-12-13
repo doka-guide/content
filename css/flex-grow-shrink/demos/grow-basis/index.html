@@ -19,7 +19,7 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 10px 50px 100px;
+      padding: 30px 50px;
       background-color: #18191c;
       color: #ffffff;
       font-family: "Roboto", sans-serif;
@@ -45,6 +45,17 @@
       background-color: #F498AD;
       flex-grow: 1;
       flex-basis: 400px;
+    }
+
+    /* Ширины в примере заданы в px, поэтому на узком экране уменьшаем контейнер целиком */
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .container {
+        zoom: 0.5;
+      }
     }
   </style>
 </head>

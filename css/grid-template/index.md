@@ -19,11 +19,11 @@ tags:
 
 ## Кратко
 
-Шорткат для свойств [`grid-template-rows`](/css/grid-template-rows/), [`grid-template-columns`](/css/grid-template-columns/). Позволяет записать все значения в одну строку. Главное, после этого не запутаться при чтении 😅
+Шорткат для свойств [`grid-template-rows`](/css/grid-template-rows/), [`grid-template-columns`](/css/grid-template-columns/) и [`grid-template-areas`](/css/grid-template-areas/). Позволяет записать все значения в одну строку. Главное, после этого не запутаться при чтении 😅
 
 ## Пример
 
-Будет создано 4 ряда по 150 пикселей и три колонки: 1fr, 200 пикселей и 1fr по размерам:
+Создадим четыре ряда по 150 пикселей и три колонки размером `1fr`, 200 пикселей и `1fr`:
 
 ```css
 .container {

@@ -1,6 +1,10 @@
 ---
 title: "`.filter()`"
 description: "Фильтры для воды удерживают вредные частицы, а фильтр JS — плохие значения."
+baseline:
+  - group: array-iteration-methods
+    features:
+      - javascript.builtins.Array.filter
 authors:
   - windrushfarer
 contributors:
@@ -35,7 +39,9 @@ const evenOnly = nums.filter(function (n) {
 Результат будет `[2, 4, 6, 8, 10]`.
 
 ```js
-const languages = ["Java", "TypeScript", "C#", "JavaScript", "Julia"]
+const languages = [
+  "Java", "TypeScript", "C#", "JavaScript", "Julia"
+]
 
 const jLanguages = languages.filter(function (language) {
   return language.startsWith("J")
@@ -46,7 +52,7 @@ const jLanguages = languages.filter(function (language) {
 
 Интерактивный пример:
 
-<iframe title="Как работает Array.filter" src="demos/index/" height="890"></iframe>
+<iframe title="Как работает Array.filter" src="demos/index/" height="930"></iframe>
 
 ## Как пишется
 
@@ -108,7 +114,9 @@ nums.filter((num) => num >= 5)
 - `arr` — сам массив, который мы перебираем.
 
 ```js
-const languages = ["Java", "TypeScript", "C#", "JavaScript", "Julia"]
+const languages = [
+  "Java", "TypeScript", "C#", "JavaScript", "Julia"
+]
 
 languages.filter(function (item, index, arr) {
   console.log("Текущий элемент " + item)
