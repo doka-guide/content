@@ -4,6 +4,8 @@
 
 ## Декабрь 2026
 
+- 13 декабря, [Оператор `instanceof`](https://doka.guide/js/instanceof/), DrakesWeb, Алёна Батицкая
+- 13 декабря, [Оператор `typeof`](https://doka.guide/js/typeof/), DrakesWeb, Алёна Батицкая
 - 13 декабря, [`:first`](https://doka.guide/css/first/), DrakesWeb
 - 13 декабря, [`:scope`](https://doka.guide/css/scope-pseudo-class/), DrakesWeb
 - 9 декабря, [Горизонтальный скролл с тенями](https://doka.guide/recipes/horizontal-scroll-with-shadow/), Алекс Рассудихин, Алёна Батицкая
