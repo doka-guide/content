@@ -4,6 +4,7 @@
 
 ## Декабрь 2026
 
+- 13 декабря, [`:first`](https://doka.guide/css/first/), DrakesWeb
 - 13 декабря, [`:scope`](https://doka.guide/css/scope-pseudo-class/), DrakesWeb
 - 9 декабря, [Горизонтальный скролл с тенями](https://doka.guide/recipes/horizontal-scroll-with-shadow/), Алекс Рассудихин, Алёна Батицкая
 - 9 декабря, [`ruby-align`](https://doka.guide/css/ruby-align/), DrakesWeb
