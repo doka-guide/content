@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Демонстрация стилизации первой страницы при печати с помощью @page :first — :first — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    h1 {
+      margin-bottom: 17px;
+      font-weight: 500;
+      font-size: 1.625rem;
+    }
+
+    p {
+      margin: 7px 0;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+      background-color: #FFFFFF;
+      color: #333;
+      padding: 20px;
+      border-radius: 6px;
+    }
+
+    .page {
+      width: 100%;
+      border: 1px solid #E0E0E0;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: #FAFAFA;
+    }
+
+    .page:first-child {
+      border-color: #2E9AFF;
+      background: #E3F2FD;
+    }
+
+    .page:first-child::before {
+      content: "Первая страница (:first)";
+      display: block;
+      background: #2E9AFF;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .page:not(:first-child)::before {
+      content: "Обычная страница";
+      display: block;
+      background: #9E9E9E;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .page h2 {
+      font-size: 1.125rem;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .page p {
+      font-size: 0.875rem;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      .pages {
+        margin-top: 0;
+      }
+    }
+
+    /* Стили для печати */
+    @page :first {
+      margin-left: 8cm;
+      margin-top: 10cm;
+    }
+
+    @media print {
+      body {
+        display: block;
+        min-height: auto;
+        background: white;
+        color: black;
+        padding: 0;
+      }
+
+      .pages {
+        display: block;
+        margin-top: 0;
+        background: white;
+      }
+
+      .page {
+        break-after: page;
+        border: 1px solid #ccc;
+        background: white;
+      }
+
+      .page:last-of-type {
+        break-after: auto;
+      }
+
+      button {
+        display: none;
+      }
+    }
+
+    button {
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="pages">
+      <div class="page">
+        <h2>Первая страница</h2>
+        <p>Это первая страница документа. При печати у неё будут особые поля: 8 сантиметров слева и 10 сантиметров сверху.</p>
+      </div>
+
+      <div class="page">
+        <h2>Вторая страница</h2>
+        <p>Это вторая страница. Она будет напечатана с обычными полями, так как псевдокласс :first применяется только к первой странице.</p>
+      </div>
+
+      <div class="page">
+        <h2>Третья страница</h2>
+        <p>И третья страница также будет напечатана с обычными полями.</p>
+      </div>
+      <button onclick="window.print()">Напечатать страничку</button>
+    </div>
+  </div>
+</body>
+</html>

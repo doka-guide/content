@@ -59,6 +59,7 @@ groups:
       - any-link
       - read-only
       - scope-pseudo-class
+      - first
       - dir
       - blank
       - picture-in-picture
