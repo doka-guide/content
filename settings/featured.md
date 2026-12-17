@@ -1,18 +1,15 @@
 ---
 pinned:
-  - js/using
-  - html/dialog
-  - css/linear-gradient
-  - css/container
-  - html/datalist
+  - js/operators
+  - tools/mathml
+  - a11y/assistive-technologies
+  - recipes/horizontal-scroll-with-shadow
+  - css/property
 ready:
-  - a11y/live-region
   - a11y/screenreaders
   - a11y/aria-intro
   - a11y/aria-hidden
-  - a11y/css-impact-on-a11y
   - a11y/content-hidden
-  - html/section
   - html/img
   - html/article
   - html/form
@@ -40,13 +37,11 @@ ready:
   - css/box-model
   - css/display
   - css/grid-guide
-  - css/scrollbar-gutter
   - css/web-colors
   - css/animation
   - js/var-let
   - js/function
   - js/function-context
-  - js/infinite-scroll
   - js/async-in-js
   - js/deal-with-forms
   - js/execution-order
@@ -55,7 +50,6 @@ ready:
   - js/promise
   - tools/cors
   - tools/oop
-  - tools/clean-architecture
   - tools/markdown
   - tools/webpack
   - tools/how-the-browser-creates-pages
@@ -63,8 +57,6 @@ ready:
   - tools/web-security
   - recipes/snow
   - recipes/center
-  - recipes/popup
-  - recipes/git-rebase-onto
   - recipes/checkbox-radio-style
   - html/a
   - html/details
@@ -73,6 +65,16 @@ ready:
   - css/transition
   - js/window-open
   - js/array-foreach
+  - html/dialog
+  - css/linear-gradient
+  - css/pseudoclasses
+  - html/html
+  - html/tabindex
+  - css/outline
+  - js/element-touch
+  - html/label
+  - html/textarea
+  - css/filter-functions
 active:
   - js/using
   - html/dialog
