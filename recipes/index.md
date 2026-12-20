@@ -20,6 +20,7 @@ groups:
       - checkbox-radio-style
       - tooltip
       - skeleton
+      - horizontal-scroll-with-shadow
   - name: 'Работа с GitHub'
     items:
       - github-new-profile
