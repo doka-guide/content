@@ -13,6 +13,8 @@ groups:
       - for
       - expressions-vs-statements
       - operators
+      - typeof
+      - instanceof
       - ref-type-vs-value-type
       - function
       - closures

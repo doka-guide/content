@@ -106,6 +106,7 @@ groups:
       - svg-sprite
       - images-paste-methods
       - d
+      - iconic-fonts
   - name: 'Ссылки'
     items:
       - a

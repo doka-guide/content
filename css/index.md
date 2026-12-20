@@ -124,6 +124,8 @@ groups:
       - container
       - scope
       - view-transition
+      - function
+      - property
   - name: 'Глобальные ключевые слова'
     items:
       - global-keywords
@@ -163,6 +165,7 @@ groups:
       - transition-property
       - transition-timing-function
       - will-change
+      - scroll-timeline
   - name: 'Трансформации'
     items:
       - transform
@@ -429,6 +432,8 @@ groups:
       - root
       - var
       - pseudo-private-custom-property
+      - property
+      - function
   - name: 'Стили для печати'
     items:
       - page

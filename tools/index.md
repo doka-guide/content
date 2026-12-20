@@ -11,6 +11,7 @@ groups:
       - web-security
       - cms
       - site-readers
+      - what-happens-when-you-enter-url
 
   - name: Архитектура и хорошие практики
     items:
@@ -45,6 +46,7 @@ groups:
   - name: TypeScript и другие языки
     items:
       - static-types
+      - mathml
 
   - name: Как устроен браузер
     items:
