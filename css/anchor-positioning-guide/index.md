@@ -355,6 +355,29 @@ Anchor Positioning позволяет привязывать один и тот 
 
 Разбор такого тултипа — в рецепте «[Тултип](/recipes/tooltip/#adaptivnyy-na-osnove-popover-api-i-css-anchor-positioning)».
 
+## Якорь с `transform`
+
+Раньше таргет элемент не учитывал [`transform`](/css/transform/) у якоря. Если якорь сдвигали, поворачивали или увеличивали трансформацией, таргет элемент оставался на прежнем месте. Теперь Chrome, Edge и Safari учитывают трансформацию, и таргет элемент следует за якорем:
+
+```css
+.anchor {
+  anchor-name: --card;
+  transition: transform 0.3s;
+}
+
+.anchor:hover {
+  transform: translateY(-20px) scale(1.1);
+}
+
+.target {
+  position: absolute;
+  position-anchor: --card;
+  position-area: top;
+}
+```
+
+Проверить новое поведение можно условием `named-feature(anchor-position-follows-transforms)` в директиве [`@supports`](/css/supports/).
+
 ## Где применять?
 
 Anchor Positioning открывает перед разработчиками очень крутые возможности. То, что раньше было возможно только при помощи JavaScript, теперь можно описать декларативно на CSS. Всё зависит только от полёта вашей фантазии.

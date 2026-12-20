@@ -13,6 +13,8 @@ baseline:
       - css.properties.scroll-timeline-name
 authors:
   - drakesbot12
+contributors:
+  - solarrust
 keywords:
   - scroll timeline
   - scroll-driven animation
@@ -168,3 +170,14 @@ scroll-timeline: <name> <axis>;
 💡 Если анимацией управляет прокрутка ближайшего прокручиваемого предка, имя можно не придумывать. Анонимная шкала `animation-timeline: scroll()` даст тот же результат. Имя нужно, когда шкалу надо взять у конкретного контейнера.
 
 💡 Есть похожее свойство `view-timeline`. Оно привязывает анимацию не к прокрутке контейнера, а к тому, как сам элемент появляется в области видимости. Подробнее — в разделе [«Анимации по скроллу»](/css/animation/#animacii-po-skrollu) статьи про `animation`.
+
+💡 Иногда анимация идёт по шкале `view()`, а начать или закончить её нужно на краю прокрутки. Для этого с Chrome 147 у свойства `animation-range` есть диапазон `scroll`: `scroll 0%` — начало прокрутки контейнера, `scroll 100%` — конец. Здесь анимация идёт от начала прокрутки до `entry 0%` — момента, когда элемент начинает появляться во вьюпорте:
+
+```css
+.indicator {
+  animation-timeline: view();
+  animation-range: scroll 0% entry 0%;
+}
+```
+
+Пока диапазон `scroll` есть только в Chrome и Edge.

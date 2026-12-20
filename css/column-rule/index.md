@@ -7,6 +7,8 @@ baseline:
       - css.properties.column-rule
 authors:
   - xpleesid
+contributors:
+  - solarrust
 related:
   - css/border
   - css/columns
@@ -40,6 +42,24 @@ p {
 ```
 
 Прослеживается сходство со свойством [`border`](/css/border/). Действительно, межколоночная линия описывается так же, как и рамка.
+
+### Линии в гриде и флексбоксе
+
+Раньше `column-rule` работало только в многоколоночной вёрстке. С Chrome 149 линии рисуются и между колонками [грида](/css/grid-guide/) и [флексбокса](/css/flexbox-guide/). Для горизонтальных линий между рядами появилось свойство `row-rule`:
+
+```css
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  column-rule: 2px solid #ffd829;
+  row-rule: 1px dashed #ffd829;
+}
+```
+
+Шорткат `rule` задаёт обе линии сразу.
+
+Линии рисуются в промежутках, которые задаёт [`gap`](/css/gap/), и не меняют размеры элементов. Пока это работает только в Chrome и Edge. В остальных браузерах грид останется без линий.
 
 ## Пример
 

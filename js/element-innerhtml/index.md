@@ -7,6 +7,8 @@ baseline:
       - api.Element.innerHTML
 authors:
   - windrushfarer
+contributors:
+  - solarrust
 related:
   - tools/web-security
   - js/dom
@@ -98,7 +100,7 @@ document.body.innerHTML = divEl
 
 Если передать в `innerHTML` строку с тегом [`<script>`](/html/script/), то элемент успешно вставится в страницу, но скрипт, который содержится внутри, не исполнится. Но исполнить вредоносный код возможно и без тега `<script>`. Поэтому **не рекомендуется** вставлять с помощью `innerHTML` любой HTML из ненадёжных источников, например, полученный с неизвестного сервера.
 
-Так же не рекомендуется использовать `innerHTML`, если нужно просто изменить текст в элементе. Для этой задачи есть свойство [`innerText`](/js/element-innertext/) или [`textContent`](/js/element-textcontent/).
+Также не рекомендуется использовать `innerHTML`, если нужно просто изменить текст в элементе. Для этой задачи есть свойство [`innerText`](/js/element-innertext/) или [`textContent`](/js/element-textcontent/).
 
 ```js
 // Скрипт станет частью body, но не выполнится
@@ -108,5 +110,28 @@ document.body.innerHTML =
 // После вставки в HTML, картинка не загрузится,
 // и тогда сработает код из onerror
 document.body.innerHTML =
-'<img src="broken-link" onerror="alert("Теперь вы точно взломаны!")">'
+'<img src="broken-link" ' +
+'onerror="alert(\'Теперь вы точно взломаны!\')">'
 ```
+
+### `setHTML()` вместо `innerHTML`
+
+Если HTML всё-таки пришёл из ненадёжного источника, вставляйте его методом `setHTML()`. Он разбирает строку так же, как `innerHTML`, но перед вставкой вычищает опасное: теги `<script>`, [`<iframe>`](/html/iframe/), [`<object>`](/html/object/), [`<embed>`](/html/embed/), обработчики событий вроде `onerror` и ссылки с `javascript:`.
+
+```js
+const comment = '<b onclick="alert(1)">Привет!</b>'
+
+document.body.setHTML(comment)
+```
+
+В `<body>` окажется `<b>Привет!</b>`: обработчик `onclick` метод удалил. Что именно оставить, можно настроить вторым аргументом — объектом с полем `sanitizer`:
+
+```js
+const sanitizer = new Sanitizer({ elements: ['p', 'b'] })
+
+element.setHTML(html, { sanitizer })
+```
+
+`setHTML()` работает в Chrome и Edge с версии 146 и в Firefox с версии 148. В Safari метода пока нет.
+
+У метода есть пара — `setHTMLUnsafe()`. Он ничего не вычищает сам, если не передать ему в настройках объект `Sanitizer`. Используйте его только для разметки, которой доверяете.
