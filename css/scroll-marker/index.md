@@ -1,12 +1,10 @@
 ---
-title: "`::scroll-marker` и `::scroll-marker-group`"
+title: "`::scroll-marker`"
 description: "Делаем точки-индикаторы для карусели без JavaScript."
 baseline:
   - group: scroll-markers
     features:
       - css.selectors.scroll-marker
-      - css.selectors.scroll-marker-group
-      - css.properties.scroll-marker-group
 authors:
   - doka-dog
 keywords:
@@ -15,8 +13,8 @@ keywords:
   - маркеры прокрутки
   - точки карусели
 related:
+  - css/scroll-marker-group
   - css/scroll-snap-type
-  - css/scroll-behavior
   - css/content
 tags:
   - doka
@@ -25,7 +23,7 @@ tags:
 
 ## Кратко
 
-Псевдоэлемент `::scroll-marker` создаёт маркер прокрутки: нажатие на него прокручивает контейнер к нужному элементу. Свойство `scroll-marker-group` создаёт псевдоэлемент `::scroll-marker-group`, в который попадают все маркеры.
+Псевдоэлемент `::scroll-marker` создаёт маркер прокрутки: нажатие на него прокручивает контейнер к нужному элементу. Все маркеры попадают в группу [`::scroll-marker-group`](/css/scroll-marker-group/).
 
 ```css
 .carousel {
@@ -63,12 +61,7 @@ tags:
 
 ## Как пишется
 
-Маркер появится, только если задать ему свойство [`content`](/css/content/).
+После селектора поставьте два двоеточия и ключевое слово `scroll-marker`. Маркер появится, если выполнены оба условия:
 
-Значения `scroll-marker-group`:
-
-- `none` — группы маркеров нет (значение по умолчанию);
-- `before` — группа стоит перед контейнером;
-- `after` — группа стоит после контейнера.
-
-К `before` и `after` можно добавить режим. С `links` маркеры ведут себя как ссылки, с `tabs` — как вкладки.
+- у маркера задано свойство [`content`](/css/content/);
+- у контейнера с прокруткой свойство `scroll-marker-group` не равно `none`.

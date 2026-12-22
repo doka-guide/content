@@ -70,6 +70,12 @@ groups:
       - current
       - navigation-source
       - playing
+      - paused
+      - seeking
+      - buffering
+      - stalled
+      - muted
+      - volume-locked
       - open
   - name: 'Псевдоэлементы'
     items:
@@ -89,6 +95,7 @@ groups:
       - file-selector-button
       - target-text
       - scroll-marker
+      - scroll-marker-group
   - name: 'Функции'
     items:
       - attr
@@ -117,6 +124,7 @@ groups:
       - contrast-color
       - calc-size
       - sibling-index
+      - sibling-count
       - progress
   - name: 'Директивы'
     items:
@@ -184,6 +192,7 @@ groups:
       - animation-timeline
       - view-timeline
       - offset
+      - timeline-trigger
   - name: 'Трансформации'
     items:
       - transform
@@ -271,9 +280,11 @@ groups:
       - tab-size
       - text-fit
       - hyphenate-character
+      - hyphenate-limit-chars
       - text-emphasis
       - text-combine-upright
       - ascent-override
+      - descent-override
       - initial-letter
   - name: 'Вариативные шрифты'
     items:
@@ -308,7 +319,9 @@ groups:
       - frame-sizing
       - calc-size
       - contain-intrinsic-size
-      - intrinsic-size
+      - min-content
+      - max-content
+      - fit-content
   - name: 'Позиционирование'
     items:
       - position
@@ -351,6 +364,7 @@ groups:
       - flex-wrap
       - order
       - row-rule
+      - rule
   - name: 'Гриды'
     items:
       - grid-guide
@@ -365,6 +379,7 @@ groups:
       - grid-template-columns
       - grid-template-rows
       - row-rule
+      - rule
   - name: 'Выравнивание блоков'
     items:
       - justify-content
@@ -395,6 +410,7 @@ groups:
       - read-write
       - field-sizing
       - caret
+      - caret-shape
   - name: '!important'
     items:
       - important
@@ -414,6 +430,7 @@ groups:
     items:
       - float
       - shape-margin
+      - shape-image-threshold
   - name: 'Работа с изображениями'
     items:
       - object-fit
@@ -464,6 +481,7 @@ groups:
       - scrollbar-width
       - zoom
       - scroll-marker
+      - scroll-marker-group
       - scroll-axis-lock
       - overflow-anchor
   - name: 'SVG'
@@ -490,6 +508,7 @@ groups:
       - columns
       - column-count
       - column-width
+      - column-height
       - column-fill
       - column-span
       - column-rule
@@ -500,6 +519,7 @@ groups:
       - border-collapse
       - border-spacing
       - row-rule
+      - rule
       - column-wrap
   - name: 'Счётчики'
     items:

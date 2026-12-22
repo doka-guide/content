@@ -1,11 +1,10 @@
 ---
-title: "`timeline-trigger` и `animation-trigger`"
-description: "Запускаем анимацию, когда элемент доходит до нужной точки прокрутки."
+title: "`animation-trigger`"
+description: "Запускаем анимацию по триггеру, например при прокрутке до элемента."
 baseline:
   - group: scroll-triggered-animations
     features:
       - css.properties.animation-trigger
-      - css.properties.timeline-trigger
 authors:
   - doka-dog
 keywords:
@@ -13,8 +12,8 @@ keywords:
   - анимация по триггеру
   - появление при скролле
 related:
+  - css/timeline-trigger
   - css/animation
-  - css/scroll-timeline
   - css/keyframes
 tags:
   - doka
@@ -23,21 +22,19 @@ tags:
 
 ## Кратко
 
-Свойства `timeline-trigger` и `animation-trigger` запускают анимацию, когда элемент попадает в заданный диапазон прокрутки. Дальше анимация идёт по времени, а не следует за прокруткой.
+Свойство `animation-trigger` связывает анимацию с триггером. Анимация начнётся, когда триггер сработает, и дальше пойдёт по времени, а не вслед за прокруткой.
 
 ```css
 .card {
-  animation: appear 0.5s both;
   timeline-trigger: --card view();
+  animation: appear 0.5s both;
   animation-trigger: --card play-forwards play-backwards;
 }
 ```
 
 ## Как пишется
 
-Свойство `timeline-trigger` создаёт триггер. В нём указывают имя с двумя дефисами в начале и [шкалу анимации](/css/animation-timeline/), например `view()`. После шкалы можно задать диапазон, в котором триггер срабатывает.
-
-Свойство `animation-trigger` связывает анимацию с триггером. После имени триггера идут одно или два действия: первое — для входа в диапазон, второе — для выхода из него.
+Сначала указывают имя триггера, который создали свойством [`timeline-trigger`](/css/timeline-trigger/). После имени идут одно или два действия: первое — когда триггер срабатывает, второе — когда перестаёт быть активным.
 
 - `none` — ничего не делать;
 - `play` — запустить анимацию;
@@ -47,3 +44,5 @@ tags:
 - `pause` — поставить анимацию на паузу;
 - `replay` — проиграть анимацию с начала;
 - `reset` — вернуть анимацию в начальное состояние.
+
+Если вместо имени и действий написать `none`, анимация не будет зависеть от триггера. Это значение по умолчанию.

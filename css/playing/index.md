@@ -1,28 +1,21 @@
 ---
-title: "`:playing`, `:paused`, `:muted` и другие"
-description: "Стилизуем аудио и видео в зависимости от того, что с ними происходит."
+title: "`:playing`"
+description: "Выбираем аудио и видео, которые сейчас воспроизводятся."
 baseline:
   - group: media-pseudos
     features:
       - css.selectors.playing
-      - css.selectors.paused
-      - css.selectors.seeking
-      - css.selectors.buffering
-      - css.selectors.stalled
-      - css.selectors.muted
-      - css.selectors.volume-locked
 authors:
   - doka-dog
 keywords:
   - состояние плеера
   - видеоплеер
   - аудиоплеер
-  - пауза
   - воспроизведение
 related:
+  - css/paused
   - html/video
   - html/audio
-  - css/pseudoclasses
 tags:
   - doka
   - placeholder
@@ -30,22 +23,16 @@ tags:
 
 ## Кратко
 
-Эти псевдоклассы выбирают элементы [`<audio>`](/html/audio/) и [`<video>`](/html/video/) по состоянию воспроизведения. С ними не нужно переключать классы вроде `.is-playing` из JavaScript.
+Псевдокласс `:playing` выбирает [`<audio>`](/html/audio/) и [`<video>`](/html/video/), которые сейчас воспроизводятся. С ним не нужно переключать классы вроде `.is-playing` из JavaScript.
 
 ```css
-.player:has(video:paused) .play-icon {
-  display: block;
+video:playing {
+  outline: 4px solid tomato;
 }
 ```
 
 ## Как пишется
 
-- `:playing` — медиа воспроизводится;
-- `:paused` — медиа стоит на паузе или ещё не запущено;
-- `:seeking` — идёт перемотка к другому моменту;
-- `:buffering` — данных не хватает, браузер их загружает;
-- `:stalled` — браузер пытается загрузить данные, но они не приходят;
-- `:muted` — звук выключен;
-- `:volume-locked` — громкость нельзя изменить со страницы.
+После селектора поставьте двоеточие и ключевое слово `playing`.
 
-Во время `:buffering` и `:stalled` элемент по-прежнему подходит под `:playing`: пользователь не ставил его на паузу.
+Псевдокласс работает и тогда, когда воспроизведение прервалось само, например из-за медленной сети. Пользователь не ставил медиа на паузу, поэтому браузер считает, что оно воспроизводится.

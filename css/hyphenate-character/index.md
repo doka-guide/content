@@ -1,13 +1,10 @@
 ---
-title: "`hyphenate-character` и `hyphenate-limit-chars`"
-description: "Выбираем знак переноса и запрещаем переносить короткие слова."
+title: "`hyphenate-character`"
+description: "Выбираем знак, который браузер ставит при переносе слова."
 baseline:
   - group: hyphenate-character
     features:
       - css.properties.hyphenate-character
-  - group: hyphenate-limit-chars
-    features:
-      - css.properties.hyphenate-limit-chars
 authors:
   - doka-dog
 keywords:
@@ -16,8 +13,8 @@ keywords:
   - дефис при переносе
 related:
   - css/hyphens
+  - css/hyphenate-limit-chars
   - css/overflow-wrap
-  - css/word-break
 tags:
   - doka
   - placeholder
@@ -25,27 +22,16 @@ tags:
 
 ## Кратко
 
-Оба свойства настраивают переносы, которые включает [`hyphens`](/css/hyphens/). Свойство `hyphenate-character` задаёт знак в конце строки, а `hyphenate-limit-chars` — минимальную длину слова и его частей.
+Свойство `hyphenate-character` задаёт знак, который стоит в конце строки при переносе слова. Сами переносы включает свойство [`hyphens`](/css/hyphens/).
 
 ```css
 p {
   hyphens: auto;
   hyphenate-character: "~";
-  hyphenate-limit-chars: 8 3 3;
 }
 ```
 
 ## Как пишется
 
-Значения `hyphenate-character`:
-
 - `auto` — знак выбирает браузер по языку текста (значение по умолчанию);
 - строка в кавычках — свой знак переноса.
-
-В `hyphenate-limit-chars` указывают от одного до трёх значений:
-
-1. минимальная длина слова, которое можно переносить;
-1. минимум символов до переноса;
-1. минимум символов после переноса.
-
-Вместо любого числа можно написать `auto` — тогда значение подберёт браузер.
