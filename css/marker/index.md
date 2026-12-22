@@ -81,7 +81,7 @@ li::marker {
 
 Только следующие CSS-свойства применяются к маркерному полю:
 
-- свойства `text-combine-upright`, `unicode-bidi` и `direction`;
+- свойства [`text-combine-upright`](/css/text-combine-upright/), `unicode-bidi` и `direction`;
 - свойство [`content`](/css/content/);
 - все свойства [анимации](/css/animation/) и [переходов](/css/transition/).
 

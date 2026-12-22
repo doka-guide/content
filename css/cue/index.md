@@ -90,7 +90,7 @@ video::cue {
 - шрифтовые свойства: [`font`](/css/font/), `font-*`
 - [`outline`](/css/outline/), `outline-*`
 - `ruby-position`
-- `text-combine-upright`
+- [`text-combine-upright`](/css/text-combine-upright/)
 - [`text-decoration`](/css/text-decoration/), `text-decoration-*`
 - [`text-shadow`](/css/text-shadow/)
 - [`visibility`](/css/visibility/)

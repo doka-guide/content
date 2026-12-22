@@ -68,6 +68,15 @@ groups:
       - past
       - future
       - current
+      - navigation-source
+      - playing
+      - paused
+      - seeking
+      - buffering
+      - stalled
+      - muted
+      - volume-locked
+      - open
   - name: 'Псевдоэлементы'
     items:
       - pseudoelements
@@ -85,6 +94,8 @@ groups:
       - cue
       - file-selector-button
       - target-text
+      - scroll-marker
+      - scroll-marker-group
   - name: 'Функции'
     items:
       - attr
@@ -108,6 +119,13 @@ groups:
       - color-mix
       - env
       - shape-function
+      - alpha
+      - random
+      - contrast-color
+      - calc-size
+      - sibling-index
+      - sibling-count
+      - progress
   - name: 'Директивы'
     items:
       - font-face
@@ -136,6 +154,10 @@ groups:
       - color-function
       - light-dark
       - color-mix
+      - alpha
+      - contrast-color
+      - forced-color-adjust
+      - color-gamut
   - name: 'Тёмная тема'
     items:
       - color-scheme
@@ -166,6 +188,11 @@ groups:
       - transition-timing-function
       - will-change
       - scroll-timeline
+      - animation-trigger
+      - animation-timeline
+      - view-timeline
+      - offset
+      - timeline-trigger
   - name: 'Трансформации'
     items:
       - transform
@@ -180,6 +207,7 @@ groups:
       - rotate
       - scale-function
       - skew-function
+      - offset
   - name: 'Фон'
     items:
       - background
@@ -250,6 +278,14 @@ groups:
       - ruby-merge
       - ruby-overhang
       - tab-size
+      - text-fit
+      - hyphenate-character
+      - hyphenate-limit-chars
+      - text-emphasis
+      - text-combine-upright
+      - ascent-override
+      - descent-override
+      - initial-letter
   - name: 'Вариативные шрифты'
     items:
       - font-feature-settings
@@ -267,6 +303,8 @@ groups:
       - font-variant-numeric
       - font-variant-position
       - font-variation-settings
+      - font-variant-emoji
+      - font-palette
   - name: 'Размеры и отступы'
     items:
       - width
@@ -277,6 +315,13 @@ groups:
       - min
       - max
       - logical-properties
+      - margin-trim
+      - frame-sizing
+      - calc-size
+      - contain-intrinsic-size
+      - min-content
+      - max-content
+      - fit-content
   - name: 'Позиционирование'
     items:
       - position
@@ -318,6 +363,8 @@ groups:
       - flex-shrink
       - flex-wrap
       - order
+      - row-rule
+      - rule
   - name: 'Гриды'
     items:
       - grid-guide
@@ -331,6 +378,8 @@ groups:
       - grid-template-areas
       - grid-template-columns
       - grid-template-rows
+      - row-rule
+      - rule
   - name: 'Выравнивание блоков'
     items:
       - justify-content
@@ -359,6 +408,9 @@ groups:
       - indeterminate
       - read-only
       - read-write
+      - field-sizing
+      - caret
+      - caret-shape
   - name: '!important'
     items:
       - important
@@ -372,9 +424,13 @@ groups:
   - name: 'Переполнение'
     items:
       - overflow
+      - overflow-clip-margin
+      - overflow-anchor
   - name: 'Обтекаемость'
     items:
       - float
+      - shape-margin
+      - shape-image-threshold
   - name: 'Работа с изображениями'
     items:
       - object-fit
@@ -404,6 +460,8 @@ groups:
       - outline-width
       - box-shadow
       - text-shadow
+      - border-shape
+      - border-image-source
   - name: 'Интерфейс и взаимодействия'
     items:
       - cursor
@@ -422,6 +480,10 @@ groups:
       - scrollbar-gutter
       - scrollbar-width
       - zoom
+      - scroll-marker
+      - scroll-marker-group
+      - scroll-axis-lock
+      - overflow-anchor
   - name: 'SVG'
     items:
       - fill
@@ -446,6 +508,7 @@ groups:
       - columns
       - column-count
       - column-width
+      - column-height
       - column-fill
       - column-span
       - column-rule
@@ -455,6 +518,9 @@ groups:
       - caption-side
       - border-collapse
       - border-spacing
+      - row-rule
+      - rule
+      - column-wrap
   - name: 'Счётчики'
     items:
       - css-counters
