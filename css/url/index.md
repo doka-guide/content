@@ -56,7 +56,7 @@ div {
   - [`background`](/css/background/);
   - [`background-image`](/css/background-image/);
   - [`border-image`](/css/border-image/);
-  - `border-image-source`;
+  - [`border-image-source`](/css/border-image-source/);
   - [`content`](/css/content/);
   - [`cursor`](/css/cursor/);
   - [`filter`](/css/filter/);
