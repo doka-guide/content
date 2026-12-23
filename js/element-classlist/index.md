@@ -9,6 +9,7 @@ authors:
   - windrushfarer
 contributors:
   - nlopin
+  - solarrust
 keywords:
   - className
 related:
@@ -54,7 +55,7 @@ console.log(button.classList[0])
 
 ## Как пишется
 
-У `classList` есть множество методов, но мы рассмотрим только часто используемые.
+В `classList` лежит объект [`DOMTokenList`](https://dom.spec.whatwg.org/#interface-domtokenlist). Это список слов, которые в HTML записаны через пробел. Сначала разберём методы, которые меняют и проверяют классы, а потом те, что помогают прочитать весь список.
 
 ### `classList.add()`
 
@@ -114,7 +115,7 @@ console.log(button.classList[0])
 const elem = document.querySelector('div.banner')
 
 // Убираем классы hidden и animated
-button.classList.remove('hidden', 'animated')
+elem.classList.remove('hidden', 'animated')
 ```
 
 ### `classList.replace()`
@@ -124,7 +125,7 @@ button.classList.remove('hidden', 'animated')
 - название класса, который нужно заменить;
 - название класса, на что нужно заменить.
 
-После выполнения `replace()` возвращает [boolean-значение](/js/boolean/), которые сообщает нам об успешности операции:
+После выполнения `replace()` возвращает [boolean-значение](/js/boolean/), которое сообщает нам об успешности операции:
 
 - `true` если класс был заменён;
 - `false` если ничего не изменилось.
@@ -139,8 +140,8 @@ console.log(result)
 // true, класс успешно заменился на visible
 
 // Попробуем заменить ещё раз
-const resultAgain = button.classList.replace('hidden', 'visible')
-console.log(result)
+const again = button.classList.replace('hidden', 'visible')
+console.log(again)
 // false, потому что ничего не изменилось
 ```
 
@@ -165,7 +166,8 @@ button.classList.toggle('hidden')
 // На кнопке есть класс submit
 const button = document.querySelector('button.submit')
 
-// Передаём вторым аргументом false, и будет работать как remove()
+// Передаём вторым аргументом false,
+// и будет работать как remove()
 button.classList.toggle('submit', false)
 console.log(button.classList[0])
 // undefined, потому что класса больше нет
@@ -193,6 +195,91 @@ console.log(isVisible)
 const isHidden = button.classList.contains('hidden')
 console.log(isHidden)
 // true, класс 'hidden' у кнопки присутствует
+```
+
+### `classList.length` и `classList.item()`
+
+Свойство `length` хранит количество классов, а метод `item()` возвращает класс по его номеру. Нумерация начинается с нуля.
+
+Предположим, что в HTML есть элемент `<div class="banner hidden">...</div>`:
+
+```js
+const element = document.querySelector('div.banner')
+
+console.log(element.classList.length)
+// 2
+
+console.log(element.classList.item(0))
+// 'banner'
+```
+
+То же самое можно записать через квадратные скобки: `element.classList[0]`. Разница видна, только если класса с таким номером нет: `item()` вернёт [`null`](/js/null-primitive/), а квадратные скобки — [`undefined`](/js/undefined/).
+
+```js
+console.log(element.classList.item(5))
+// null
+
+console.log(element.classList[5])
+// undefined
+```
+
+### `classList.value` и `classList.toString()`
+
+Свойство `value` хранит все классы одной строкой, как в атрибуте `class`. Метод `toString()` возвращает ту же строку.
+
+```js
+// В HTML: <div class="banner hidden">...</div>
+const element = document.querySelector('div.banner')
+
+console.log(element.classList.value)
+// 'banner hidden'
+
+console.log(element.classList.toString())
+// 'banner hidden'
+```
+
+Если записать в `value` новую строку, она заменит все прежние классы:
+
+```js
+element.classList.value = 'banner visible'
+
+console.log(element.className)
+// 'banner visible'
+```
+
+### `classList.forEach()`
+
+Метод вызывает переданную функцию для каждого класса:
+
+```js
+// В HTML: <div class="banner hidden">...</div>
+const element = document.querySelector('div.banner')
+
+element.classList.forEach((className) => {
+  console.log(className)
+})
+// 'banner'
+// 'hidden'
+```
+
+Подойдёт и цикл [`for...of`](/js/for-of/). А методы `keys()`, `values()` и `entries()` вернут [итераторы](/js/iterator/) по номерам, классам и парам из номера и класса.
+
+### `classList.supports()`
+
+Метод проверяет, знает ли браузер указанное значение атрибута. У `class` списка допустимых значений нет, поэтому вызов всегда заканчивается ошибкой:
+
+```js
+element.classList.supports('banner')
+// TypeError
+```
+
+Метод пригодится для атрибутов, у которых такой список есть. Например, для `rel` у [`<link>`](/html/link/). Его значения лежат в свойстве `relList`, это тоже `DOMTokenList`:
+
+```js
+const link = document.createElement('link')
+
+console.log(link.relList.supports('preload'))
+// true, если браузер умеет предзагружать ресурсы
 ```
 
 ### Имена классов
