@@ -45,13 +45,25 @@ tags:
 <div class="wrapper">
   <ul class="social">
     <li class="social__item twitter">
-      <a href="https://twitter.com/username" class="social__link" aria-label="Twitter"></a>
+      <a
+        href="https://twitter.com/username"
+        class="social__link"
+        aria-label="Twitter"
+      ></a>
     </li>
     <li class="social__item fb">
-      <a href="https://www.facebook.com/username" class="social__link" aria-label="Facebook"></a>
+      <a
+        href="https://www.facebook.com/username"
+        class="social__link"
+        aria-label="Facebook"
+      ></a>
     </li>
     <li class="social__item youtube">
-      <a href="https://www.youtube.com/@username" class="social__link" aria-label="YouTube"></a>
+      <a
+        href="https://www.youtube.com/@username"
+        class="social__link"
+        aria-label="YouTube"
+      ></a>
     </li>
   </ul>
 </div>
@@ -118,6 +130,7 @@ tags:
 - `inline-block` — элемент стоит в строке, как строчный, но ему можно задать ширину и высоту, как блочному.
 - `flex` — элемент становится флекс-контейнером, ведёт себя как блочный, а дочерние элементы становятся флекс-элементами. Подробнее — в статье «[Гайд по flexbox](/css/flexbox-guide/)».
 - `grid` — элемент становится грид-контейнером. Снаружи грид-контейнер ведёт себя как блочный элемент. Дочерние элементы раскладываются по сетке. Подробнее — в статье «[Гайд по grid](/css/grid-guide/)».
+- `contents` — элемент пропадает из раскладки, а его дочерние элементы встают на его место. Подробнее — в разделе «[Значение `contents`](#znachenie-contents)».
 
 Переключайте значения и смотрите, как меняется раскладка. В демке `block`, `inline` и `inline-block` задаём самим элементам, а `flex` и `grid` — их родителю:
 
@@ -126,6 +139,63 @@ tags:
 Остальные значения можно посмотреть в [спецификации](https://www.w3.org/TR/css-display-3/#the-display-properties).
 
 Это свойство можно применить к любому HTML-элементу.
+
+### Значение `contents`
+
+Флексы и гриды раскладывают только прямых потомков. Если между контейнером и элементами есть обёртка, в раскладку попадёт она, а не её содержимое. `display: contents` убирает обёртку из раскладки, но оставляет в HTML.
+
+Представим форму, где каждая подпись лежит в одном `<div>` со своим полем:
+
+```html
+<form class="form">
+  <div class="field">
+    <label for="name">Имя</label>
+    <input id="name">
+  </div>
+  <div class="field">
+    <label for="city">Любимый город</label>
+    <input id="city">
+  </div>
+  <div class="field">
+    <label for="food">Еда</label>
+    <input id="food">
+  </div>
+</form>
+```
+
+Выстроим подписи и поля в две колонки, общие для всей формы:
+
+```css
+.form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: contents;
+}
+```
+
+Теперь в сетке стоят `<label>` и `<input>`, а не `<div>`. Розовый фон в демке задан обёрткам. Переключите значение и посмотрите, что изменится:
+
+<iframe title="Демо: форма с display: contents и без него" src="demos/contents/" height="500"></iframe>
+
+Что важно знать:
+
+- Фон, рамка, отступы и размеры у элемента с `contents` не работают, потому что своего блока у него нет.
+- Наследуемые свойства, например [`color`](/css/color/) и [`font-size`](/css/font-size/), по-прежнему передаются дочерним элементам.
+- Селектор `.form > label` ничего не найдёт: в разметке между ними остался `<div>`.
+- Псевдоэлементы [`::before`](/css/before/) и [`::after`](/css/after/) продолжают работать и тоже встают в сетку.
+- [`<img>`](/html/img/), [`<input>`](/html/input/) и похожие элементы с `contents` пропадают со страницы, как с `display: none`. Safari пока ведёт себя иначе.
+
+<aside>
+
+☝️ Не задавайте `display: contents` ссылкам и кнопкам: до них нельзя будет добраться с клавиатуры. Подробнее — в статье «[Влияние CSS на доступность](/a11y/css-impact-on-a11y/#display-contents)».
+
+</aside>
+
+Если обёртке нужны фон и отступы, а её содержимому — сетка родителя, используйте [`subgrid`](/css/grid-template-columns/).
 
 ### Двухкомпонентный синтаксис
 

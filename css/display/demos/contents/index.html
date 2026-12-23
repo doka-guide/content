@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Форма с display: contents и без него — display — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 28px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      border: 2px solid #2E9AFF;
+      border-radius: 6px;
+      padding: 8px 14px;
+      background-color: transparent;
+      color: #FFFFFF;
+      font-family: "Roboto Mono", monospace;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .button[aria-pressed="true"] {
+      background-color: #2E9AFF;
+      color: #000000;
+    }
+
+    .button:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .form {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      border: 2px dashed #FFFFFF;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .field {
+      border-radius: 6px;
+      padding: 10px;
+      background-color: #F498AD;
+      color: #000000;
+    }
+
+    .label {
+      display: block;
+      padding: 0 0 6px;
+    }
+
+    .input {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #FFFFFF;
+      border-radius: 6px;
+      padding: 8px 12px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .form[data-mode="contents"] .field {
+      display: contents;
+    }
+
+    .form[data-mode="contents"] .label {
+      border-radius: 6px;
+      padding: 9px 12px;
+      background-color: #2E9AFF;
+    }
+
+    .form[data-mode="contents"] .input {
+      border: 2px solid #2E9AFF;
+    }
+
+    .note {
+      min-height: 3em;
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .note code {
+      font-family: "Roboto Mono", monospace;
+      font-size: 15px;
+    }
+
+    .note .wrappers {
+      color: #F498AD;
+    }
+
+    .note .children {
+      color: #2E9AFF;
+    }
+
+    .form[data-mode="block"] ~ .note .contents-text,
+    .form[data-mode="contents"] ~ .note .block-text {
+      display: none;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px 20px;
+        gap: 20px;
+      }
+
+      .controls {
+        gap: 6px;
+      }
+
+      .button {
+        padding: 6px 7px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <button class="button" type="button" aria-pressed="true" data-mode="block">display: block</button>
+    <button class="button" type="button" aria-pressed="false" data-mode="contents">display: contents</button>
+  </div>
+
+  <form class="form" data-mode="block">
+    <div class="field">
+      <label class="label" for="name">Имя</label>
+      <input class="input" id="name">
+    </div>
+    <div class="field">
+      <label class="label" for="city">Любимый город</label>
+      <input class="input" id="city">
+    </div>
+    <div class="field">
+      <label class="label" for="food">Еда</label>
+      <input class="input" id="food">
+    </div>
+  </form>
+
+  <p class="note" aria-live="polite">
+    <span class="block-text">В сетку встали три обёртки <code class="wrappers">&lt;div&gt;</code>. Подписи и поля остались внутри них</span>
+    <span class="contents-text">Обёрток в раскладке нет. В сетку встали подписи <code class="children">&lt;label&gt;</code> и поля <code class="children">&lt;input&gt;</code></span>
+  </p>
+
+  <script>
+    const target = document.querySelector('.form')
+    const buttons = document.querySelectorAll('.button')
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        target.dataset.mode = button.dataset.mode
+        buttons.forEach((item) => {
+          item.setAttribute('aria-pressed', item === button)
+        })
+      })
+    })
+  </script>
+</body>
+</html>

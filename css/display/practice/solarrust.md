@@ -31,7 +31,9 @@
 >
   Показать подсказку
 </button>
-<p class="note" id="note">Теперь ты читаешь скрытую подсказку! 🎉</p>
+<p class="note" id="note">
+  Теперь ты читаешь скрытую подсказку! 🎉
+</p>
 ```
 
 ```css
@@ -62,7 +64,9 @@ const note = document.querySelector('.note')
 button.addEventListener('click', () => {
   const isOpen = note.classList.toggle('is-open')
   button.setAttribute('aria-expanded', isOpen)
-  button.textContent = isOpen ? 'Спрятать подсказку' : 'Показать подсказку'
+  button.textContent = isOpen
+    ? 'Спрятать подсказку'
+    : 'Показать подсказку'
 })
 ```
 
