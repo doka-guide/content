@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Схлопывание отступов — margin — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      border: 2px solid #2E9AFF;
+      border-radius: 6px;
+      padding: 8px 14px;
+      background-color: transparent;
+      color: #FFFFFF;
+      font-family: "Roboto Mono", monospace;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .button[aria-pressed="true"] {
+      background-color: #2E9AFF;
+      color: #000000;
+    }
+
+    .button:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .examples {
+      width: 100%;
+      max-width: 640px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .title {
+      margin-bottom: 16px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .page {
+      display: flow-root;
+      background-color: rgb(244 152 173 / 0.35);
+    }
+
+    .block {
+      padding: 14px;
+      background-color: #2E9AFF;
+      color: #000000;
+      font-size: 14px;
+    }
+
+    .first {
+      margin-bottom: 30px;
+    }
+
+    .second {
+      margin-top: 50px;
+    }
+
+    .parent {
+      background-color: #575C66;
+    }
+
+    .child {
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+
+    .legend {
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .examples[data-mode="flow-root"] .wrapper,
+    .examples[data-mode="flow-root"] .parent {
+      display: flow-root;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <button class="button" type="button" aria-pressed="true" data-mode="block">display: block</button>
+    <button class="button" type="button" aria-pressed="false" data-mode="flow-root">display: flow-root</button>
+  </div>
+
+  <div class="examples" data-mode="block">
+    <section>
+      <h2 class="title">Соседи: 30 и 50 пикселей</h2>
+      <div class="page">
+        <div class="wrapper">
+          <div class="block first">margin-bottom: 30px</div>
+        </div>
+        <div class="wrapper">
+          <div class="block second">margin-top: 50px</div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2 class="title">Родитель и дочерний элемент</h2>
+      <div class="page">
+        <div class="parent">
+          <div class="block child">margin: 40px 0</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="legend">Розовый — фон страницы, серый — фон родителя</p>
+
+  <script>
+    const target = document.querySelector('.examples')
+    const buttons = document.querySelectorAll('.button')
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        target.dataset.mode = button.dataset.mode
+        buttons.forEach((item) => {
+          item.setAttribute('aria-pressed', item === button)
+        })
+      })
+    })
+  </script>
+</body>
+</html>
