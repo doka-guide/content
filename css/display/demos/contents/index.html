@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Форма с display: contents и без него — display — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      border: 2px solid #2E9AFF;
+      border-radius: 6px;
+      padding: 8px 14px;
+      background-color: transparent;
+      color: #FFFFFF;
+      font-family: "Roboto Mono", monospace;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .button[aria-pressed="true"] {
+      background-color: #2E9AFF;
+      color: #000000;
+    }
+
+    .button:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .form {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 16px;
+      border: 2px dashed #2E9AFF;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .field {
+      display: contents;
+      border-radius: 6px;
+      padding: 10px;
+      background-color: #F498AD;
+      color: #000000;
+    }
+
+    .form[data-mode="contents"] .field {
+      color: inherit;
+    }
+
+    .form[data-mode="block"] .field {
+      display: block;
+    }
+
+    .input {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #FFFFFF;
+      border-radius: 6px;
+      padding: 8px 12px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <button class="button" type="button" aria-pressed="true" data-mode="contents">display: contents</button>
+    <button class="button" type="button" aria-pressed="false" data-mode="block">display: block</button>
+  </div>
+
+  <form class="form" data-mode="contents">
+    <div class="field">
+      <label for="name">Имя</label>
+      <input class="input" id="name">
+    </div>
+    <div class="field">
+      <label for="city">Любимый город</label>
+      <input class="input" id="city">
+    </div>
+    <div class="field">
+      <label for="food">Еда</label>
+      <input class="input" id="food">
+    </div>
+  </form>
+
+  <script>
+    const target = document.querySelector('.form')
+    const buttons = document.querySelectorAll('.button')
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        target.dataset.mode = button.dataset.mode
+        buttons.forEach((item) => {
+          item.setAttribute('aria-pressed', item === button)
+        })
+      })
+    })
+  </script>
+</body>
+</html>
