@@ -30,7 +30,7 @@ classes.reduce(...)
 ```js
 const head = document.querySelector('header')
 
-console.log(head.className);
+console.log(head.className)
 // head theme-light,
 // то же значение, что и в атрибуте class
 ```

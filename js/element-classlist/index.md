@@ -9,6 +9,7 @@ authors:
   - windrushfarer
 contributors:
   - nlopin
+  - solarrust
 keywords:
   - className
 related:
@@ -54,22 +55,7 @@ console.log(button.classList[0])
 
 ## Как пишется
 
-В `classList` лежит объект [`DOMTokenList`](https://dom.spec.whatwg.org/#interface-domtokenlist) — список слов, которые в HTML записаны через пробел. Чаще всего нужны методы, которые меняют и проверяют классы:
-
-- `add()` — добавляет классы;
-- `remove()` — удаляет классы;
-- `replace()` — заменяет один класс другим;
-- `toggle()` — включает или выключает класс;
-- `contains()` — проверяет, есть ли класс.
-
-Остальные свойства и методы помогают прочитать список:
-
-- `length` — количество классов;
-- `item()` — класс по его номеру;
-- `value` и `toString()` — все классы одной строкой;
-- `forEach()`, `keys()`, `values()` и `entries()` — перебор классов.
-
-Ещё есть метод `supports()`, но для классов он не работает.
+В `classList` лежит объект [`DOMTokenList`](https://dom.spec.whatwg.org/#interface-domtokenlist). Это список слов, которые в HTML записаны через пробел. Сначала разберём методы, которые меняют и проверяют классы, а потом те, что помогают прочитать весь список.
 
 ### `classList.add()`
 
@@ -154,8 +140,8 @@ console.log(result)
 // true, класс успешно заменился на visible
 
 // Попробуем заменить ещё раз
-const resultAgain = button.classList.replace('hidden', 'visible')
-console.log(resultAgain)
+const again = button.classList.replace('hidden', 'visible')
+console.log(again)
 // false, потому что ничего не изменилось
 ```
 
@@ -180,7 +166,8 @@ button.classList.toggle('hidden')
 // На кнопке есть класс submit
 const button = document.querySelector('button.submit')
 
-// Передаём вторым аргументом false, и будет работать как remove()
+// Передаём вторым аргументом false,
+// и будет работать как remove()
 button.classList.toggle('submit', false)
 console.log(button.classList[0])
 // undefined, потому что класса больше нет
@@ -238,7 +225,7 @@ console.log(element.classList[5])
 
 ### `classList.value` и `classList.toString()`
 
-Свойство `value` возвращает все классы одной строкой, точно так же, как они записаны в атрибуте `class`. Метод `toString()` возвращает ту же строку.
+Свойство `value` хранит все классы одной строкой, как в атрибуте `class`. Метод `toString()` возвращает ту же строку.
 
 ```js
 // В HTML: <div class="banner hidden">...</div>
@@ -251,7 +238,7 @@ console.log(element.classList.toString())
 // 'banner hidden'
 ```
 
-В `value` можно записать новую строку. Тогда все прежние классы заменятся новыми, как при записи в `className`:
+Если записать в `value` новую строку, она заменит все прежние классы:
 
 ```js
 element.classList.value = 'banner visible'
@@ -275,18 +262,18 @@ element.classList.forEach((className) => {
 // 'hidden'
 ```
 
-Ещё классы можно перебрать циклом [`for...of`](/js/for-of/). Методы `keys()`, `values()` и `entries()` возвращают [итераторы](/js/iterator/) по номерам, по классам и по парам из номера и класса.
+Подойдёт и цикл [`for...of`](/js/for-of/). А методы `keys()`, `values()` и `entries()` вернут [итераторы](/js/iterator/) по номерам, классам и парам из номера и класса.
 
 ### `classList.supports()`
 
-Метод достался `classList` от `DOMTokenList`, но для классов он бесполезен. `supports()` проверяет, знает ли браузер указанное значение атрибута, а у атрибута `class` нет списка допустимых значений. Поэтому вызов всегда заканчивается ошибкой:
+Метод проверяет, знает ли браузер указанное значение атрибута. У `class` списка допустимых значений нет, поэтому вызов всегда заканчивается ошибкой:
 
 ```js
 element.classList.supports('banner')
 // TypeError
 ```
 
-Метод пригодится для других атрибутов, у которых такой список есть. Например, для `rel` у [`<link>`](/html/link/) или `sandbox` у [`<iframe>`](/html/iframe/):
+Метод пригодится для атрибутов, у которых такой список есть. Например, для `rel` у [`<link>`](/html/link/). Его значения лежат в свойстве `relList`, это тоже `DOMTokenList`:
 
 ```js
 const link = document.createElement('link')
