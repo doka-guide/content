@@ -24,8 +24,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 40px;
+      justify-content: flex-start;
+      gap: 28px;
       background-color: #18191C;
       color: #FFFFFF;
       font-family: "Roboto", sans-serif;
@@ -65,27 +65,22 @@
       max-width: 520px;
       display: grid;
       grid-template-columns: auto 1fr;
-      align-items: center;
       gap: 16px;
-      border: 2px dashed #2E9AFF;
+      border: 2px dashed #FFFFFF;
       border-radius: 8px;
-      padding: 20px;
+      padding: 16px;
     }
 
     .field {
-      display: contents;
       border-radius: 6px;
       padding: 10px;
       background-color: #F498AD;
       color: #000000;
     }
 
-    .form[data-mode="contents"] .field {
-      color: inherit;
-    }
-
-    .form[data-mode="block"] .field {
+    .label {
       display: block;
+      padding: 0 0 6px;
     }
 
     .input {
@@ -100,33 +95,87 @@
       font-size: inherit;
     }
 
-    @media (max-width: 768px) {
+    .form[data-mode="contents"] .field {
+      display: contents;
+    }
+
+    .form[data-mode="contents"] .label {
+      border-radius: 6px;
+      padding: 9px 12px;
+      background-color: #2E9AFF;
+    }
+
+    .form[data-mode="contents"] .input {
+      border: 2px solid #2E9AFF;
+    }
+
+    .note {
+      min-height: 3em;
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .note code {
+      font-family: "Roboto Mono", monospace;
+      font-size: 15px;
+    }
+
+    .note .wrappers {
+      color: #F498AD;
+    }
+
+    .note .children {
+      color: #2E9AFF;
+    }
+
+    .form[data-mode="block"] ~ .note .contents-text,
+    .form[data-mode="contents"] ~ .note .block-text {
+      display: none;
+    }
+
+    @media (width <= 768px) {
       body {
         padding: 30px 20px;
+        gap: 20px;
+      }
+
+      .controls {
+        gap: 6px;
+      }
+
+      .button {
+        padding: 6px 7px;
+        font-size: 12px;
       }
     }
   </style>
 </head>
 <body>
   <div class="controls">
-    <button class="button" type="button" aria-pressed="true" data-mode="contents">display: contents</button>
-    <button class="button" type="button" aria-pressed="false" data-mode="block">display: block</button>
+    <button class="button" type="button" aria-pressed="true" data-mode="block">display: block</button>
+    <button class="button" type="button" aria-pressed="false" data-mode="contents">display: contents</button>
   </div>
 
-  <form class="form" data-mode="contents">
+  <form class="form" data-mode="block">
     <div class="field">
-      <label for="name">Имя</label>
+      <label class="label" for="name">Имя</label>
       <input class="input" id="name">
     </div>
     <div class="field">
-      <label for="city">Любимый город</label>
+      <label class="label" for="city">Любимый город</label>
       <input class="input" id="city">
     </div>
     <div class="field">
-      <label for="food">Еда</label>
+      <label class="label" for="food">Еда</label>
       <input class="input" id="food">
     </div>
   </form>
+
+  <p class="note" aria-live="polite">
+    <span class="block-text">В сетку встали три обёртки <code class="wrappers">&lt;div&gt;</code>. Подписи и поля остались внутри них</span>
+    <span class="contents-text">Обёрток в раскладке нет. В сетку встали подписи <code class="children">&lt;label&gt;</code> и поля <code class="children">&lt;input&gt;</code></span>
+  </p>
 
   <script>
     const target = document.querySelector('.form')
