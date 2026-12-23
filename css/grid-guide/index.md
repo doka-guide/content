@@ -103,7 +103,11 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
 ```css
 .container {
   display: grid;
-  grid-template-columns: [start] 250px [line2] 400px [line3] 600px [end];
+  grid-template-columns:
+    [start] 250px
+    [line2] 400px
+    [line3] 600px
+    [end];
   grid-template-rows: [row1-start] 15rem [row1-end] 30vh [last];
 }
 ```
@@ -115,7 +119,10 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
 ```css
 .container {
   display: grid;
-  grid-template-columns: [start] 140px [line2 col2-start] 250px [col2-end end];
+  grid-template-columns:
+    [start] 140px
+    [line2 col2-start] 250px
+    [col2-end end];
   grid-template-rows: [row1-start] 25rem [row1-end] 10vh [last];
 }
 ```
@@ -186,7 +193,10 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
 
 ```css
 .container {
-  grid-template-columns: repeat(/* auto-fill или auto-fit */, /* размер колонки */);
+  grid-template-columns: repeat(
+    /* auto-fill или auto-fit */,
+    /* размер колонки */
+  );
 }
 ```
 
@@ -598,7 +608,7 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
 
 ![Пример реализации свойства justify-items со значением stretch.](images/25.png)
 
-`justify-items` задают контейнеру, и оно действует на все элементы сразу. Чтобы выровнять один элемент иначе, задайте ему самому свойство [`justify-self`](/css/grid-guide/#justify-self).
+`justify-items` задают контейнеру, и оно действует на все элементы сразу. Чтобы выровнять один элемент иначе, задайте ему [`justify-self`](/css/grid-guide/#justify-self).
 
 ### `align-items`
 
@@ -655,7 +665,7 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
 
 ![Пример реализации свойства align-items со значением stretch.](images/29.png)
 
-`align-items` тоже задают контейнеру. Чтобы выровнять один элемент иначе, задайте ему самому свойство [`align-self`](/css/grid-guide/#align-self).
+`align-items` тоже задают контейнеру. Для отдельного элемента есть [`align-self`](/css/grid-guide/#align-self).
 
 ### `place-items`
 
@@ -813,7 +823,10 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
   grid-template-areas:
     "header header header"
     "footer footer footer";
-  grid-template-rows: [row1-start] 1fr [row1-end row2-start] 25px [row2-end];
+  grid-template-rows:
+    [row1-start] 1fr
+    [row1-end row2-start] 25px
+    [row2-end];
   grid-template-columns: auto 50px auto;
 }
 ```
@@ -831,16 +844,20 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
 - `название или номер линии` — может быть порядковым номером или названием конкретной линии.
 - `span число` — элемент растянется на указанное количество ячеек.
 - `span имя` — элемент будет растягиваться до следующей указанной линии.
-- `auto` (значение по умолчанию) — браузер сам выбирает место для элемента, а размер берёт в одну ячейку, как при `span 1`.
+- `auto` — браузер сам выбирает место для элемента. Это значение по умолчанию. Если размер не задан, элемент займёт одну ячейку.
 
-Линии нумеруются с единицы. Отрицательные номера считаются с конца: `-1` — последняя линия. Например, `grid-column: 1 / -1` растянет элемент на все колонки.
-
-Отрицательные номера отсчитываются от края явной сетки, то есть рядов и колонок, которые вы описали сами. Автоматические ряды и колонки в этот отсчёт не входят. Подробнее — в разделе «[Номера грид-линий](/css/grid-start-end/#nomera-grid-liniy)».
+Линии нумеруются с единицы. Отрицательные номера считаются с конца: `grid-column: 1 / -1` растянет элемент на все описанные колонки. Как быть с рядами, которые браузер добавил сам, читайте в разделе «[Номера грид-линий](/css/grid-start-end/#nomera-grid-liniy)».
 
 ```css
 .container {
   display: grid;
-  grid-template-columns: [one] 1fr [two] 1fr [three] 1fr [four] 1fr [five] 1fr [six];
+  grid-template-columns:
+    [one] 1fr
+    [two] 1fr
+    [three] 1fr
+    [four] 1fr
+    [five] 1fr
+    [six];
   grid-template-rows: [row1-start] 1fr [row1-end] 1fr 1fr;
 }
 
@@ -859,8 +876,18 @@ CSS Grid Layout ([спецификация](https://www.w3.org/TR/css-grid-1/)) 
 ```css
 .container {
   display: grid;
-  grid-template-columns: [first] 1fr [line2] 1fr [line3] 1fr [col4-start] 1fr [five] 1fr [end];
-  grid-template-rows: [row1-start] 1fr [row1-end] 1fr [third-line] 1fr [last-line];
+  grid-template-columns:
+    [first] 1fr
+    [line2] 1fr
+    [line3] 1fr
+    [col4-start] 1fr
+    [five] 1fr
+    [end];
+  grid-template-rows:
+    [row1-start] 1fr
+    [row1-end] 1fr
+    [third-line] 1fr
+    [last-line];
 }
 
 .item1 {
