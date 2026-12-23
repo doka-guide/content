@@ -24,8 +24,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 40px;
+      justify-content: flex-start;
+      gap: 32px;
       background-color: #18191C;
       color: #FFFFFF;
       font-family: "Roboto", sans-serif;
@@ -104,9 +104,15 @@
     }
 
     .legend {
-      font-size: 14px;
+      min-height: 3em;
+      font-size: 16px;
       line-height: 1.5;
       text-align: center;
+    }
+
+    .examples[data-mode="block"] ~ .legend .flow-root-text,
+    .examples[data-mode="flow-root"] ~ .legend .block-text {
+      display: none;
     }
 
     .examples[data-mode="flow-root"] .wrapper,
@@ -114,9 +120,23 @@
       display: flow-root;
     }
 
-    @media (max-width: 768px) {
+    @media (width <= 768px) {
       body {
         padding: 30px 20px;
+        gap: 20px;
+      }
+
+      .controls {
+        gap: 6px;
+      }
+
+      .button {
+        padding: 6px 7px;
+        font-size: 12px;
+      }
+
+      .examples {
+        gap: 20px;
       }
     }
   </style>
@@ -149,7 +169,10 @@
     </section>
   </div>
 
-  <p class="legend">Розовый — фон страницы, серый — фон родителя</p>
+  <p class="legend" aria-live="polite">
+    <span class="block-text">Слева между блоками 50 пикселей. Справа отступ выпал наружу: виден розовый фон страницы</span>
+    <span class="flow-root-text">Слева между блоками 80 пикселей: 30 + 50. Справа отступ остался внутри: виден серый фон родителя</span>
+  </p>
 
   <script>
     const target = document.querySelector('.examples')
