@@ -7,6 +7,7 @@ editors:
   - tachisis
 contributors:
   - skorobaeus
+  - solarrust
 keywords:
   - transform-function
 tags:
