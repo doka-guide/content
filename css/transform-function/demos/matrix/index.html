@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Генератор matrix() — transform-function — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 16px;
+    }
+
+    .generator {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) minmax(0, 360px);
+      grid-template-areas:
+        "presets presets"
+        "stage fields"
+        "result result";
+      gap: 24px;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .presets {
+      grid-area: presets;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      background-color: #282A2E;
+      color: #FFFFFF;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button[aria-pressed="true"] {
+      border-color: #2E9AFF;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #2E9AFF;
+      outline-offset: 2px;
+    }
+
+    .stage {
+      grid-area: stage;
+      display: grid;
+      place-items: center;
+      min-height: 240px;
+      overflow: hidden;
+      border-radius: 6px;
+      background-color: #282A2E;
+    }
+
+    /* Рамка показывает, где фигура была до трансформации */
+    .place {
+      width: 100px;
+      height: 100px;
+      outline: 2px dashed rgb(255 255 255 / 0.5);
+    }
+
+    .figure {
+      display: grid;
+      place-items: center;
+      width: 100px;
+      height: 100px;
+      background-color: #2E9AFF;
+      color: #18191C;
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    .fields {
+      grid-area: fields;
+      display: grid;
+      align-content: space-between;
+      gap: 8px;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr) 96px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    code,
+    input[type="number"] {
+      font-family: "Roboto Mono", monospace;
+    }
+
+    .field code {
+      display: inline-block;
+      width: 24px;
+      color: #2E9AFF;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #2E9AFF;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 4px 6px;
+      border: 1px solid rgb(255 255 255 / 0.3);
+      border-radius: 4px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+
+    .result {
+      grid-area: result;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px 16px;
+    }
+
+    .same {
+      min-height: 1.5em;
+      color: rgb(255 255 255 / 0.7);
+      line-height: 1.5;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+        font-size: 14px;
+      }
+
+      .generator {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "presets"
+          "stage"
+          "fields"
+          "result";
+        gap: 14px;
+      }
+
+      .presets {
+        gap: 6px;
+      }
+
+      button {
+        padding: 5px 9px;
+      }
+
+      .stage {
+        min-height: 150px;
+      }
+
+      .place,
+      .figure {
+        width: 70px;
+        height: 70px;
+        font-size: 20px;
+      }
+
+      .fields {
+        gap: 3px;
+      }
+
+      .field {
+        grid-template-columns: 122px minmax(0, 1fr) 84px;
+      }
+
+      input[type="number"] {
+        padding: 2px 6px;
+      }
+
+      .code {
+        grid-column: 1 / -1;
+        min-height: 3em;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .same {
+        grid-row: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="generator">
+    <div class="presets" role="group" aria-label="Готовые трансформации">
+      <button type="button" data-same="translate(40px, 20px)" data-matrix="1 0 0 1 40 20">Смещение</button>
+      <button type="button" data-same="scale(1.5)" data-matrix="1.5 0 0 1.5 0 0">Масштаб</button>
+      <button type="button" data-same="rotate(45deg)" data-matrix="0.7071 0.7071 -0.7071 0.7071 0 0">Поворот</button>
+      <button type="button" data-same="skewX(20deg)" data-matrix="1 0 0.364 1 0 0">Наклон</button>
+      <button type="button" data-same="scaleX(-1)" data-matrix="-1 0 0 1 0 0">Отражение</button>
+      <button type="button" data-same="none" data-matrix="1 0 0 1 0 0">Сброс</button>
+    </div>
+
+    <div class="stage">
+      <div class="place">
+        <div class="figure">Дока</div>
+      </div>
+    </div>
+
+    <div class="fields"></div>
+
+    <div class="result">
+      <code class="code"></code>
+      <button type="button" class="copy">Скопировать</button>
+      <p class="same" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+    const params = [
+      { name: 'a', hint: 'масштаб по x', limit: 2 },
+      { name: 'b', hint: 'наклон по y', limit: 2 },
+      { name: 'c', hint: 'наклон по x', limit: 2 },
+      { name: 'd', hint: 'масштаб по y', limit: 2 },
+      { name: 'tx', hint: 'смещение по x', limit: 100 },
+      { name: 'ty', hint: 'смещение по y', limit: 100 },
+    ]
+
+    const figure = document.querySelector('.figure')
+    const fields = document.querySelector('.fields')
+    const code = document.querySelector('.code')
+    const same = document.querySelector('.same')
+    const copy = document.querySelector('.copy')
+    const presets = document.querySelectorAll('[data-matrix]')
+
+    let matrix = [1, 0, 0, 1, 0, 0]
+
+    const inputs = params.map(({ name, hint, limit }, index) => {
+      const field = document.createElement('div')
+      field.className = 'field'
+      field.innerHTML = `
+        <label for="${name}"><code>${name}</code> ${hint}</label>
+        <input type="range" min="${-limit}" max="${limit}" step="any" aria-label="${name}, ${hint}, ползунок">
+        <input type="number" id="${name}" step="${limit > 2 ? 1 : 0.1}">
+      `
+      fields.append(field)
+
+      const [range, number] = field.querySelectorAll('input')
+
+      range.addEventListener('input', () => {
+        const digits = limit > 2 ? 0 : 2
+        change(index, Number(range.valueAsNumber.toFixed(digits)))
+      })
+
+      number.addEventListener('input', () => {
+        if (Number.isNaN(number.valueAsNumber)) return
+        change(index, number.valueAsNumber, number)
+      })
+
+      return { range, number }
+    })
+
+    function change(index, value, source) {
+      matrix[index] = value
+      render(null, source)
+    }
+
+    function render(preset, source) {
+      const value = `matrix(${matrix.join(', ')})`
+      figure.style.transform = value
+      code.textContent = `transform: ${value};`
+      same.textContent = preset ? `То же самое: transform: ${preset.dataset.same};` : ''
+
+      presets.forEach((button) => {
+        button.setAttribute('aria-pressed', button === preset)
+      })
+
+      inputs.forEach(({ range, number }, index) => {
+        range.value = matrix[index]
+        // Поле, в которое сейчас вводят число, не трогаем
+        if (number !== source) number.value = matrix[index]
+      })
+    }
+
+    presets.forEach((button) => {
+      button.addEventListener('click', () => {
+        matrix = button.dataset.matrix.split(' ').map(Number)
+        render(button)
+      })
+    })
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        copy.textContent = 'Скопировано'
+      } catch {
+        copy.textContent = 'Не вышло'
+      }
+      setTimeout(() => {
+        copy.textContent = 'Скопировать'
+      }, 1500)
+    })
+
+    presets[2].click()
+  </script>
+</body>
+</html>
