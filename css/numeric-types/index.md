@@ -6,6 +6,7 @@ authors:
 contributors:
   - skorobaeus
   - anastasiayarosh
+  - solarrust
 editors:
   - tachisis
 keywords:
