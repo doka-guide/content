@@ -1,17 +1,14 @@
 ---
 pinned:
-  - js/operators
+  - js/typeof
   - tools/mathml
   - a11y/assistive-technologies
   - recipes/horizontal-scroll-with-shadow
-  - css/property
+  - css/anchor-positioning-guide
 ready:
   - a11y/screenreaders
   - a11y/aria-intro
-  - a11y/aria-hidden
-  - a11y/content-hidden
   - html/img
-  - html/article
   - html/form
   - html/nav
   - html/flow
@@ -24,7 +21,6 @@ ready:
   - html/tables
   - html/select
   - css/transform-function
-  - css/keyframes
   - css/position
   - css/attr
   - css/media
@@ -32,7 +28,6 @@ ready:
   - css/pseudoelements
   - css/specificity
   - css/box-shadow
-  - css/custom-properties
   - css/flexbox-guide
   - css/box-model
   - css/display
@@ -48,7 +43,6 @@ ready:
   - js/closures
   - js/events
   - js/promise
-  - tools/cors
   - tools/oop
   - tools/markdown
   - tools/webpack
@@ -71,10 +65,16 @@ ready:
   - html/html
   - html/tabindex
   - css/outline
-  - js/element-touch
   - html/label
   - html/textarea
   - css/filter-functions
+  - a11y/how-to-describe-pictures
+  - css/background-image
+  - css/background-size
+  - css/overflow
+  - html/svg
+  - css/vw-vh
+  - recipes/input-range-style
 active:
   - js/operators
   - tools/mathml
