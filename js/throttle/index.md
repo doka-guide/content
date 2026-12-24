@@ -8,6 +8,8 @@ cover:
   alt: 'На мониторе игра-файтинг, где главная героиня бьёт врага-снеговика. Рука на мышке кликает'
 authors:
   - bespoyasov
+contributors:
+  - solarrust
 keywords:
   - lazy
   - прокрутка
