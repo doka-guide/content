@@ -108,14 +108,27 @@ npx create-vite my-app
 
 ## Чем отличаются npm, pnpm, Yarn и Bun
 
-Все четыре менеджера читают _package.json_, скачивают пакеты из одного [реестра npm](https://www.npmjs.com/) и записывают версии в лок-файл. Поэтому команды у них похожи:
+Все четыре менеджера читают _package.json_, скачивают пакеты из одного [реестра npm](https://www.npmjs.com/) и записывают версии в лок-файл. Поэтому команды у них похожи. Например, все зависимости из _package.json_ каждый ставит командой `install`. Остальные команды немного различаются:
 
-| Что сделать | npm | pnpm | Yarn | Bun |
-| --- | --- | --- | --- | --- |
-| Добавить пакет | `npm install date-fns` | `pnpm add date-fns` | `yarn add date-fns` | `bun add date-fns` |
-| Установить всё из _package.json_ | `npm install` | `pnpm install` | `yarn install` | `bun install` |
-| Установить точно по лок-файлу | `npm ci` | `pnpm install --frozen-lockfile` | `yarn install --immutable` | `bun ci` |
-| Запустить пакет без установки | `npx create-vite` | `pnpm dlx create-vite` | `yarn dlx create-vite` | `bunx create-vite` |
+```bash
+# Добавить пакет
+npm install date-fns
+pnpm add date-fns
+yarn add date-fns
+bun add date-fns
+
+# Установить точно по лок-файлу
+npm ci
+pnpm install --frozen-lockfile
+yarn install --immutable
+bun ci
+
+# Запустить пакет без установки
+npx create-vite my-app
+pnpm dlx create-vite my-app
+yarn dlx create-vite my-app
+bunx create-vite my-app
+```
 
 <aside>
 
