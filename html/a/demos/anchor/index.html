@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Якорные ссылки — &lt;a&gt; — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      height: 100vh;
+      padding: 30px 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow: hidden;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 30px;
+    }
+
+    a {
+      color: #FFFFFF;
+      text-decoration-color: #FF8630;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      color: #FF8630;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #FF8630;
+      outline-offset: 4px;
+    }
+
+    .page {
+      flex: 1;
+      padding: 0 20px;
+      overflow-y: scroll;
+      border-radius: 6px;
+      background-color: #282A2E;
+    }
+
+    h2 {
+      padding: 15px 0 10px;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* Глава, к которой привела ссылка */
+    h2:target {
+      color: #FF8630;
+    }
+
+    p {
+      padding-bottom: 15px;
+    }
+
+    /* Чтобы и последняя глава могла подняться к верхнему краю */
+    .page::after {
+      content: "";
+      display: block;
+      height: 80px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 20px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Оглавление">
+    <a href="#chapter1">Глава 1</a>
+    <a href="#chapter2">Глава 2</a>
+    <a href="#chapter3">Глава 3</a>
+  </nav>
+  <main class="page" tabindex="0" aria-label="Текст рассказа">
+    <h2 id="chapter1">Глава 1. Сборы</h2>
+    <p>Капитан проверил карту, пересчитал сухари и велел коту занять место у штурвала. Кот согласился, но с условием: рыбу делим поровну.</p>
+    <p>К полудню всё было готово. Оставалось дождаться ветра.</p>
+    <h2 id="chapter2">Глава 2. Шторм</h2>
+    <p>Ветер пришёл сразу весь. Мачта скрипела, сухари намокли, а кот впервые в жизни пожалел, что не остался на печке.</p>
+    <p>К утру море успокоилось, и на горизонте показалась полоска земли.</p>
+    <h2 id="chapter3">Глава 3. Берег</h2>
+    <p>Остров оказался обитаемым. На берегу их встретил ещё один кот и молча посмотрел на рыбу.</p>
+    <p>Капитан вздохнул и разделил улов на троих. Спорить с местными он не решился.</p>
+    <p>Вечером они сидели у костра и сушили сухари. Впереди был ещё целый океан.</p>
+  </main>
+</body>
+</html>
