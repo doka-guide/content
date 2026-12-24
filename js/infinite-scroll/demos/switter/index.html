@@ -198,6 +198,7 @@
         </footer>
       </article>
     </main>
+    <div id="sentinel"></div>
     <footer class="footer">
       © Switter, 2020
     </footer>
@@ -234,19 +235,18 @@
         return new Promise((resolve) => {
           setTimeout(() => {
             resolve({posts, next})
-          }, 0)
+          }, 150)
         })
       }
     }
 
     // Клиент
 
+    const sentinel = document.getElementById('sentinel')
     let nextPage = 2
-    let isLoading = false
-    let shouldLoad = true
 
     function appendPost(postData) {
-      if (!postData) return;
+      if (!postData) return
       const main = document.querySelector('main')
       const postNode = composePost(postData)
       main.append(postNode)
@@ -271,53 +271,36 @@
     }
 
     async function fetchPosts() {
-      if (isLoading || !shouldLoad) return
-      isLoading = true
+      // Ждём ответ и не следим за маячком
+      observer.unobserve(sentinel)
 
       const {posts, next} = await server.posts(nextPage)
-      nextPage = next
-
       posts.forEach(appendPost)
 
       // Здесь можно менять адресную строку,
       // чтобы сохранить положение прокрутки.
 
-      if (!next) shouldLoad = false
-      isLoading = false
+      nextPage = next
+
+      // Если контент остался, снова следим
+      if (next) observer.observe(sentinel)
     }
 
-    function throttle(callee, timeout) {
-      let timer = null
-
-      return function perform(...args) {
-        if (timer) return
-
-        timer = setTimeout(() => {
-          callee(...args)
-
-          clearTimeout(timer)
-          timer = null
-        }, timeout)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          fetchPosts()
+        }
+      },
+      {
+        // Демка живёт во фрейме: отсчитываем отступ от его границ,
+        // а не от окна со статьёй
+        root: document,
+        rootMargin: '0px 0px 25% 0px'
       }
-    }
+    )
 
-    async function checkPosition() {
-      const height = document.body.offsetHeight
-      const screenHeight = window.innerHeight
-      const scrolled = window.scrollY
-
-      const threshold = height - screenHeight / 4
-      const position = scrolled + screenHeight
-
-      if (position >= threshold) {
-        await fetchPosts()
-      }
-    }
-
-    (() => {
-      window.addEventListener('scroll', throttle(checkPosition))
-      window.addEventListener('resize', throttle(checkPosition))
-    })()
+    observer.observe(sentinel)
   </script>
 </body>
 </html>
