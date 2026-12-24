@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Генератор matrix3d() — transform-function — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      align-items: center;
+      gap: 20px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .stage {
+      display: grid;
+      place-items: center;
+      height: 280px;
+      overflow: hidden;
+      perspective: 500px;
+      /* Смотрим на куб справа и сверху, чтобы была видна глубина */
+      perspective-origin: calc(50% + 160px) calc(50% - 160px);
+    }
+
+    .figure,
+    .place {
+      --size: 110px;
+      grid-area: 1 / 1;
+      position: relative;
+      width: var(--size);
+      height: var(--size);
+      transform-style: preserve-3d;
+    }
+
+    .side {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+    }
+
+    .front {
+      background-image: url("../sandbox/images/face.svg");
+      transform: translateZ(calc(var(--size) / 2));
+    }
+
+    .back {
+      background-image: url("../sandbox/images/back.svg");
+      transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
+    }
+
+    .right {
+      background-color: #2E9AFF;
+      transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+    }
+
+    .left {
+      background-color: #F498AD;
+      transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+    }
+
+    .top {
+      background-color: #FFFFFF;
+      transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+    }
+
+    .bottom {
+      background-color: #214D77;
+      transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+    }
+
+    /* Каркас показывает, где куб был до трансформации */
+    .place .side {
+      background: none;
+      outline: 1px solid rgb(255 255 255 / 0.3);
+    }
+
+    @media (width <= 768px) {
+      .figure,
+      .place {
+        --size: 74px;
+      }
+    }
+
+    .code {
+      width: fit-content;
+      margin: 0 auto;
+      font-family: "Roboto Mono", monospace;
+      white-space: pre-wrap;
+    }
+
+    /* Числа, которые изменили фигуру */
+    .changed {
+      color: #2E9AFF;
+    }
+
+    .same {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      color: rgb(255 255 255 / 0.7);
+      text-align: center;
+    }
+
+    .panel {
+      align-self: start;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    /* Панель в цветах Доки вместо чёрной */
+    .dg {
+      font-family: "Roboto", sans-serif!important;
+      font-size: 0.8rem!important;
+      text-shadow: none!important;
+    }
+
+    .dg.main {
+      width: 100%!important;
+    }
+
+    .dg input {
+      font-family: inherit;
+    }
+
+    .dg.main .close-button {
+      display: none;
+    }
+
+    .dg li:not(.folder),
+    .dg li.title {
+      background-color: #282A2E!important;
+      border-bottom-color: #18191C!important;
+    }
+
+    .dg .cr.function:hover {
+      background-color: #18191C!important;
+    }
+
+    .dg .c input[type=text],
+    .dg .c .slider {
+      background-color: #18191C!important;
+    }
+
+    .dg .slider-fg {
+      background: #2E9AFF!important;
+    }
+
+    .dg .slider:hover .slider-fg {
+      background: #FFFFFF!important;
+    }
+
+    .dg .cr.number {
+      border-left-color: #2E9AFF!important;
+    }
+
+    .dg .cr.function {
+      border-left-color: #F498AD!important;
+    }
+
+    .dg .cr.number input[type=text] {
+      color: #FFFFFF!important;
+    }
+
+    .dg .cr.function .property-name {
+      width: 100%;
+    }
+
+    /* Чтобы Tab не заходил в свёрнутые папки */
+    .dg ul.closed li:not(.title) {
+      visibility: hidden;
+    }
+
+    .dg li:focus-visible,
+    .dg input:focus-visible {
+      outline: 2px solid #2E9AFF;
+      outline-offset: -2px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        display: block;
+        padding: 15px;
+        font-size: 13px;
+      }
+
+      /* Фигура остаётся на виду, пока листаем панель */
+      .preview {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: #18191C;
+      }
+
+      .stage {
+        height: 145px;
+      }
+
+      .panel {
+        max-height: none;
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview">
+    <div class="stage">
+      <div class="place">
+        <div class="side front"></div>
+        <div class="side back"></div>
+        <div class="side right"></div>
+        <div class="side left"></div>
+        <div class="side top"></div>
+        <div class="side bottom"></div>
+      </div>
+      <div class="figure">
+        <div class="side front"></div>
+        <div class="side back"></div>
+        <div class="side right"></div>
+        <div class="side left"></div>
+        <div class="side top"></div>
+        <div class="side bottom"></div>
+      </div>
+    </div>
+    <pre class="code"></pre>
+    <p class="same" aria-live="polite"></p>
+  </div>
+  <div class="panel"></div>
+
+  <script src="../sandbox/dat-gui-min.js"></script>
+  <script>
+    // Матрица, которая ничего не меняет
+    const initial = {
+      a1: 1, b1: 0, c1: 0, d1: 0,
+      a2: 0, b2: 1, c2: 0, d2: 0,
+      a3: 0, b3: 0, c3: 1, d3: 0,
+      a4: 0, b4: 0, c4: 0, d4: 1,
+    }
+
+    // Готовые трансформации. Числа для них посчитает DOMMatrix
+    const presets = [
+      'translate3d(40px, 20px, 60px)',
+      'scale3d(1, 1, 1.5)',
+      'rotateX(45deg)',
+      'rotateY(45deg)',
+      'rotate3d(1, 1, 0, 45deg)',
+      'perspective(300px)',
+      'none',
+    ]
+
+    const figure = document.querySelector('.figure')
+    const code = document.querySelector('.code')
+    const same = document.querySelector('.same')
+    const panel = document.querySelector('.panel')
+
+    const names = Object.keys(initial)
+    const params = { ...initial }
+
+    function render(preset) {
+      const values = names.map((name) => params[name])
+      figure.style.transform = `matrix3d(${values.join(', ')})`
+
+      const numbers = names.map((name) => {
+        // Выравниваем числа по столбцам
+        const number = String(params[name]).padStart(7)
+        const isChanged = params[name] !== initial[name]
+        return isChanged ? `<span class="changed">${number}</span>` : number
+      })
+
+      // По четыре числа в строке, как в папках на панели
+      const rows = [0, 4, 8, 12].map((start) => `  ${numbers.slice(start, start + 4).join(', ')}`)
+      code.innerHTML = `transform: matrix3d(\n${rows.join(',\n')}\n);`
+      same.textContent = preset ? `То же самое: ${preset}` : ''
+    }
+
+    function applyPreset(preset) {
+      const matrix = new DOMMatrix(preset)
+      const values = matrix.toFloat64Array()
+      names.forEach((name, index) => {
+        params[name] = Number(values[index].toFixed(4))
+      })
+      gui.updateDisplay()
+      render(preset === 'none' ? '' : preset)
+    }
+
+    const gui = new dat.GUI({ autoPlace: false, width: 300 })
+    panel.append(gui.domElement)
+
+    const guiPresets = gui.addFolder('Готовые трансформации')
+    presets.forEach((preset) => {
+      const label = preset === 'none' ? 'Сбросить' : preset
+      guiPresets.add({ [label]: () => applyPreset(preset) }, label)
+    })
+
+    const addFolder = (title, fields) => {
+      const folder = gui.addFolder(title)
+      fields.forEach(([name, hint, min, max, step]) => {
+        folder.add(params, name, min, max, step)
+          .name(`${name}: ${hint}`)
+          .onChange(() => render())
+      })
+      return folder
+    }
+
+    const guiX = addFolder('Первая четвёрка: ось X', [
+      ['a1', 'масштаб X', -2, 2, 0.01],
+      ['b1', 'наклон Y', -2, 2, 0.01],
+      ['c1', 'наклон Z', -2, 2, 0.01],
+      ['d1', 'перспектива', -0.004, 0.004, 0.0001],
+    ])
+    addFolder('Вторая четвёрка: ось Y', [
+      ['a2', 'наклон X', -2, 2, 0.01],
+      ['b2', 'масштаб Y', -2, 2, 0.01],
+      ['c2', 'наклон Z', -2, 2, 0.01],
+      ['d2', 'перспектива', -0.004, 0.004, 0.0001],
+    ])
+    addFolder('Третья четвёрка: ось Z', [
+      ['a3', 'наклон X', -2, 2, 0.01],
+      ['b3', 'наклон Y', -2, 2, 0.01],
+      ['c3', 'масштаб Z', -2, 2, 0.01],
+      ['d3', 'перспектива', -0.004, 0.004, 0.0001],
+    ])
+    addFolder('Последняя четвёрка: смещение', [
+      ['a4', 'по X', -100, 100, 1],
+      ['b4', 'по Y', -100, 100, 1],
+      ['c4', 'по Z', -100, 100, 1],
+      ['d4', 'делитель', 0.5, 2, 0.01],
+    ])
+
+    // На телефоне все папки свёрнуты, чтобы панель поместилась под кубом
+    if (window.innerWidth > 768) {
+      guiPresets.open()
+      guiX.open()
+    }
+
+    // dat.GUI не даёт нажимать на строки с клавиатуры, добавляем это сами
+    panel.querySelectorAll('li.title, li.function').forEach((row) => {
+      row.tabIndex = 0
+      row.setAttribute('role', 'button')
+      row.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        row.click()
+      })
+    })
+
+    panel.querySelectorAll('li.number').forEach((row) => {
+      const label = row.querySelector('.property-name').textContent
+      row.querySelector('input').setAttribute('aria-label', label)
+    })
+
+    applyPreset('rotate3d(1, 1, 0, 45deg)')
+  </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Генератор matrix() — transform-function — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      align-items: center;
+      gap: 20px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .stage {
+      display: grid;
+      place-items: center;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    /* Рамка показывает, где фигура была до трансформации */
+    .place {
+      width: 150px;
+      height: 150px;
+      outline: 1px solid rgb(255 255 255 / 0.3);
+    }
+
+    .figure {
+      width: 150px;
+      height: 150px;
+      background-image: url("../sandbox/images/face.svg");
+      background-size: cover;
+    }
+
+    @media (width <= 768px) {
+      .place,
+      .figure {
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    .code {
+      width: fit-content;
+      margin: 0 auto;
+      font-family: "Roboto Mono", monospace;
+      white-space: pre-wrap;
+    }
+
+    /* Числа, которые изменили фигуру */
+    .changed {
+      color: #2E9AFF;
+    }
+
+    .same {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      color: rgb(255 255 255 / 0.7);
+      text-align: center;
+    }
+
+    .panel {
+      align-self: start;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    /* Панель в цветах Доки вместо чёрной */
+    .dg {
+      font-family: "Roboto", sans-serif!important;
+      font-size: 0.8rem!important;
+      text-shadow: none!important;
+    }
+
+    .dg.main {
+      width: 100%!important;
+    }
+
+    .dg input {
+      font-family: inherit;
+    }
+
+    .dg.main .close-button {
+      display: none;
+    }
+
+    .dg li:not(.folder),
+    .dg li.title {
+      background-color: #282A2E!important;
+      border-bottom-color: #18191C!important;
+    }
+
+    .dg .cr.function:hover {
+      background-color: #18191C!important;
+    }
+
+    .dg .c input[type=text],
+    .dg .c .slider {
+      background-color: #18191C!important;
+    }
+
+    .dg .slider-fg {
+      background: #2E9AFF!important;
+    }
+
+    .dg .slider:hover .slider-fg {
+      background: #FFFFFF!important;
+    }
+
+    .dg .cr.number {
+      border-left-color: #2E9AFF!important;
+    }
+
+    .dg .cr.function {
+      border-left-color: #F498AD!important;
+    }
+
+    .dg .cr.number input[type=text] {
+      color: #FFFFFF!important;
+    }
+
+    .dg .cr.function .property-name {
+      width: 100%;
+    }
+
+    /* Чтобы Tab не заходил в свёрнутые папки */
+    .dg ul.closed li:not(.title) {
+      visibility: hidden;
+    }
+
+    .dg li:focus-visible,
+    .dg input:focus-visible {
+      outline: 2px solid #2E9AFF;
+      outline-offset: -2px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        display: block;
+        padding: 15px;
+        font-size: 13px;
+      }
+
+      /* Фигура остаётся на виду, пока листаем панель */
+      .preview {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: #18191C;
+      }
+
+      .stage {
+        height: 130px;
+      }
+
+      .panel {
+        max-height: none;
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview">
+    <div class="stage">
+      <div class="place">
+        <div class="figure"></div>
+      </div>
+    </div>
+    <pre class="code"></pre>
+    <p class="same" aria-live="polite"></p>
+  </div>
+  <div class="panel"></div>
+
+  <script src="../sandbox/dat-gui-min.js"></script>
+  <script>
+    // Матрица, которая ничего не меняет
+    const initial = { a: 1, b: 0, c: 0, d: 1, tx: 0, ty: 0 }
+
+    // Готовые трансформации. Числа для них посчитает DOMMatrix
+    const presets = [
+      'translate(40px, 20px)',
+      'scale(1.5)',
+      'rotate(45deg)',
+      'skewX(20deg)',
+      'scaleX(-1)',
+      'none',
+    ]
+
+    const figure = document.querySelector('.figure')
+    const code = document.querySelector('.code')
+    const same = document.querySelector('.same')
+    const panel = document.querySelector('.panel')
+
+    const names = Object.keys(initial)
+    const params = { ...initial }
+
+    function render(preset) {
+      const values = names.map((name) => params[name])
+      figure.style.transform = `matrix(${values.join(', ')})`
+
+      const numbers = names.map((name) => {
+        const number = params[name]
+        const isChanged = params[name] !== initial[name]
+        return isChanged ? `<span class="changed">${number}</span>` : number
+      })
+      code.innerHTML = `transform: matrix(\n  ${numbers.join(', ')}\n);`
+      same.textContent = preset ? `То же самое: ${preset}` : ''
+    }
+
+    function applyPreset(preset) {
+      const matrix = new DOMMatrix(preset)
+      const values = [matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f]
+      names.forEach((name, index) => {
+        params[name] = Number(values[index].toFixed(4))
+      })
+      gui.updateDisplay()
+      render(preset === 'none' ? '' : preset)
+    }
+
+    const gui = new dat.GUI({ autoPlace: false, width: 300 })
+    panel.append(gui.domElement)
+
+    const guiPresets = gui.addFolder('Готовые трансформации')
+    presets.forEach((preset) => {
+      const label = preset === 'none' ? 'Сбросить' : preset
+      guiPresets.add({ [label]: () => applyPreset(preset) }, label)
+    })
+
+    const guiMatrix = gui.addFolder('matrix')
+    const addParam = (name, hint, limit, step) => {
+      guiMatrix.add(params, name, -limit, limit, step)
+        .name(`${name}: ${hint}`)
+        .onChange(() => render())
+    }
+
+    addParam('a', 'масштаб X', 2, 0.01)
+    addParam('b', 'наклон Y', 2, 0.01)
+    addParam('c', 'наклон X', 2, 0.01)
+    addParam('d', 'масштаб Y', 2, 0.01)
+    addParam('tx', 'смещение X', 100, 1)
+    addParam('ty', 'смещение Y', 100, 1)
+
+    guiMatrix.open()
+    // На телефоне список примеров свёрнут, чтобы ползунки были ближе к фигуре
+    if (window.innerWidth > 768) guiPresets.open()
+
+    // dat.GUI не даёт нажимать на строки с клавиатуры, добавляем это сами
+    panel.querySelectorAll('li.title, li.function').forEach((row) => {
+      row.tabIndex = 0
+      row.setAttribute('role', 'button')
+      row.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        row.click()
+      })
+    })
+
+    panel.querySelectorAll('li.number').forEach((row) => {
+      const label = row.querySelector('.property-name').textContent
+      row.querySelector('input').setAttribute('aria-label', label)
+    })
+
+    applyPreset('rotate(45deg)')
+  </script>
+</body>
+</html>
