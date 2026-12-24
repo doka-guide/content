@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Slab:wght@400;500&display=swap">
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -20,15 +19,15 @@
     }
 
     body {
-      background-color: #000000;
+      background-color: #18191C;
       background-image: url("images/sweater.png");
       background-attachment: fixed;
-      background-position: center bottom;
-      background-repeat: repeat-x;
-      background-size: 100vh auto;
-      color: #E6E6E6;
-      font-size: 18px;
+      background-position: center;
+      background-size: auto 100vh;
+      color: #FFFFFF;
       font-family: "Roboto", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
     }
 
     h1, button {
@@ -36,12 +35,11 @@
     }
 
     .container {
-      width: 65%;
-      min-width: 750px;
-      max-width: 1000px;
+      max-width: 720px;
+      min-height: 100vh;
       margin-left: auto;
       margin-right: auto;
-      padding: 0 80px;
+      padding: 0 30px;
       background-color: #18191C;
     }
 
@@ -50,108 +48,138 @@
       text-align: center;
     }
 
-    header {
-      padding: 30px 0 50px;
+    .header {
+      padding: 30px 0 45px;
     }
 
     h1 {
       position: relative;
       display: inline-block;
-      margin-left: auto;
-      margin-right: auto;
-      font-size: 70px;
+      font-size: 60px;
       font-weight: 500;
       line-height: 1;
       text-transform: lowercase;
     }
 
     h1::after {
-      content: 's olenyami';
+      content: "s olenyami";
       position: absolute;
-      bottom: -15px;
-      right: 0px;
-      font-size: 18px;
-      font-weight: 400;
+      right: 0;
+      bottom: -18px;
+      color: #FFD829;
       font-family: "Roboto", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
     }
 
-    h2 {
-      margin-bottom: 17px;
-      font-size: 24px;
-      font-weight: 500;
-    }
-
-    p {
-      margin: 7px 0;
-      font-size: 18px;
-      line-height: 140%;
+    .post {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: #282A2E;
+      animation: appear 0.4s ease-out;
     }
 
     .post + .post {
-      margin-top: 60px;
+      margin-top: 16px;
+    }
+
+    /* Новые свиты появляются плавно, чтобы загрузка была заметна */
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.3;
     }
 
     .post footer {
-      margin-top: 17px;
-    }
-
-    .button + .button {
-      margin-left: 50px;
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     .button {
-      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
       border: none;
-      outline: none;
-      background-color: transparent;
+      border-radius: 20px;
+      background-color: #18191C;
       color: #FFD829;
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .button:hover {
+      background-color: #45401F;
+    }
+
+    .button:focus-visible {
+      outline: 2px solid #FFD829;
+      outline-offset: 2px;
     }
 
     .button::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: calc(50% - 9px);
-      display: inline-block;
+      content: "";
+      height: 16px;
       background-repeat: no-repeat;
+      background-position: center;
       background-size: contain;
     }
 
-    .button-like {
-      padding-left: 30px;
-    }
-
     .button-like::before {
-      width: 20px;
-      height: 18px;
+      width: 18px;
       background-image: url("images/like.svg");
     }
 
-    .button-resweet {
-      padding-left: 35px;
-    }
-
     .button-resweet::before {
-      width: 28px;
-      height: 18px;
+      width: 24px;
       background-image: url("images/resweet.svg");
     }
 
     .footer {
-      padding: 70px 0 30px;
+      padding: 40px 0 30px;
+      color: rgb(255 255 255 / 0.7);
+      font-size: 16px;
     }
 
     @media (width <= 768px) {
+      body {
+        font-size: 16px;
+      }
+
       .container {
-        width: 100%;
-        min-width: 0;
-        padding: 0 20px;
+        padding: 0 12px;
+      }
+
+      .header {
+        padding: 20px 0 40px;
       }
 
       h1 {
-        font-size: 50px;
+        font-size: 46px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .post {
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .post {
+        animation: none;
       }
     }
   </style>
@@ -184,8 +212,8 @@
         <h2>Проснувшись однажды утром после беспокойного сна...</h2>
         <p>...Грегор Замза обнаружил, что он у себя в постели превратился в страшное насекомое. Лёжа на панцирнотвердой спине, он видел, стоило ему приподнять голову, свой коричневый, выпуклый...</p>
         <footer>
-          <button type="button" class="button button-like">146</button>
-          <button type="button" class="button button-resweet">34</button>
+          <button type="button" class="button button-like" aria-label="Лайков: 146">146</button>
+          <button type="button" class="button button-resweet" aria-label="Ресвитов: 34">34</button>
         </footer>
       </article>
 
@@ -200,7 +228,7 @@
     </main>
     <div id="sentinel"></div>
     <footer class="footer">
-      © Switter, 2020
+      © Switter
     </footer>
   </div>
 
