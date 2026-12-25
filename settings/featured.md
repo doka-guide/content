@@ -76,79 +76,79 @@ ready:
   - css/vw-vh
   - recipes/input-range-style
 active:
-  - js/operators
+  - js/typeof
   - tools/mathml
   - a11y/assistive-technologies
   - recipes/horizontal-scroll-with-shadow
-  - css/property
-  - js/element-touch
-  - css/stacking-context
-  - css/keyframes
-  - js/deal-with-forms
-  - a11y/content-hidden
-  - css/outline
-  - html/img
-  - js/function-context
-  - a11y/aria-hidden
-  - a11y/screenreaders
-  - tools/markdown
-  - js/events
-  - tools/webpack
-  - html/doctype
-  - recipes/checkbox-radio-style
-  - html/html
-  - html/tables
-  - js/closures
-  - css/position
-  - css/list-style-type
-  - js/execution-order
-  - css/web-colors
-  - css/display
-  - html/footer
-  - html/tabindex
-  - css/specificity
-  - html/dialog
-  - html/video
-  - js/array-foreach
-  - recipes/snow
-  - html/details
-  - tools/json
-  - css/transition
-  - html/div
-  - html/label
-  - css/box-sizing
-  - tools/how-the-browser-creates-pages
-  - recipes/center
-  - html/article
-  - css/linear-gradient
-  - css/media
-  - css/pseudoelements
-  - html/head
-  - css/filter-functions
-  - css/box-model
-  - html/form
-  - js/var-let
-  - js/async-in-js
-  - css/flexbox-guide
-  - css/box-shadow
-  - css/grid-guide
-  - html/textarea
-  - a11y/aria-intro
+  - css/anchor-positioning-guide
+  - css/pseudoclasses
   - html/select
+  - css/grid-guide
+  - css/overflow
+  - css/list-style-type
+  - css/stacking-context
+  - a11y/screenreaders
+  - js/deal-with-forms
+  - tools/json
+  - css/transform-function
+  - tools/how-the-browser-creates-pages
+  - css/filter-functions
+  - css/outline
+  - a11y/how-to-describe-pictures
+  - css/position
+  - html/html
+  - js/window-open
+  - js/var-let
+  - html/head
+  - a11y/aria-intro
+  - css/linear-gradient
+  - css/box-model
+  - js/execution-order
+  - js/promise
+  - js/array-foreach
+  - html/tabindex
   - html/a
   - html/flow
-  - css/transform-function
-  - tools/web-security
   - css/animation
-  - js/function
-  - css/pseudoclasses
+  - html/label
+  - css/media
+  - html/video
+  - html/dialog
+  - js/closures
+  - tools/markdown
+  - html/textarea
   - tools/oop
+  - css/background-image
+  - css/display
+  - recipes/snow
+  - recipes/checkbox-radio-style
+  - html/div
+  - tools/webpack
+  - html/form
+  - css/pseudoelements
+  - js/function-context
+  - css/background-size
+  - css/transition
+  - html/details
+  - css/box-sizing
+  - html/img
+  - js/function
+  - html/footer
+  - js/async-in-js
   - html/nav
-  - js/promise
-  - tools/cors
-  - js/window-open
-  - html/input
+  - recipes/input-range-style
+  - html/svg
+  - html/doctype
+  - css/specificity
   - css/attr
-  - css/custom-properties
+  - css/flexbox-guide
+  - html/input
+  - html/tables
+  - css/vw-vh
+  - css/box-shadow
+  - recipes/center
+  - js/events
+  - css/web-colors
+  - tools/web-security
 ---
 
