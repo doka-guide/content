@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Одинаковая светлота в HSL и OKLCh — Относительные цвета — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .demo {
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .title {
+      margin-bottom: 10px;
+      font-family: "Roboto Mono", monospace;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .colors {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .color {
+      height: 80px;
+    }
+
+    .hsl .color {
+      background-color: hsl(from var(--color) h s 65);
+    }
+
+    .oklch .color {
+      background-color: oklch(from var(--color) 0.75 0.12 h);
+    }
+
+    .demo:has(:checked) .colors {
+      filter: grayscale(1);
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: #2E9AFF;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .title {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <section class="hsl">
+      <h2 class="title">hsl(from … h s 65)</h2>
+      <div class="colors">
+        <div class="color" style="--color: #FF0000"></div>
+        <div class="color" style="--color: #FFD829"></div>
+        <div class="color" style="--color: #00C853"></div>
+        <div class="color" style="--color: #00D5FF"></div>
+        <div class="color" style="--color: #0000FF"></div>
+        <div class="color" style="--color: #C800FF"></div>
+      </div>
+    </section>
+
+    <section class="oklch">
+      <h2 class="title">oklch(from … 0.75 0.12 h)</h2>
+      <div class="colors">
+        <div class="color" style="--color: #FF0000"></div>
+        <div class="color" style="--color: #FFD829"></div>
+        <div class="color" style="--color: #00C853"></div>
+        <div class="color" style="--color: #00D5FF"></div>
+        <div class="color" style="--color: #0000FF"></div>
+        <div class="color" style="--color: #C800FF"></div>
+      </div>
+    </section>
+
+    <label class="toggle">
+      <input class="checkbox" type="checkbox">
+      Убрать цвет
+    </label>
+  </main>
+</body>
+</html>

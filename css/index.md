@@ -154,6 +154,7 @@ groups:
       - color-function
       - light-dark
       - color-mix
+      - relative-colors
       - alpha
       - contrast-color
       - forced-color-adjust
