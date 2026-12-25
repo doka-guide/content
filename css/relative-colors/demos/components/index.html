@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Компоненты исходного цвета — Относительные цвета — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .demo {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .swatch {
+      display: grid;
+      gap: 8px;
+    }
+
+    .swatch-color {
+      width: 100%;
+      height: 80px;
+      border-radius: 8px;
+    }
+
+    .source {
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .source::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .source::-webkit-color-swatch {
+      border: none;
+      border-radius: 8px;
+    }
+
+    .source::-moz-color-swatch {
+      border: none;
+      border-radius: 8px;
+    }
+
+    .source:focus-visible,
+    .range:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 3px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+    }
+
+    .range {
+      grid-column: 1 / -1;
+      width: 100%;
+      accent-color: #2E9AFF;
+    }
+
+    .value,
+    .code {
+      font-family: "Roboto Mono", monospace;
+    }
+
+    .value {
+      color: rgb(255 255 255 / 0.7);
+    }
+
+    .code {
+      padding: 16px;
+      border-radius: 8px;
+      background-color: #282A2E;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .demo {
+        gap: 18px;
+      }
+
+      .swatch-color {
+        height: 60px;
+      }
+
+      .value,
+      .code {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <div class="swatches">
+      <label class="swatch">
+        Исходный цвет
+        <input class="swatch-color source" type="color" value="#2E9AFF">
+      </label>
+      <div class="swatch">
+        Новый цвет
+        <div class="swatch-color result"></div>
+      </div>
+    </div>
+
+    <label class="row">
+      Светлота
+      <span class="value" data-value="l"></span>
+      <input class="range" type="range" name="l" min="-0.4" max="0.4" step="0.01" value="0.1">
+    </label>
+
+    <label class="row">
+      Насыщенность
+      <span class="value" data-value="c"></span>
+      <input class="range" type="range" name="c" min="0" max="2" step="0.1" value="1">
+    </label>
+
+    <label class="row">
+      Оттенок
+      <span class="value" data-value="h"></span>
+      <input class="range" type="range" name="h" min="-180" max="180" step="5" value="0">
+    </label>
+
+    <pre class="code"></pre>
+  </main>
+
+  <script>
+    const source = document.querySelector('.source')
+    const result = document.querySelector('.result')
+    const code = document.querySelector('.code')
+    const ranges = document.querySelectorAll('.range')
+
+    // Браузер сам раскладывает цвет: читаем числа из вычисленного значения
+    function getComponents(color) {
+      result.style.backgroundColor = `oklch(from ${color} l c h)`
+      const numbers = getComputedStyle(result).backgroundColor.match(/none|[\d.e-]+(?=[\s)])/g)
+      const [l, c, h] = numbers.map((number) => Number(number) || 0)
+      return { l: l.toFixed(2), c: c.toFixed(2), h: Math.round(h) }
+    }
+
+    function getExpression(name, value) {
+      if (name === 'c') {
+        return value === 1 ? 'c' : `calc(c * ${value})`
+      }
+
+      if (value === 0) {
+        return name
+      }
+
+      return `calc(${name} ${value > 0 ? '+' : '-'} ${Math.abs(value)})`
+    }
+
+    function update() {
+      const components = getComponents(source.value)
+      const expressions = []
+
+      ranges.forEach((range) => {
+        const { name, valueAsNumber } = range
+        document.querySelector(`[data-value="${name}"]`).textContent = `${name} = ${components[name]}`
+        expressions.push(getExpression(name, valueAsNumber))
+      })
+
+      const base = source.value.toUpperCase()
+      result.style.backgroundColor = `oklch(from ${base} ${expressions.join(' ')})`
+      code.textContent = `oklch(\n  from ${base}\n  ${expressions.join('\n  ')}\n)`
+    }
+
+    source.addEventListener('input', update)
+    ranges.forEach((range) => range.addEventListener('input', update))
+    update()
+  </script>
+</body>
+</html>

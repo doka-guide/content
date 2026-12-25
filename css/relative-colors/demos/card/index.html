@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Карточка из одного цвета — Относительные цвета — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .colors {
+      border: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .colors-title {
+      margin-bottom: 14px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .color {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--color);
+      cursor: pointer;
+    }
+
+    .color:checked {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 3px;
+    }
+
+    .color:focus-visible {
+      outline: 2px dashed #FFFFFF;
+      outline-offset: 3px;
+    }
+
+    .card {
+      --brand: #2E9AFF;
+
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      border: 1px solid oklch(from var(--brand) l c h / 0.4);
+      border-radius: 12px;
+      background-color: oklch(from var(--brand) 0.25 0.04 h);
+      color: oklch(from var(--brand) 0.9 0.04 h);
+    }
+
+    .card-title {
+      margin-bottom: 8px;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .card-text {
+      margin-bottom: 20px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: var(--brand);
+      color: #18191C;
+      font: inherit;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: oklch(from var(--brand) calc(l + 0.08) c h);
+    }
+
+    .button:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 3px;
+    }
+
+    @media (width <= 768px) {
+      body {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <fieldset class="colors">
+    <legend class="colors-title">Исходный цвет</legend>
+    <input class="color" type="radio" name="color" value="#2E9AFF" style="--color: #2E9AFF" aria-label="Синий" checked>
+    <input class="color" type="radio" name="color" value="#41E847" style="--color: #41E847" aria-label="Зелёный">
+    <input class="color" type="radio" name="color" value="#FFD829" style="--color: #FFD829" aria-label="Жёлтый">
+    <input class="color" type="radio" name="color" value="#FF8630" style="--color: #FF8630" aria-label="Оранжевый">
+    <input class="color" type="radio" name="color" value="#F498AD" style="--color: #F498AD" aria-label="Розовый">
+  </fieldset>
+
+  <article class="card">
+    <h1 class="card-title">Хлеб испёкся</h1>
+    <p class="card-text">Дайте ему остыть хотя бы полчаса. Да, это самое сложное.</p>
+    <button class="button" type="button">Уже остыл</button>
+  </article>
+
+  <script>
+    const card = document.querySelector('.card')
+
+    document.querySelector('.colors').addEventListener('change', (event) => {
+      card.style.setProperty('--brand', event.target.value)
+    })
+  </script>
+</body>
+</html>
