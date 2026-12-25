@@ -5,6 +5,10 @@ authors:
   - nlopin
 contributors:
   - vitya-ne
+  - solarrust
+keywords:
+  - structuredClone
+  - deep clone
 related:
   - js/spread
   - js/ref-type-vs-value-type
@@ -90,7 +94,8 @@ function createCopy(object) {
   }
 
   const proto = Object.getPrototypeOf(object)
-  if (proto !== Object.prototype || proto !== null) {
+  const isPlain = proto === Object.prototype || proto === null
+  if (!isPlain && !Array.isArray(object)) {
     return object
   }
 
@@ -105,7 +110,7 @@ function createCopy(object) {
 
 Функция `createCopy()` подойдёт для копирования при условии, что исходный объект:
 
-- содержит в качестве значений вложенные массивы, простые объекты или примитивы (кроме `Symbol`);
+- содержит в качестве значений вложенные массивы, простые объекты или примитивы;
 - не содержит [Symbol](/js/symbol/)-ключи;
 - не содержит циклических ссылок;
 - не наследует изменений в прототипах.
@@ -120,15 +125,25 @@ console.log(itemsInCart[1] === deep[1])
 // false
 ```
 
-Возможности `structuredClone()`:
+Функция `structuredClone(value, options)` принимает два аргумента:
 
-- поддержка копирования значений множества типов, например: Map, Set, Date, ArrayBuffer, TypedArray, DateView;
-- корректная обработка циклических ссылок;
-- реализация перемещения ресурсов (transferable objects) от исходного объекта к копии.
+- `value` — значение, которое нужно скопировать;
+- `options` — необязательный объект с настройками: в свойстве `transfer` передают массив объектов, которые нужно переместить, а не скопировать.
 
-Перемещение обеспечивает безопасность доступа к ресурсу. Например, при передаче  [типизированного массива](/js/typed-array/) в сообщении от основного потока к [веб-воркеру](/js/web-workers/) буфер двоичных данных будет перемещён и доступен только веб-воркеру.
+`structuredClone()` возвращает глубокую копию и корректно обрабатывает циклические ссылки. Она умеет копировать:
 
-Рассмотрим на примере как `structuredClone()` помогает перемещать ReadableStream-данные при копировании:
+- примитивы, кроме `Symbol`;
+- простые объекты и массивы;
+- [`Date`](/js/date/), [`Map`](/js/map/), [`Set`](/js/set/) и регулярные выражения;
+- [`ArrayBuffer`](/js/array-buffer/), [`DataView`](/js/data-view/) и [типизированные массивы](/js/typed-array/);
+- [встроенные ошибки](/js/errors/), например `Error` и `TypeError`;
+- некоторые объекты браузерных API, например `Blob`, `File` и `ImageData`.
+
+Некоторые объекты, например `ArrayBuffer`, можно не копировать, а переместить от исходного объекта к копии. Их называют перемещаемыми (_transferable objects_). А `ReadableStream` можно только переместить.
+
+После перемещения ресурс доступен только новому владельцу. Например, если передать [веб-воркеру](/js/web-workers/) буфер типизированного массива через `transfer`, основной поток больше не сможет прочитать эти данные.
+
+Рассмотрим на примере, как `structuredClone()` помогает перемещать ReadableStream-данные при копировании. Тексты ошибок в примерах — из Node.js, в браузерах они отличаются:
 
 ```js
 // Создадим поток данных
@@ -150,13 +165,15 @@ const cloned = structuredClone(obj, { transfer: [obj.stream] })
 try {
   // Попытаемся получить данные потока из оригинального объекта
   const reader1 = obj.stream.getReader()
-  console.log('Читаем поток из оригинала:', await reader1.read())
+  const chunk = await reader1.read()
+  console.log('Читаем поток из оригинала:', chunk)
 } catch (e) {
   console.log('Ошибка доступа к потоку:', e.message)
 }
-// Ошибка доступа к потоку: Invalid state: ReadableStream is locked
+// Ошибка доступа к потоку:
+// Invalid state: ReadableStream is locked
 
-// Получим дынные потока из копии объекта
+// Получим данные потока из копии объекта
 const reader2 = cloned.stream.getReader()
 console.log('Читаем поток из копии:')
 
@@ -171,27 +188,34 @@ while (true) {
 // <footer>
 ```
 
+В Safari потоки можно перемещать начиная с версии 27.
+
 Если попытаться выполнить копирование объекта без указания перемещаемого ресурса, получим ошибку:
 
 ```js
 const obj = { stream }
 const cloned = structuredClone(obj)
-// DOMException [DataCloneError]: Object that needs transfer was found in message but not listed in transferList
+// DataCloneError: Object that needs transfer was found
+// in message but not listed in transferList
 ```
 
-Выполнение `structuredClone()` завершится ошибкой `DataCloneError` если копируемый объект содержит:
+Выполнение `structuredClone()` завершится ошибкой `DataCloneError`, если копируемый объект содержит:
 
 - DOM-элементы;
 - `Function`;
 - `Symbol`-значения;
-- `WeakMap`-объекты;
-- `WeakSet`-объекты;
-- `Proxy`-объекты.
+- объекты [`WeakMap`](/js/collection-weakmap/), [`WeakSet`](/js/weak-set/) и [`WeakRef`](/js/weak-ref/);
+- [промисы](/js/promise/);
+- `Proxy`-объекты;
+- объекты браузерных API, которые не умеют копироваться, например `URL` и [`FormData`](/js/form-data/).
 
 В копии не сохранятся:
-- `Symbol`-ключи;
-- изменения прототипов копируемого объекта;
-- приватные поля экземпляров классов.
+
+- `Symbol`-ключи и неперечисляемые свойства;
+- прототип: копия экземпляра класса будет обычным объектом без методов класса;
+- приватные поля экземпляров классов;
+- геттеры и сеттеры: вместо геттера в копии будет значение, которое он вернул;
+- [дескрипторы свойств](/js/descriptors/): запрет на изменение пропадёт, и копию замороженного объекта можно менять.
 
 ### Преобразование с помощью функций `JSON.stringify()` и `JSON.parse()`
 
@@ -232,13 +256,14 @@ const obj = {
   method: () => {},
   [Symbol("foo")]: "foo",
 }
-const copyObj = JSON.parse(JSON.stringify(obj), function(k, v) {
+const json = JSON.stringify(obj, function(k, v) {
   if (typeof k === 'symbol') {
-    return 'символ';
+    return 'символ'
   }
 
-  return v;
+  return v
 })
+const copyObj = JSON.parse(json)
 
 console.log(copyObj)
 // {}
@@ -256,7 +281,7 @@ console.log(itemsInCart[1] === clonedCart[1])
 // false
 ```
 
-В отличии от `structuredClone()` и копирования с помощью `JSON.stringify()`, метод `cloneDeep()` не вызовет ошибки при копировании объекта содержащего функции, `Symbol`-значения или циклические ссылки.
+Метод `cloneDeep()` не вызовет ошибки при копировании объекта, который содержит функции, `Symbol`-значения или циклические ссылки. А вот `structuredClone()` выбросит ошибку на функциях и `Symbol`-значениях, `JSON.stringify()` — на циклических ссылках.
 
 `cloneDeep()` корректно сохраняет ссылку на прототип исходного объекта. Это может быть важным при копировании объекта-экземпляра класса:
 
@@ -289,5 +314,4 @@ console.log(clonedPerson2 instanceof Person)
   - `Symbol`;
   - `Function`;
   - `WeakMap`-объекты;
-  - `WeakSet`-объекты;
-  - `Proxy`-объекты.
+  - `WeakSet`-объекты.
