@@ -7,6 +7,8 @@ baseline:
       - api.CSSStyleDeclaration.getPropertyValue
 authors:
   - madey-kv
+contributors:
+  - solarrust
 related:
   - js/element-classlist
   - js/element
@@ -22,8 +24,11 @@ tags:
 
 ## Как пишется
 
+Метод вызывают не у самого элемента, а у объекта [`CSSStyleDeclaration`](/js/css-style-declaration/) с его стилями. Функция `getComputedStyle()` вернёт объект с итоговыми стилями элемента, а [свойство `style`](/js/element-style/) — только с инлайновыми:
+
 ```js
-element.getPropertyValue('value')
+getComputedStyle(element).getPropertyValue('property-name')
+element.style.getPropertyValue('property-name')
 ```
 
 ## Пример
