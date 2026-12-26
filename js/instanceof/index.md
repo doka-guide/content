@@ -8,6 +8,8 @@ baseline:
 authors:
   - drakesbot12
   - solarrust
+contributors:
+  - vitya-ne
 keywords:
   - instanceof
   - оператор instanceof
@@ -65,6 +67,8 @@ rex instanceof arrow // TypeError
 rex instanceof {}    // TypeError
 ```
 
+☝️ Обратите внимание, это поведение можно изменить с помощью [Symbol.hasInstance](#symbol.hasinstance)
+
 ## Как понять
 
 ### Для чего нужен
@@ -100,7 +104,7 @@ alice instanceof Object // true
 
 ### Цепочка, а не конструктор
 
-`instanceof` не знает, каким конструктором создали объект. Он смотрит только на цепочку прототипов в момент проверки:
+`instanceof` не знает, каким конструктором создали объект. В момент проверки он смотрит на цепочку прототипов:
 
 ```js
 function Cat() {}
@@ -113,9 +117,9 @@ Cat.prototype = {}
 kitty instanceof Cat // false
 ```
 
-Объект `tom` создан без вызова `Cat`, но в его цепочке есть `Cat.prototype`. А в цепочке `kitty` остался старый прототип, который заменили после создания объекта.
+Объект `tom` создан без вызова `Cat`, но его прототипом назначен `Cat.prototype`. А у `kitty` остался старый прототип, который заменили после создания объекта.
 
-У объекта из `Object.create(null)` цепочка прототипов пустая: в ней нет даже `Object.prototype`:
+У объекта, созданного с помощью `Object.create(null)` цепочка прототипов пустая: в ней нет даже `Object.prototype`:
 
 ```js
 const dict = Object.create(null)
@@ -177,7 +181,83 @@ class Even {
 3 instanceof Even // false
 ```
 
-Так `instanceof` может вернуть `true` даже для примитива. В обычном коде это встречается редко.
+Добавить метод `Symbol.hasInstance` можно обычному объекту и даже стрелочной функции. Это позволяет вызывать оператор `instanceof` без ошибки TypeError:
+
+```js
+class Human {}
+
+// Объект-экземпляр класса
+const terminator = new Human()
+
+// Простой объект
+const T800 = {}
+
+// Стрелочная функция
+const isRobot = () => {}
+
+// Добавим метод Symbol.hasInstance к объекту
+T800[Symbol.hasInstance] = function(value) {
+    return true
+}
+
+// Добавим метод Symbol.hasInstance к стрелочной функции
+Object.defineProperty(isRobot, Symbol.hasInstance, {
+  value: function(value) {
+    return true
+  }
+})
+
+// Объект T800 - это не функция,
+// но instanceof не вызовет ошибки
+console.log(terminator instanceof T800); // true
+
+// У стрелочной функции нет объекта-прототипа,
+// но instanceof не вызовет ошибки
+console.log(terminator instanceof isRobot) // true
+```
+
+`instanceof` может вернуть `true` даже для примитива. В обычном коде это встречается редко.
+
+### Связанные функции
+
+Выше мы упоминали, что попытка вызвать `instaceof` для функции без прототипа-объекта вызывает ошибку TypeError:
+
+```js
+// Функция-конструктор
+function Person(name) {
+  this.name = name
+}
+
+const user = new Person();
+
+Person.prototype = null;
+
+console.log(user instanceof Person); // TypeError
+```
+
+Из этого правила есть исключение — связанная (bound) функция. Связанная функция — это результат вызова [.bind()](/js/bind-call-apply/#bind). `instanceof` умеет обрабатывать связанную функцию даже если у неё нет прототипа:
+
+```js
+// Функция-конструктор
+function Person(name) {
+  this.name = name
+}
+
+const user = new Person();
+
+// Связанная функция
+const NewPerson =  Person.bind(null);
+
+// У исходной функции есть прототип
+console.log(Person.hasOwnProperty('prototype')); // true
+// У связанной функции нет прототипа
+console.log(NewPerson.hasOwnProperty('prototype')); // false
+
+// Проверка не вызывает ошибки
+console.log(user instanceof NewPerson); // true
+```
+
+Связанная функция имеет внутренний слот [[BoundTargetFunction]], благодаря которому `instanceof` перенаправляет проверку на исходную функцию.
 
 ## Подсказки
 
