@@ -42,7 +42,7 @@ tags:
 
 Как понять 75-й перцентиль? Представьте, что есть результаты 100 посещений сайта. Если отсортировать их от самых быстрых к самым медленным, то значение на 75-й позиции и будет 75-м перцентилем. Иными словами, установленному порогу должны соответствовать не менее 75% посещений.
 
-Изначально в 2020 году в тройку основных метрик входил FID (First Input Delay) вместо INP. У FID было два ограничения: он учитывал только самое первое взаимодействие пользователя со страницей и измерял лишь задержку до начала обработки события, не считая время выполнения обработчика и последующей отрисовки. В мае 2023 года Google [объявила](https://developers.google.com/search/blog/2023/05/introducing-inp) о замене FID на INP, а 12 марта 2024 года изменение вступило в силу. INP снимает оба ограничения: измеряет полное время отклика — от действия до отрисовки — и учитывает все взаимодействия (клики, тапы, нажатия) за всё время жизни страницы, а не только первое.
+Изначально в 2020 году в тройку основных метрик входил FID (First Input Delay) вместо INP. У FID было два ограничения: он учитывал только самое первое взаимодействие пользователя со страницей и измерял лишь задержку до начала обработки события, не считая время выполнения обработчика и последующей отрисовки. В мае 2023 года Google [объявила](https://developers.google.com/search/blog/2023/05/introducing-inp) о замене FID на INP, а 12 марта 2024 года изменение вступило в силу. INP снимает оба ограничения: измеряет всю задержку взаимодействия, от действия до отрисовки следующего кадра, и учитывает все взаимодействия (клики, тапы, нажатия) за всё время жизни страницы, а не только первое.
 
 ## Core Web Vitals и диагностические метрики
 
@@ -159,7 +159,6 @@ CLS — безразмерная величина, которая обычно �
 - [Font Optimization](https://nextjs.org/docs/app/getting-started/fonts), Next.js
 - [`useReportWebVitals`](https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals), Next.js
 - [React 19.2 Further Advances INP Optimization](https://calendar.perfplanet.com/2025/react-19-2-further-advances-inp-optimization), Web Performance Calendar
-- [Progressive Hydration](https://www.patterns.dev/react/progressive-hydration), patterns.dev
 
 ### Размер бандла
 
@@ -181,8 +180,7 @@ CLS — безразмерная величина, которая обычно �
 
 ### Разборы и кейсы из практики
 
-- [Core Web Vitals Optimization: INP, LCP, CLS Guide 2025](https://www.digitalapplied.com/blog/core-web-vitals-optimization-guide-2025), digitalapplied
-- [Case Study: Optimizing Core Web Vitals in a Next.js Content Blog](https://www.wellally.tech/blog/nextjs-core-web-vitals-case-study), wellally.tech
+- [Core Web Vitals Optimization: INP, LCP, CLS Guide 2025](https://www.digitalapplied.com/blog/core-web-vitals-optimization-guide-2025), Digital Applied
 - [How to Optimize Core Web Vitals in Next.js App Router for 2025](https://makersden.io/blog/optimize-web-vitals-in-nextjs-2025), Makers' Den
 - [Third-Party Scripts Are Killing Your Core Web Vitals](https://www.pagespeedfix.com/blog/third-party-scripts-core-web-vitals), PageSpeedFix
 - [Image Optimization for Website Speed: The 2026 Playbook](https://logoswebdesigns.com/blog/image-optimization-website-speed-2026), Logos Web Designs
