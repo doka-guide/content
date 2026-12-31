@@ -1,13 +1,12 @@
 ---
 pinned:
   - js/typeof
-  - tools/mathml
-  - a11y/assistive-technologies
-  - recipes/horizontal-scroll-with-shadow
+  - tools/inp
+  - html/iframe
+  - js/shallow-or-deep-clone
   - css/anchor-positioning-guide
 ready:
   - a11y/screenreaders
-  - a11y/aria-intro
   - html/img
   - html/form
   - html/nav
@@ -22,7 +21,6 @@ ready:
   - html/select
   - css/transform-function
   - css/position
-  - css/attr
   - css/media
   - css/box-sizing
   - css/pseudoelements
@@ -43,9 +41,7 @@ ready:
   - js/closures
   - js/events
   - js/promise
-  - tools/oop
   - tools/markdown
-  - tools/webpack
   - tools/how-the-browser-creates-pages
   - tools/json
   - tools/web-security
@@ -63,7 +59,6 @@ ready:
   - css/linear-gradient
   - css/pseudoclasses
   - html/html
-  - html/tabindex
   - css/outline
   - html/label
   - html/textarea
@@ -75,6 +70,12 @@ ready:
   - html/svg
   - css/vw-vh
   - recipes/input-range-style
+  - tools/http-protocol
+  - html/semantics
+  - html/header
+  - js/if-else
+  - js/array-map
+  - tools/api
 active:
   - js/typeof
   - tools/mathml
