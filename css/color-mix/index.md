@@ -185,7 +185,7 @@ color-mix(in hsl decreasing hue, red, blue);
 - [`currentColor`](/css/currentcolor/);
 - системные цвета, например, `Canvas` и `CanvasText`;
 - [`light-dark()`](/css/light-dark/);
-- [относительные цвета](/css/web-colors/#otnositelnyy-sintaksis-cvetov), например, `oklch(from var(--brand) l c h / 50%)`;
+- [относительные цвета](/css/relative-colors/), например, `oklch(from var(--brand) l c h / 50%)`;
 - другую функцию `color-mix()`.
 
 Формально в спецификации есть и функция `device-cmyk()`, но ни один браузер её пока не поддерживает.
@@ -194,8 +194,12 @@ color-mix(in hsl decreasing hue, red, blue);
 
 ```css
 .note {
-  border: 2px solid color-mix(in oklab, currentColor 50%, transparent);
-  background-color: color-mix(in oklab, currentColor 15%, transparent);
+  border: 2px solid color-mix(
+    in oklab, currentColor 50%, transparent
+  );
+  background-color: color-mix(
+    in oklab, currentColor 15%, transparent
+  );
 }
 ```
 
@@ -276,10 +280,14 @@ color-mix(in lab, blue 30%, red);
   background: color-mix(in oklab, #2E9AFF 85%, white);
 }
 
-/* Экран умеет показывать цвета P3 — берём более насыщенный цвет */
+/* Экран показывает цвета P3 — берём более насыщенный цвет */
 @media (color-gamut: p3) {
   .card {
-    background: color-mix(in oklab, color(display-p3 0.1 0.5 1) 85%, white);
+    background: color-mix(
+      in oklab,
+      color(display-p3 0.1 0.5 1) 85%,
+      white
+    );
   }
 }
 ```
@@ -296,8 +304,10 @@ color-mix(in lab, blue 30%, red);
 }
 
 .badge--muted {
-  /* Подмешиваем прозрачный цвет — результат тоже будет полупрозрачным */
-  background: color-mix(in oklab, var(--bg) 60%, transparent 40%);
+  /* Подмешиваем прозрачный цвет — результат полупрозрачный */
+  background: color-mix(
+    in oklab, var(--bg) 60%, transparent 40%
+  );
 }
 ```
 
