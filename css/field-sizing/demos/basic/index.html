@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Поле растёт вместе с текстом — field-sizing — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .fields {
+      width: 100%;
+      max-width: 640px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-family: "Roboto Mono", monospace;
+      font-size: calc(1em - 1px);
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      max-height: 10rem;
+      padding: 10px 14px;
+      border: 2px solid #2E9AFF;
+      border-radius: 6px;
+      background-color: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.4;
+      resize: none;
+    }
+
+    textarea:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+
+    .content {
+      field-sizing: content;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .fields {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .fields {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="fields">
+    <div>
+      <label for="fixed">fixed</label>
+      <textarea id="fixed" rows="2">Привет! Выходи на остановке у рынка, потом прямо до аптеки и налево. Я встречу у подъезда.</textarea>
+    </div>
+    <div>
+      <label for="content">content</label>
+      <textarea id="content" class="content" rows="2">Привет! Выходи на остановке у рынка, потом прямо до аптеки и налево. Я встречу у подъезда.</textarea>
+    </div>
+  </div>
+</body>
+</html>
