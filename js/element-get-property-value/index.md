@@ -7,6 +7,8 @@ baseline:
       - api.CSSStyleDeclaration.getPropertyValue
 authors:
   - madey-kv
+contributors:
+  - solarrust
 related:
   - js/element-classlist
   - js/element
@@ -18,12 +20,15 @@ tags:
 
 ## Кратко
 
-Метод `getPropertyValue()` возвращает строку, в которой записано значение указанного CSS-свойства. Если свойство не указано, возвращает пустую строку.
+Метод `getPropertyValue()` возвращает строку, в которой записано значение указанного CSS-свойства. Если свойство не найдено, возвращает пустую строку.
 
 ## Как пишется
 
+Метод вызывают не у самого элемента, а у объекта [`CSSStyleDeclaration`](/js/css-style-declaration/) с его стилями. Функция `getComputedStyle()` вернёт объект с итоговыми стилями элемента, а [свойство `style`](/js/element-style/) — только с инлайновыми:
+
 ```js
-element.getPropertyValue('value')
+getComputedStyle(element).getPropertyValue('property-name')
+element.style.getPropertyValue('property-name')
 ```
 
 ## Пример
