@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <title>Три палитры одного шрифта — font-palette — Дока</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nabla&family=Roboto&family=Roboto+Mono&display=swap">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #18191C;
+      color: #FFFFFF;
+      font-family: "Roboto", sans-serif;
+    }
+
+    @font-palette-values --pink {
+      font-family: "Nabla";
+      base-palette: 1;
+    }
+
+    @font-palette-values --blue {
+      font-family: "Nabla";
+      base-palette: 2;
+    }
+
+    .list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px 50px;
+      list-style: none;
+      text-align: center;
+    }
+
+    .word {
+      font-family: "Nabla", sans-serif;
+      font-size: 4rem;
+      line-height: 1.4;
+    }
+
+    .pink {
+      font-palette: --pink;
+    }
+
+    .blue {
+      font-palette: --blue;
+    }
+
+    code {
+      font-family: "Roboto Mono", monospace;
+      font-size: calc(1em - 1px);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 30px;
+      }
+
+      .list {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <ul class="list">
+    <li>
+      <p class="word">Doka</p>
+      <code>normal</code>
+    </li>
+    <li>
+      <p class="word pink">Doka</p>
+      <code>--pink</code>
+    </li>
+    <li>
+      <p class="word blue">Doka</p>
+      <code>--blue</code>
+    </li>
+  </ul>
+</body>
+</html>
